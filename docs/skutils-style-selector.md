@@ -15,7 +15,7 @@ updates.
 |---|---|
 | **Python backend** | `skutils_style_selector/` — node, library, HTTP routes |
 | **Frontend extension** | `web/skutils_style_selector.js` (picker, node body, editor) |
-| **Bundled data** | `skutils_style_selector/styles.json` + `assets/thumbs/*.webp` (read-only) |
+| **Bundled data** | `skutils_style_selector/styles.json` + `assets/thumbs/*.webp` (never written by the plugin; the dev-only organizer can rewrite its organisation with `--target internal`) |
 | **User data** | `user_styles.json` under ComfyUI's user directory (developer fallback: beside `styles.json`, gitignored) — new styles, overrides of bundled styles, layout |
 | **Dependencies** | none beyond ComfyUI itself |
 
@@ -25,10 +25,13 @@ The bundled library ships **with the repo** — no runtime dependency on Clio
 or OreX, and no files are read from other packs. Updating those packs does not
 change this node.
 
-Your own changes are never written into `styles.json`. They live in a **user
-styles file** under ComfyUI's user directory, which the plugin merges over the
-bundled library every time the library is read. A plugin update replaces the
-bundled layer only, so your styles and edits survive it.
+Changes made at runtime (picker and node) are never written into `styles.json`.
+They live in a **user styles file** under ComfyUI's user directory, which the
+plugin merges over the bundled library every time the library is read. A plugin
+update replaces the bundled layer only, so your styles and edits survive it.
+(The dev-only organizer tool can also rewrite the bundled file's organisation
+directly with `--target internal`; see
+[Reorganizing the library](#reorganizing-the-library).)
 
 ## Node configuration
 
@@ -266,16 +269,31 @@ is left untouched.
 
 ## Reorganizing the library
 
-`tools/reorganize_styles.py` is a local editor for the user layer's `layout`
-and section assignments. It is not part of the plugin package; it reads the
-bundled `styles.json` (read-only) plus your user file and shows the merged
-result.
+`tools/reorganize_styles.py` is a local editor for organisation: style order,
+section order, pins and section assignments. It is not part of the plugin
+package; it reads the bundled `styles.json` plus your user file and shows the
+merged result.
 
 ```bash
-python tools/reorganize_styles.py
+python tools/reorganize_styles.py                     # save to the user layer
+python tools/reorganize_styles.py --target internal   # save into styles.json
 # target a specific profile/file explicitly:
 python tools/reorganize_styles.py --user-styles "C:/ComfyUI/user/default/skkut_style_selector/user_styles.json"
 ```
+
+`--target` decides what Save writes:
+
+| Target | Writes | Backup |
+|---|---|---|
+| `user` (default) | `user_styles.json` only | `backups/` next to that file |
+| `internal` | the bundled `skutils_style_selector/styles.json`: top-level `sections` order plus each bundled entry's order, `section` and `pinned` flag | `tools/backups/styles-<timestamp>.json` |
+
+The editor always shows the merged library, so in `internal` mode your current
+user-layer order and pins are visible and a save bakes exactly that
+organisation into `styles.json`. Prompts, negatives, templates, thumbnails,
+`version` and `credits` are left untouched. User-only styles and overrides are
+not copied into `styles.json`; they stay in the user layer and keep overlaying
+it.
 
 The tool resolves the user file with the plugin's own logic (the three steps
 above). Outside ComfyUI's interpreter `folder_paths` is unavailable, so it
@@ -283,26 +301,33 @@ also checks `COMFYUI_USER_DIR`, `COMFYUI_PATH` / `COMFYUI_BASE_PATH`, and
 ComfyUI Desktop's `config.json` (`basePath`). The user-directory file wins
 when it exists; otherwise an existing package-local
 `skutils_style_selector/user_styles.json` beside `styles.json` is used
-(gitignored, created on first save), with a note on startup. If neither
-exists, a new file is created in the user directory, or package-locally when
-no user directory was found. `--user-styles` overrides all of this.
+(gitignored, created on the first `user`-target save), with a note on startup.
+If neither exists, a new file is created in the user directory, or
+package-locally when no user directory was found. `--user-styles` overrides
+all of this. In `internal` mode the file is only read (for the merged view),
+so it may be absent.
 
-Options: `--port N` (default 8765, `0` = random), `--library PATH` (the
-bundled file to read; default `skutils_style_selector/styles.json`, never
-written), `--user-styles PATH`, `--no-browser`.
+Options: `--target user|internal`, `--port N` (default 8765, `0` = random),
+`--library PATH` (the bundled file; read in both modes, written only by
+`internal`), `--user-styles PATH` (read in both modes, written only by
+`user`), `--no-browser`.
 
 It serves a page on `127.0.0.1` only, with a per-run token in the printed URL.
-Drag styles by their grip, pin them, move them between sections (a bundled
-style's recategorization becomes a `section` override), and save. Saving
-writes **only** `user_styles.json` — `styles.json` is byte-for-byte
-untouched — with a timestamped backup in a `backups/` folder next to the user
-file. The organizer cannot edit prompts or create styles; use the picker's
-editor for those.
+Drag styles by their grip, pin them, move them between sections (in `user`
+mode a bundled style's recategorization becomes a `section` override; in
+`internal` mode the bundled entry's `section` is rewritten), and save. Saves
+are atomic and always preceded by a timestamped backup. In `user` mode
+`styles.json` is byte-for-byte untouched; reopen the picker and no restart is
+needed. In `internal` mode restart ComfyUI — the bundled library is cached
+once per process — and note that a user-layer `layout.order` still wins in
+the picker until that file (or its `layout`) is removed. Re-running
+`scripts/build_style_library.py` replaces `styles.json` and discards the
+organisation saved there.
 
-Reopen the picker in ComfyUI to see the new order; no restart is needed. For
-development, a separate checkout and the plugin agree on the package-local
-fallback, so an explicit path is normally unnecessary; pass `--user-styles`
-only to target another ComfyUI profile or a different file.
+The organizer cannot edit prompts or create styles; use the picker's editor
+for those. For development, a separate checkout and the plugin agree on the
+package-local fallback, so an explicit path is normally unnecessary; pass
+`--user-styles` only to target another ComfyUI profile or a different file.
 
 ## Bundled library
 
@@ -412,8 +437,9 @@ existing OreX and Clio readers. See
 - `scripts/build_style_library.py` — generator for the bundled library.
 - `scripts/merge_classified_styles.py` — comparison merge for the Classified
   set (`styles2.json`; never edits the live library).
-- `tools/reorganize_styles.py` — local organizer for the user layer's layout
-  and sections.
+- `tools/reorganize_styles.py` — local organizer; saves organisation to the
+  user layer by default, or rewrites `styles.json` with
+  `--target internal`.
 - `save_compressed_weppy/download_name.py` — download-name reader.
 
 ## Credits and licensing
@@ -445,7 +471,7 @@ without positive prose are excluded with it.
 | My edits/order vanished after a plugin update | They should not — they are in `user_styles.json` under ComfyUI's user directory, which plugin updates never touch. Check that the file exists there and is valid JSON. A corrupt file is reported in the ComfyUI console and treated as empty for reading (writes refuse to overwrite it); fix it or restore a backup from the `backups/` folder next to it. The package-local developer fallback beside `styles.json` is the exception: a reinstall can remove it, so move it to the user directory for data you want to keep |
 | Style save fails with *already exists* | Names are unique case-insensitively across bundled + user styles. Bundled styles are edited in place (their name is fixed); pick a different name for a new style |
 | Save fails with *user directory unavailable* | ComfyUI's `folder_paths` exposes neither `get_user_directory()` nor `base_path`, and the package-local fallback beside `styles.json` is not writable. Check the ComfyUI installation and the custom-node folder's permissions |
-| Organizer changes do not appear in the picker | Reopen the picker — it fetches the library on every open. No restart is needed. If **Settings → skkut-utils → Style Selector → Section order** is customized, it overrides the saved section order (within-section order and pins still apply) |
+| Organizer changes do not appear in the picker | With the default `--target user`, reopen the picker — it fetches the library on every open, no restart needed. With `--target internal`, **restart ComfyUI**: the bundled library is cached once per process. In both cases, if **Settings → skkut-utils → Style Selector → Section order** is customized, it overrides the saved section order (within-section order and pins still apply). After an `internal` save, a user-layer `layout.order` still wins in the picker until that file (or its `layout`) is removed |
 | Organizer cannot find the user directory | It no longer errors: when detection fails it edits the package-local `skutils_style_selector/user_styles.json` beside `styles.json` (gitignored) and prints a note. Pass `--user-styles "<ComfyUI>/user/default/skkut_style_selector/user_styles.json"` to target a specific profile |
 | Organizer edits a different file than the picker | Both use the same precedence: the user-directory file when it exists, otherwise the package-local one. The organizer prints the file it is editing; the picker uses the same rule at runtime. Rename/remove the unwanted file or pass `--user-styles` |
 | `file_name` is empty | No selected name resolved against the library (or `select_styles` is empty) |

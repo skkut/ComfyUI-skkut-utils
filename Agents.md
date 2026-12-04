@@ -39,7 +39,7 @@ web/                               # Single WEB_DIRECTORY: one JS file per featu
     skutils_style_selector.js
 scripts/                           # Dev-only generators (excluded from the package)
 tools/                             # Dev-only utilities (excluded from the package)
-    reorganize_styles.py           #   visual editor for the user styles layer (layout only)
+    reorganize_styles.py           #   visual editor for style layout (user layer by default; --target internal rewrites styles.json)
     README.md                      #   usage for the tools above
     backups/                       #   generated save backups (gitignored)
 docs/                              # One markdown file per feature (see rule below)

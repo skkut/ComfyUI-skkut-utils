@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Local tool: visual editor for the Skutils Style Selector's user layer.
+"""Local tool: visual editor for the Skutils Style Selector's organisation.
 
 This is **not** part of the ComfyUI plugin. It lives in ``tools/``, is never
 imported by the repo, and is excluded from the Comfy Registry package by
@@ -7,54 +7,69 @@ imported by the repo, and is excluded from the Comfy Registry package by
 
 What it does
 ------------
-Serves a small editor for the **user styles file**
-(``<ComfyUI user dir>/default/skkut_style_selector/user_styles.json``), shown
-on top of the read-only bundled library. When that file does not exist, the
-package-local ``skutils_style_selector/user_styles.json`` beside ``styles.json``
-is used instead (gitignored; the plugin reads it too):
+Serves a small editor for the **merged** style library (bundled styles.json
+plus the user layer), with two save targets (``--target``):
+
+  * ``user`` (default) saves to the **user styles file**
+    (``<ComfyUI user dir>/default/skkut_style_selector/user_styles.json``).
+    When that file does not exist, the package-local
+    ``skutils_style_selector/user_styles.json`` beside ``styles.json`` is used
+    instead (gitignored; the plugin reads it too). ``styles.json`` itself is
+    never written in this mode.
+  * ``internal`` saves the displayed organisation directly into the bundled
+    ``skutils_style_selector/styles.json`` (section order, style order,
+    per-style section and pins). The user layer is still read to build the
+    merged view, but it is not written; user-only styles and overrides stay
+    there and keep overlaying the bundled file at runtime.
+
+Edits:
 
   * drag a style (by its grip) to reorder it inside its section;
   * pin styles to anchor them in place — pinning never reorders, pinned rows
     cannot be moved, and a contiguous pinned block at the top of a section
     stays on top (move-to-top inserts directly below it);
   * use each row's dropdown to move a style to another section, or create
-    a new section — for a bundled style this is stored as a section override;
+    a new section — in ``user`` mode a bundled style gets a section override,
+    in ``internal`` mode the bundled entry's section is rewritten;
   * search/filter to find styles quickly;
   * save the layout (section order, style order, pins, recategorized
-    sections) to the user styles file only (atomic write + timestamped
-    backup next to it).
+    sections) atomically, with a timestamped backup first.
 
-``skutils_style_selector/styles.json`` is treated as **read-only**. A plugin
-update replaces it; everything saved here survives, because the plugin merges
-the bundled and user layers at read time. New styles and prompt/negative/
-template/thumbnail edits are made in the picker's editor inside ComfyUI; this
-tool focuses on organisation.
+New styles and prompt/negative/template/thumbnail edits are made in the
+picker's editor inside ComfyUI; this tool focuses on organisation.
 
 Usage
 -----
     python tools/reorganize_styles.py
+    python tools/reorganize_styles.py --target internal
 
 Options:
+    --target user|internal  where Save writes (default: user). ``internal``
+                          rewrites the bundled styles.json itself.
     --port N              port on 127.0.0.1 (default 8765; 0 = random free port)
-    --library PATH        bundled styles.json to read (default:
-                          skutils_style_selector/styles.json; never written)
-    --user-styles PATH    user_styles.json to edit. Default: ComfyUI's user
-                          directory (resolved through ``folder_paths`` when
-                          importable, then ``COMFYUI_USER_DIR`` /
-                          ``COMFYUI_PATH``, ComfyUI Desktop's config, or a
-                          ``user/`` folder around the checkout). If the user
-                          directory is unavailable, the package-local
+    --library PATH        bundled styles.json (default:
+                          skutils_style_selector/styles.json). Read in both
+                          modes; written only with ``--target internal``.
+    --user-styles PATH    user_styles.json. Default: ComfyUI's user directory
+                          (resolved through ``folder_paths`` when importable,
+                          then ``COMFYUI_USER_DIR`` / ``COMFYUI_PATH``,
+                          ComfyUI Desktop's config, or a ``user/`` folder
+                          around the checkout). If the user directory is
+                          unavailable, the package-local
                           ``skutils_style_selector/user_styles.json`` beside
                           ``styles.json`` is used (gitignored; created on the
-                          first save).
+                          first save). Read in both modes; written only with
+                          ``--target user``.
     --no-browser          do not open the browser automatically
 
 Only 127.0.0.1 is bound, and every request requires a per-run random token,
 so other machines and random web pages cannot read or overwrite the file.
 The token is part of the URL printed on startup.
 
-No ComfyUI restart is needed: the plugin reads the user file fresh on every
-picker open and on every node execution.
+With ``--target user`` no ComfyUI restart is needed: the plugin reads the user
+file fresh on every picker open and on every node execution. With
+``--target internal`` restart ComfyUI after saving — the bundled library is
+cached once per process.
 """
 
 from __future__ import annotations
@@ -66,6 +81,7 @@ import json
 import os
 import secrets
 import shutil
+import tempfile
 import threading
 import time
 import webbrowser
@@ -228,16 +244,17 @@ def _desired_order(raw_order, sections, styles):
     return desired
 
 
-def _make_backup(path):
-    """Copy the user file into a ``backups/`` folder beside it."""
+def _make_backup(path, directory=None, prefix="user-styles"):
+    """Copy ``path`` into a ``backups/`` folder and prune old copies."""
     if not os.path.exists(path):
         return None
-    directory = os.path.join(os.path.dirname(os.path.abspath(path)), "backups")
+    if directory is None:
+        directory = os.path.join(os.path.dirname(os.path.abspath(path)), "backups")
     os.makedirs(directory, exist_ok=True)
     stamp = datetime.now().strftime("%Y%m%d-%H%M%S-%f")[:-3]
-    destination = os.path.join(directory, f"user-styles-{stamp}.json")
+    destination = os.path.join(directory, f"{prefix}-{stamp}.json")
     shutil.copy2(path, destination)
-    backups = sorted(glob.glob(os.path.join(directory, "user-styles-*.json")))
+    backups = sorted(glob.glob(os.path.join(directory, f"{prefix}-*.json")))
     for old in backups[:-BACKUPS_KEPT]:
         try:
             os.remove(old)
@@ -327,6 +344,108 @@ def save_layout(bundled_path, user_path, payload):
     return len(desired), backup, pinned
 
 
+def _is_raw_style(entry):
+    """The bundled parser's entry predicate, applied to on-disk entries."""
+    return (
+        isinstance(entry, dict)
+        and isinstance(entry.get("name"), str)
+        and bool(entry["name"].strip())
+        and isinstance(entry.get("prompt"), str)
+    )
+
+
+def _write_bundled(path, raw):
+    """Atomically write a bundled styles.json, keeping its on-disk format."""
+    directory = os.path.dirname(os.path.abspath(path))
+    os.makedirs(directory, exist_ok=True)
+    handle, temporary = tempfile.mkstemp(
+        prefix=".styles-", suffix=".json", dir=directory
+    )
+    try:
+        with os.fdopen(handle, "w", encoding="utf-8", newline="\n") as stream:
+            json.dump(raw, stream, ensure_ascii=False, indent=1)
+            stream.write("\n")
+        os.replace(temporary, path)
+    except BaseException:
+        try:
+            os.unlink(temporary)
+        except OSError:
+            pass
+        raise
+
+
+def save_internal_layout(bundled_path, user_path, payload):
+    """Write the editor's organisation into the bundled ``styles.json``.
+
+    The editor always shows the merged library, so the payload is validated
+    against that merged view.  Only organisation is written: the order of
+    bundled entries, each entry's ``section``, ``pinned`` flags and the
+    top-level ``sections`` order.  Prompts, negatives, templates, thumbnails
+    and credits are left untouched.  User-only styles and overrides are not
+    written here — they stay in the user layer and keep overlaying the
+    bundled file at runtime.
+    """
+    if not isinstance(payload, dict):
+        raise SaveError("Request body must be a JSON object.")
+    sections = _clean_sections(payload.get("sections"))
+
+    with _save_lock:
+        try:
+            raw = read_library(bundled_path)
+        except (OSError, ValueError) as error:
+            raise SaveError(f"Could not read {bundled_path}: {error}") from error
+        try:
+            user = read_user_data(user_path)
+        except (OSError, ValueError) as error:
+            raise SaveError(
+                f"Could not read the user styles file {user_path}: {error}"
+            ) from error
+
+        bundled = LIBRARY.parse_bundled(raw)
+        merged = LIBRARY.merge_library(bundled, user)
+        desired = _desired_order(payload.get("order"), sections, merged["styles"])
+
+        bundled_names = {style["name"] for style in bundled["styles"]}
+        raw_styles = raw.get("styles") if isinstance(raw.get("styles"), list) else []
+        raw_valid = [entry for entry in raw_styles if _is_raw_style(entry)]
+        raw_by_name = {entry["name"]: entry for entry in raw_valid}
+        invalid = [entry for entry in raw_styles if not _is_raw_style(entry)]
+
+        ordered = []
+        pinned = 0
+        for item in desired:
+            name = item["name"]
+            if name not in bundled_names:
+                continue  # user-only style: it stays in the user layer
+            entry = raw_by_name.get(name)
+            if entry is None:
+                continue
+            entry["section"] = item["section"]
+            if item["pinned"]:
+                entry["pinned"] = True
+                pinned += 1
+            else:
+                entry.pop("pinned", None)
+            ordered.append(entry)
+
+        placed = {entry["name"] for entry in ordered}
+        # A bundled style shadowed by a same-named user style is absent from
+        # the merged view; keep its entry rather than dropping it.
+        leftovers = [entry for entry in raw_valid if entry["name"] not in placed]
+
+        raw["sections"] = sections
+        raw["styles"] = ordered + leftovers + invalid
+
+        backup = _make_backup(
+            bundled_path,
+            directory=os.path.join(REPO_ROOT, "tools", "backups"),
+            prefix="styles",
+        )
+        _write_bundled(bundled_path, raw)
+
+    return len(ordered), backup, pinned
+
+
 # ---------------------------------------------------------------------------
 # HTTP server
 # ---------------------------------------------------------------------------
@@ -401,7 +520,13 @@ class EditorHandler(BaseHTTPRequestHandler):
             self._send_json(
                 200,
                 {
-                    "path": self.server.user_path,
+                    "target": self.server.target,
+                    "path": (
+                        self.server.library_path
+                        if self.server.target == "internal"
+                        else self.server.user_path
+                    ),
+                    "user_path": self.server.user_path,
                     "bundled_path": self.server.library_path,
                     "version": merged.get("version", 1),
                     "credits": merged.get("credits", {}),
@@ -483,9 +608,14 @@ class EditorHandler(BaseHTTPRequestHandler):
             return
 
         try:
-            count, backup, pinned = save_layout(
-                self.server.library_path, self.server.user_path, payload
-            )
+            if self.server.target == "internal":
+                count, backup, pinned = save_internal_layout(
+                    self.server.library_path, self.server.user_path, payload
+                )
+            else:
+                count, backup, pinned = save_layout(
+                    self.server.library_path, self.server.user_path, payload
+                )
         except SaveError as error:
             self._deny(400, str(error))
             return
@@ -648,6 +778,33 @@ INDEX_HTML = r"""<!doctype html>
     max-width: 260px;
   }
   .counts { color: var(--muted); font-size: 11px; white-space: nowrap; }
+  .mode-note {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 18px;
+    background: rgba(242, 201, 76, .1);
+    border-bottom: 1px solid rgba(242, 201, 76, .35);
+    color: var(--warn);
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .mode-note[hidden] { display: none; }
+  .mode-note-text { flex: 1; min-width: 0; }
+  .mode-note-close {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    background: transparent;
+    color: var(--warn);
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .mode-note-close:hover { background: rgba(242, 201, 76, .16); border-color: rgba(242, 201, 76, .4); }
   main { padding: 4px 18px 40px; max-width: 1280px; margin: 0 auto; }
   .group {
     margin: 16px 0;
@@ -928,7 +1085,7 @@ INDEX_HTML = r"""<!doctype html>
   <div class="brand">
     <span class="logo">Skutils</span>
     <span class="sub">Style Editor</span>
-    <span class="badge">LOCAL</span>
+    <span class="badge" id="modeBadge">LOCAL</span>
   </div>
   <div class="path" id="filePath" title=""></div>
   <div class="actions">
@@ -942,8 +1099,12 @@ INDEX_HTML = r"""<!doctype html>
   <select id="sectionFilter" title="Show one section"></select>
   <span class="counts" id="counts"></span>
 </div>
+<div class="mode-note" id="modeNote" hidden>
+  <span class="mode-note-text" id="modeNoteText"></span>
+  <button type="button" class="mode-note-close" id="modeNoteClose" title="Dismiss" aria-label="Dismiss">×</button>
+</div>
 <main id="sections"></main>
-<footer>
+<footer id="footer">
   Drag a row by its <strong>⠿</strong> grip to reorder it within its section, use <strong>↑</strong> /
   <strong>↓</strong> for single steps, or <strong>⤒</strong> / <strong>⤓</strong> to jump to the top or
   bottom. Use the dropdown on a row to move it to another section; choosing
@@ -983,6 +1144,11 @@ INDEX_HTML = r"""<!doctype html>
   var saveBtn = document.getElementById("saveBtn");
   var reloadBtn = document.getElementById("reloadBtn");
   var filePathEl = document.getElementById("filePath");
+  var modeBadge = document.getElementById("modeBadge");
+  var modeNote = document.getElementById("modeNote");
+  var modeNoteText = document.getElementById("modeNoteText");
+  var modeNoteClose = document.getElementById("modeNoteClose");
+  var footerEl = document.getElementById("footer");
   var lightbox = document.getElementById("lightbox");
   var lbImage = document.getElementById("lbImage");
   var lbPlaceholder = document.getElementById("lbPlaceholder");
@@ -1005,6 +1171,7 @@ INDEX_HTML = r"""<!doctype html>
   var searchTimer = null;
   var lbList = [];
   var lbIndex = -1;
+  var modeNoteDismissed = false;
 
   // -- small helpers -----------------------------------------------------
 
@@ -1092,6 +1259,35 @@ INDEX_HTML = r"""<!doctype html>
 
   // -- loading -----------------------------------------------------------
 
+  var DEFAULT_FOOTER = footerEl.innerHTML;
+
+  function applyTarget(data) {
+    var internal = data.target === "internal";
+    modeBadge.textContent = internal ? "INTERNAL" : "LOCAL";
+    modeBadge.title = internal
+      ? "Save writes the bundled styles.json"
+      : "Save writes the user styles file";
+    modeNote.hidden = !internal || modeNoteDismissed;
+    if (internal) {
+      modeNoteText.textContent = "Internal mode: Save rewrites " +
+        (data.path || "styles.json") + " (order, sections and pins). A backup " +
+        "is kept in tools/backups/. The user styles layer still overlays it " +
+        "in ComfyUI — restart ComfyUI to reload the bundled file.";
+      footerEl.innerHTML =
+        "Drag a row by its <strong>⠿</strong> grip to reorder it within its " +
+        "section, use <strong>↑</strong> / <strong>↓</strong> for single steps, " +
+        "or <strong>⤒</strong> / <strong>⤓</strong> to jump. The dropdown moves " +
+        "a style to another section. Click any thumbnail for a full-size " +
+        "preview (<strong>←</strong> / <strong>→</strong> to browse, " +
+        "<strong>Esc</strong> to close). Saving rewrites the bundled " +
+        "<code>styles.json</code> — a timestamped backup is kept in " +
+        "<code>tools/backups/</code>. The user styles layer still overlays it " +
+        "in ComfyUI; restart ComfyUI to load the rewritten library.";
+    } else {
+      footerEl.innerHTML = DEFAULT_FOOTER;
+    }
+  }
+
   async function load() {
     setStatus("Loading…");
     var response = await fetch("/api/library", { headers: API_HEADERS, cache: "no-store" });
@@ -1124,8 +1320,14 @@ INDEX_HTML = r"""<!doctype html>
 
     total = (data.styles || []).length;
     filePathEl.textContent = data.path || "";
-    filePathEl.title = "User styles (writable): " + (data.path || "(none)") +
-      "\nBundled library (read-only): " + (data.bundled_path || "");
+    if (data.target === "internal") {
+      filePathEl.title = "Internal styles.json (writable): " + (data.path || "(none)") +
+        "\nUser styles layer (read-only here): " + (data.user_path || "(none)");
+    } else {
+      filePathEl.title = "User styles (writable): " + (data.path || "(none)") +
+        "\nBundled library (read-only): " + (data.bundled_path || "");
+    }
+    applyTarget(data);
     document.title = "Skutils Style Editor — " + total + " styles";
 
     setDirty(false);
@@ -1748,6 +1950,10 @@ INDEX_HTML = r"""<!doctype html>
 
   saveBtn.addEventListener("click", save);
   reloadBtn.addEventListener("click", reload);
+  modeNoteClose.addEventListener("click", function () {
+    modeNoteDismissed = true;
+    modeNote.hidden = true;
+  });
 
   lbClose.addEventListener("click", closeLightbox);
   lbPrev.addEventListener("click", function () { stepLightbox(-1); });
@@ -1834,8 +2040,19 @@ def resolve_user_styles_path(explicit):
 def main(argv=None):
     parser = argparse.ArgumentParser(
         description=(
-            "Local-only visual editor for the Skutils Style Selector's user "
-            "styles layer (the bundled styles.json is read-only)."
+            "Local-only visual editor for the Skutils Style Selector's "
+            "organisation. Save to the user styles file (default) or, with "
+            "--target internal, rewrite the bundled styles.json itself."
+        ),
+    )
+    parser.add_argument(
+        "--target",
+        choices=("user", "internal"),
+        default="user",
+        help=(
+            "Where Save writes: 'user' edits user_styles.json (default; "
+            "styles.json is never modified); 'internal' rewrites the bundled "
+            "styles.json itself (order, sections, pins)."
         ),
     )
     parser.add_argument(
@@ -1848,18 +2065,19 @@ def main(argv=None):
         "--library",
         default=DEFAULT_LIBRARY,
         help=(
-            "Bundled styles.json to read (default: "
-            "skutils_style_selector/styles.json). Never written."
+            "Bundled styles.json (default: skutils_style_selector/styles.json). "
+            "Read in both modes; written only with --target internal."
         ),
     )
     parser.add_argument(
         "--user-styles",
         default=None,
         help=(
-            "user_styles.json to edit. Default: ComfyUI's user directory "
+            "user_styles.json. Default: ComfyUI's user directory "
             "(folder_paths, COMFYUI_USER_DIR/COMFYUI_PATH, ComfyUI Desktop's "
             "config, or the checkout layout); while its user_styles.json does "
-            "not exist, the package-local file beside styles.json is used."
+            "not exist, the package-local file beside styles.json is used. "
+            "Read in both modes; written only with --target user."
         ),
     )
     parser.add_argument(
@@ -1887,11 +2105,18 @@ def main(argv=None):
         except Exception as error:  # noqa: BLE001 - fail fast with a clear message
             parser.error(f"Could not read {user_path}: {error}")
     else:
-        print(
-            f"  Note: {user_path} does not exist yet; it is created on the first save.",
-            flush=True,
-        )
-    if using_local and not args.user_styles:
+        if args.target == "user":
+            print(
+                f"  Note: {user_path} does not exist yet; it is created on the first save.",
+                flush=True,
+            )
+        else:
+            print(
+                f"  Note: {user_path} does not exist; the editor shows the "
+                "bundled library only.",
+                flush=True,
+            )
+    if args.target == "user" and using_local and not args.user_styles:
         if LIBRARY._user_directory():
             print(
                 "  Note: editing the package-local user_styles.json beside styles.json\n"
@@ -1916,6 +2141,7 @@ def main(argv=None):
     server.token = token
     server.library_path = library_path
     server.user_path = user_path
+    server.target = args.target
     port = server.server_address[1]
     server.allowed_origins = {
         f"http://127.0.0.1:{port}",
@@ -1923,18 +2149,37 @@ def main(argv=None):
     }
 
     url = f"http://127.0.0.1:{port}/?token={token}"
-    backup_dir = os.path.join(os.path.dirname(os.path.abspath(user_path)), "backups")
+    if args.target == "internal":
+        backup_dir = os.path.join(REPO_ROOT, "tools", "backups")
+    else:
+        backup_dir = os.path.join(os.path.dirname(os.path.abspath(user_path)), "backups")
     print(
         "Skutils Style Editor — local utility (not part of the plugin package)",
         flush=True,
     )
-    print(f"  Bundled (read-only): {library_path}", flush=True)
-    print(f"  User styles:         {user_path}", flush=True)
+    print(f"  Target (writable):   {args.target}", flush=True)
+    print(f"  Bundled styles.json: {library_path}", flush=True)
+    print(f"  User styles layer:   {user_path}", flush=True)
     print(f"  Editor:              {url}", flush=True)
-    print("  Saves write only the user styles file; styles.json is never modified.", flush=True)
+    if args.target == "internal":
+        print(
+            "  Saves rewrite the bundled styles.json (order, sections, pins); "
+            "the user layer is never written.",
+            flush=True,
+        )
+        print(
+            "  The user layer still overlays it in ComfyUI; restart ComfyUI "
+            "to reload the rewritten styles.json.",
+            flush=True,
+        )
+    else:
+        print("  Saves write only the user styles file; styles.json is never modified.", flush=True)
     print(f"  Backups: {backup_dir}", flush=True)
-    print("  Reopen the picker in ComfyUI to see the changes — no restart needed.", flush=True)
-    print("  Press Ctrl+C to stop.", flush=True)
+    if args.target == "internal":
+        print("  Press Ctrl+C to stop.", flush=True)
+    else:
+        print("  Reopen the picker in ComfyUI to see the changes — no restart needed.", flush=True)
+        print("  Press Ctrl+C to stop.", flush=True)
 
     if not args.no_browser:
         try:
