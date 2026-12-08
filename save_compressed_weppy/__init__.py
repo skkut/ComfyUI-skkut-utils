@@ -42,13 +42,36 @@ async def save_compressed_weppy_endpoint(request):
     prompt = post_data.get("prompt")
     workflow = post_data.get("workflow")
 
+    if not isinstance(filename, str) or not filename:
+        return web.json_response(
+            {"status": "error", "message": "A filename is required"}, status=400
+        )
+    if not isinstance(subfolder, str):
+        return web.json_response(
+            {"status": "error", "message": "subfolder must be a string"}, status=400
+        )
+    if not isinstance(type, str):
+        return web.json_response(
+            {"status": "error", "message": "type must be a string"}, status=400
+        )
+
     image_dir = folder_paths.get_directory_by_type(type)
     if image_dir is None:
         return web.json_response({"status": "error", "message": f"Unknown type {type}"}, status=400)
 
-    image_path = os.path.join(image_dir, subfolder, filename)
-    if not os.path.exists(image_path):
+    # The filename/subfolder pair comes from the browser and may be absolute
+    # or contain `..`. Confine the resolved path to the selected ComfyUI
+    # directory; realpath also catches symlinks that escape it.
+    root = os.path.realpath(image_dir)
+    candidate = os.path.realpath(os.path.join(root, subfolder, filename))
+    try:
+        inside = os.path.commonpath([root, candidate]) == root
+    except ValueError:  # different drives on Windows
+        inside = False
+    if not inside or not os.path.isfile(candidate):
         return web.json_response({"status": "error", "message": "Image not found"}, status=404)
+
+    image_path = candidate
 
     try:
         img = Image.open(image_path)

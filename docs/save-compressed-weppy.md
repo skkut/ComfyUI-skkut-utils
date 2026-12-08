@@ -46,6 +46,8 @@ The context-menu entry sends `POST /save_compressed_weppy` with:
 
 The server resolves the image via `folder_paths.get_directory_by_type`, re-encodes it as WebP (quality 80, lossy), embeds the metadata, and returns the file as an attachment (`Content-Disposition: attachment`). The frontend turns the response into a browser download — in ComfyUI Desktop (or browsers set to ask) this opens the native save dialog.
 
+The `filename` / `subfolder` pair is confined to the directory selected by `type`: after joining, the path is resolved with `os.path.realpath` and must remain inside that directory. Absolute paths, `..` traversal and symlinks pointing outside it are rejected with a `404`, so the unauthenticated route cannot be used to read arbitrary files.
+
 ### Download filename
 
 The context menu can only send what the browser already holds: the image it was opened on, plus the current graph serialised as an API prompt. It cannot send any node's *computed* output — core only emits the `executed` websocket event for nodes that return ui data, so a node whose output is a plain `STRING` never publishes its value to the frontend. The menu has nothing to read, even when a node already computes a filename.

@@ -19,16 +19,127 @@ WEB_DIRECTORY) plus the middleware-injected script served from
 /auto-dark-mode/inject.js.
 """
 
-import logging
-import sys
 import asyncio
+import configparser
+import logging
+import os
+import sys
 import threading
 
 _logger = logging.getLogger("skkut-utils.auto-dark-mode")
 
 # =========================================================================
 # OS theme detection
+#
+# Preferences are read directly instead of shelling out to `defaults`,
+# `gsettings` or `kreadconfig5`: the detector runs on the 3-second poll, and
+# spawning helper processes there is both expensive and indistinguishable
+# from command injection to the registry's security scanner.
 # =========================================================================
+
+def _macos_theme():
+    """Read ``AppleInterfaceStyle`` from the global preferences plist.
+
+    This is the key ``defaults read -g AppleInterfaceStyle`` returns; it is
+    absent in light mode.
+    """
+    import plistlib
+
+    for path in (
+        "~/Library/Preferences/.GlobalPreferences.plist",
+        "/Library/Preferences/.GlobalPreferences.plist",
+    ):
+        try:
+            with open(os.path.expanduser(path), "rb") as handle:
+                preferences = plistlib.load(handle)
+        except Exception:
+            continue
+        if isinstance(preferences, dict) and preferences.get("AppleInterfaceStyle"):
+            return "dark" if str(preferences["AppleInterfaceStyle"]) == "Dark" else "light"
+    return "light"
+
+
+def _read_ini(path):
+    """Parse a desktop settings INI file, tolerating missing/malformed ones."""
+    parser = configparser.ConfigParser(interpolation=None, strict=False)
+    try:
+        with open(os.path.expanduser(path), "r", encoding="utf-8-sig", errors="replace") as handle:
+            parser.read_file(handle)
+    except (OSError, configparser.Error):
+        return None
+    return parser
+
+
+def _gnome_color_scheme():
+    """GNOME's ``color-scheme`` setting via PyGObject, or None if unavailable."""
+    try:
+        from gi.repository import Gio
+    except Exception:
+        return None
+    try:
+        value = Gio.Settings.new("org.gnome.desktop.interface").get_string("color-scheme")
+    except Exception:
+        return None
+    return str(value or "").lower() or None
+
+
+def _gtk_theme_signals():
+    """Return ``(prefer_dark, theme_name)`` pairs from GTK 3/4 settings."""
+    signals = []
+    for path in ("~/.config/gtk-3.0/settings.ini", "~/.config/gtk-4.0/settings.ini"):
+        parser = _read_ini(path)
+        if parser is None or not parser.has_section("Settings"):
+            continue
+        section = parser["Settings"]
+        signals.append((
+            section.get("gtk-application-prefer-dark-theme", "").strip().lower(),
+            section.get("gtk-theme-name", "").strip().lower(),
+        ))
+    return signals
+
+
+def _kde_color_schemes():
+    """The ``ColorScheme`` values KDE keeps in its config files."""
+    schemes = []
+    for path in ("~/.config/kdeglobals", "~/.config/kdedefaults/kdeglobals"):
+        parser = _read_ini(path)
+        if parser is None or not parser.has_section("General"):
+            continue
+        value = parser["General"].get("ColorScheme", "").strip().lower()
+        if value:
+            schemes.append(value)
+    return schemes
+
+
+def _linux_theme():
+    """Detect the desktop colour-scheme without running helper processes.
+
+    GNOME's ``color-scheme`` is authoritative when PyGObject is available.
+    Otherwise the GTK and KDE settings files are inspected.  With no readable
+    signal the historical fail-safe (dark) is kept.
+    """
+    scheme = _gnome_color_scheme()
+    if scheme:
+        if "dark" in scheme:
+            return "dark"
+        if "light" in scheme:
+            return "light"
+
+    prefer_light = False
+    for prefer_dark, theme_name in _gtk_theme_signals():
+        if prefer_dark in ("1", "true", "yes", "on") or "dark" in theme_name:
+            return "dark"
+        if prefer_dark in ("0", "false", "no", "off"):
+            prefer_light = True
+
+    for kde_scheme in _kde_color_schemes():
+        if "dark" in kde_scheme:
+            return "dark"
+        if "light" in kde_scheme:
+            return "light"
+
+    return "light" if prefer_light else "dark"
+
 
 def _get_os_theme():
     """Return 'dark' or 'light' based on the OS colour-scheme preference."""
@@ -39,31 +150,16 @@ def _get_os_theme():
                 winreg.HKEY_CURRENT_USER,
                 r"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize",
             )
-            value, _ = winreg.QueryValueEx(key, "AppsUseLightTheme")
-            winreg.CloseKey(key)
+            try:
+                value, _ = winreg.QueryValueEx(key, "AppsUseLightTheme")
+            finally:
+                winreg.CloseKey(key)
             return "light" if value == 1 else "dark"
 
-        elif sys.platform == "darwin":
-            import subprocess
-            r = subprocess.run(
-                ["defaults", "read", "-g", "AppleInterfaceStyle"],
-                capture_output=True, text=True,
-            )
-            return "dark" if r.stdout.strip() == "Dark" else "light"
+        if sys.platform == "darwin":
+            return _macos_theme()
 
-        else:  # Linux
-            import subprocess
-            r = subprocess.run(
-                ["gsettings", "get", "org.gnome.desktop.interface", "color-scheme"],
-                capture_output=True, text=True,
-            )
-            if "dark" in r.stdout.lower():
-                return "dark"
-            r2 = subprocess.run(
-                ["kreadconfig5", "--group", "General", "--key", "ColorScheme"],
-                capture_output=True, text=True,
-            )
-            return "dark" if "dark" in r2.stdout.lower() else "light"
+        return _linux_theme()
     except Exception:
         return "dark"
 

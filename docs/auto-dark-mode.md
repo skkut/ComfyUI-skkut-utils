@@ -22,10 +22,10 @@ On server startup, `_get_os_theme()` reads the actual OS colour-scheme:
 | OS | Mechanism |
 |---|---|
 | Windows | Registry: `HKCU\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize\AppsUseLightTheme` |
-| macOS | `defaults read -g AppleInterfaceStyle` |
-| Linux | `gsettings get org.gnome.desktop.interface color-scheme` (GNOME), falling back to `kreadconfig5` (KDE) |
+| macOS | `~/Library/Preferences/.GlobalPreferences.plist` — the `AppleInterfaceStyle` key, read with `plistlib` |
+| Linux | GNOME's `org.gnome.desktop.interface color-scheme` through PyGObject (`Gio.Settings`) when available; otherwise the GTK 3/4 `settings.ini` files (`gtk-application-prefer-dark-theme`, `gtk-theme-name`) and KDE `kdeglobals` (`ColorScheme`) are read directly |
 
-Detection failures default to `dark`. The detected theme is embedded into the injected JavaScript so it is authoritative from the first page load (Electron's `matchMedia` can disagree with the real OS setting on ComfyUI Desktop).
+Detection reads preference files instead of running helper processes (`defaults`, `gsettings`, `kreadconfig5`), so the 3-second poll stays cheap. Detection failures default to `dark`. The detected theme is embedded into the injected JavaScript so it is authoritative from the first page load (Electron's `matchMedia` can disagree with the real OS setting on ComfyUI Desktop).
 
 ### 2. Applying the theme (injected JavaScript)
 
