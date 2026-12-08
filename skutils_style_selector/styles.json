@@ -1701,16 +1701,6 @@
    "thumb": "Young_Justice_Sleek_Animation_Still.webp"
   },
   {
-   "name": "American Comic Realism",
-   "section": "Comics",
-   "source": "clio",
-   "prompt": "highly polished comic-book realism emphasizing convincing anatomy, dramatic visual storytelling, cinematic composition, realistic material rendering, strong volumetric lighting, and detailed environmental integration, combining classical illustration discipline with modern entertainment-art sensibilities to create imagery that feels both grounded and iconic, reminiscent of Bryan Hitch and Alex Ross, inspired by The Ultimates and Kingdom Come.",
-   "negative": "flat cartoon fill, chibi proportions, sketchy loose lines, 3D CGI plastic sheen, anime eyes",
-   "template": null,
-   "thumb": "American_Comic_Realism.webp",
-   "pinned": true
-  },
-  {
    "name": "Comics Style",
    "section": "Comics",
    "source": "clio",
@@ -1745,6 +1735,15 @@
    "negative": "photorealistic rendering, gritty horror shading, 3D CGI render, muted muddy palette, stiff static posing",
    "template": null,
    "thumb": "Amanda_Conner_Illustration.webp"
+  },
+  {
+   "name": "American Comic Realism",
+   "section": "Comics",
+   "source": "clio",
+   "prompt": "highly polished comic-book realism emphasizing convincing anatomy, dramatic visual storytelling, cinematic composition, realistic material rendering, strong volumetric lighting, and detailed environmental integration, combining classical illustration discipline with modern entertainment-art sensibilities to create imagery that feels both grounded and iconic, reminiscent of Bryan Hitch and Alex Ross, inspired by The Ultimates and Kingdom Come.",
+   "negative": "flat cartoon fill, chibi proportions, sketchy loose lines, 3D CGI plastic sheen, anime eyes",
+   "template": null,
+   "thumb": "American_Comic_Realism.webp"
   },
   {
    "name": "European Prestige Comic",
@@ -2401,8 +2400,7 @@
    "prompt": "rough graphite animation drawing on paper, loose searching construction lines, light blue underdrawing, soft paper grain, inspired by Disney pencil tests, Glen Keane, Richard Williams, pencil test, rough animation, sketch, hand drawn.",
    "negative": "photorealistic anatomy, 3D CGI render, oil-painting texture, anime large-eye proportions, gritty horror shading",
    "template": null,
-   "thumb": "Pencil_Test_Animation_Drawing.webp",
-   "pinned": true
+   "thumb": "Pencil_Test_Animation_Drawing.webp"
   },
   {
    "name": "Drawing",
@@ -2425,64 +2423,13 @@
    "pinned": true
   },
   {
-   "name": "Hyperrealistic Colored-Pen Sketch",
-   "section": "Drawing",
-   "source": "clio",
-   "prompt": "A meticulously rendered drawing style built on dense, layered pen strokes that build tonal depth and material realism entirely through cross-hatching, stippling, and controlled ink-layering rather than blended shading, painstaking precision in capturing texture and light behavior with a fine-tipped, linear medium, an obsessive patience carried through countless overlapping passes to achieve photographic depth, a technically virtuosic tension between the rigidity of the pen medium and the softness of the rendered subject, and an intensely disciplined, prolonged-focus rendering intensity. Influenced by: hyperrealist pen-and-ink illustration technique, fine-liner cross-hatching method, contemporary colored-pen portrait artists, meticulous layered-ink rendering practice.",
-   "negative": "smooth airbrushed gradients, digital painting gloss, flat vector fill, 3D CGI render, loose unfinished sketch lines",
-   "template": null,
-   "thumb": "Hyperrealistic_Colored_Pen_Sketch.webp",
-   "pinned": true
-  },
-  {
-   "name": "Sketch",
-   "section": "Drawing",
-   "source": "clio",
-   "prompt": "A raw, immediate illustration style built on loose, gestural linework that captures form through confident, economical mark-making rather than exhaustive rendering, visible construction lines and searching strokes left intentionally unresolved, minimal tonal shading achieved through quick cross-hatching or light smudging rather than smooth gradation, an energetic sense of spontaneity and unfinished momentum carried through every line, and a raw, honest immediacy that values gesture and observation over polish. Influenced by: life-drawing sketch tradition, charcoal and graphite illustration technique, quick-study figure drawing, academic atelier sketching method.",
-   "negative": "fully rendered painting, polished vector lines, photorealistic texture, 3D CGI render, heavy opaque color fill",
-   "template": null,
-   "thumb": "Sketch.webp",
-   "pinned": true
-  },
-  {
-   "name": "Chinese Ink Drawing",
-   "section": "Drawing",
-   "source": "clio",
-   "prompt": "A meditative, gestural illustration style built on fluid, calligraphic brushwork that captures form through economical, confident strokes rather than exhaustive detail, deliberate negative space treated as an active compositional element carrying as much weight as rendered form, varying ink density achieved through brush pressure and water dilution rather than layered shading, a contemplative, breath-driven rhythm carried through unhurried, deliberate mark-making, and a timeless, philosophical restraint that values suggestion and empty space over exhaustive representation. Influenced by: traditional Chinese shuǐmò (ink-wash) painting tradition, literati brush-painting practice, Xu Beihong ink technique, classical Chinese calligraphy discipline.",
-   "negative": "dense crosshatched shading, opaque flat color, photorealistic texture, 3D CGI render, cluttered composition",
-   "template": null,
-   "thumb": "Chinese_Ink_Drawing.webp",
-   "pinned": true
-  },
-  {
-   "name": "Ink Pen Drawing",
-   "section": "Drawing",
-   "source": "clio",
-   "prompt": "A precise, linear illustration style built on confident, controlled strokes that construct every form entirely through line rather than blended tone, dense cross-hatching and stippling layered to achieve tonal depth purely through line density, a crisp, deliberate discipline carried through unhurried, considered mark-making, meticulous attention to line-weight variation suggesting weight and dimensionality, and a timeless, meticulous craftsmanship rooted in centuries of traditional pen-and-ink illustration practice. Influenced by: classical pen-and-ink illustration tradition, fine cross-hatching technique, engraving-adjacent linework practice, traditional academic drawing method.",
-   "negative": "flat digital color fill, soft airbrushed shading, photorealistic texture, 3D CGI render, loose scribbled lines",
-   "template": null,
-   "thumb": "Ink_Pen_Drawing.webp",
-   "pinned": true
-  },
-  {
-   "name": "Calligraphic Linework",
-   "section": "Drawing",
-   "source": "clio",
-   "prompt": "refined line-centric aesthetics characterized by fluid strokes, graceful visual rhythm, expressive contour variation, elegant mark-making, and exceptional draftsmanship, emphasizing movement, balance, and artistic confidence through controlled line weight, organic transitions, and a harmonious interplay between precision and spontaneity, reminiscent of Egon Schiele and Katsuya Terada, inspired by The Book of Kells and Ukiyo-e brush drawing traditions.",
-   "negative": "dense crosshatched shading, flat opaque fill, photorealistic texture, 3D CGI render, cluttered detail",
-   "template": null,
-   "thumb": "Calligraphic_Linework.webp",
-   "pinned": true
-  },
-  {
    "name": "Doodle Sketchbook",
    "section": "Drawing",
    "source": "u/Dear-Spend-2865",
    "prompt": "full sketchbook spread packed with interlocking little doodles, mixed ballpoint, fineliner and marker accents, playful wobbly lines, warm harmonious color temperature, inspired by Mattias Adolfsson, Jon Burgerman, Keith Haring doodles, doodle, sketchbook, ballpoint, marker, playful.",
    "negative": "photorealistic rendering, 3D CGI render, oil-painting impasto, digital airbrush gloss, flat vector fills",
    "template": null,
-   "thumb": "Doodle_Sketchbook.webp",
-   "pinned": true
+   "thumb": "Doodle_Sketchbook.webp"
   },
   {
    "name": "Quentin Blake Scribble Ink Drawing",
@@ -2491,8 +2438,16 @@
    "prompt": "energetic scratchy ink lines, spontaneous loose construction, splashy transparent watercolor washes, scattered ink splatters, dancing contours, clean image area free of lettering, inspired by Quentin Blake, Ronald Searle, John Burningham, ink sketch, watercolor, loose lines, children's book.",
    "negative": "photorealistic rendering, 3D CGI render, oil-painting impasto, digital airbrush gloss, flat vector fills",
    "template": null,
-   "thumb": "Quentin_Blake_Scribble_Ink_Drawing.webp",
-   "pinned": true
+   "thumb": "Quentin_Blake_Scribble_Ink_Drawing.webp"
+  },
+  {
+   "name": "Calligraphic Linework",
+   "section": "Drawing",
+   "source": "clio",
+   "prompt": "refined line-centric aesthetics characterized by fluid strokes, graceful visual rhythm, expressive contour variation, elegant mark-making, and exceptional draftsmanship, emphasizing movement, balance, and artistic confidence through controlled line weight, organic transitions, and a harmonious interplay between precision and spontaneity, reminiscent of Egon Schiele and Katsuya Terada, inspired by The Book of Kells and Ukiyo-e brush drawing traditions.",
+   "negative": "dense crosshatched shading, flat opaque fill, photorealistic texture, 3D CGI render, cluttered detail",
+   "template": null,
+   "thumb": "Calligraphic_Linework.webp"
   },
   {
    "name": "Poe-Inspired Illustration",
@@ -2501,8 +2456,7 @@
    "prompt": "A haunting gothic-macabre illustration style steeped in melancholy and dread, rendered in desaturated colors, ash-gray, and deep black tones pierced by isolated light, decaying Victorian vibes, symbolic motifs woven through the composition, delicately cross-hatched or ink-washed texture recalling antique engraving, and a brooding, poetic atmosphere of obsession, grief, and quiet horror. Influenced by: Harry Clarke, gothic engraving illustration, Victorian mourning art, Gustave Doré.",
    "negative": "bright cheerful palette, cute rounded proportions, 3D CGI render, clean vector lines, pastel softness",
    "template": null,
-   "thumb": "Poe_Inspired_Illustration.webp",
-   "pinned": true
+   "thumb": "Poe_Inspired_Illustration.webp"
   },
   {
    "name": "Conté Pastel",
@@ -2511,144 +2465,7 @@
    "prompt": "A rich, tactile drawing style built on dense, velvety pigment applied with confident, blendable pressure, a soft, smudgeable quality allowing form to be built through both layered mark-making and controlled blending, a warm, granular texture distinct from smoother chalk or charcoal media, deliberate tonal transition achieved through pressure variation rather than wet blending, and a timeless, painterly-adjacent intensity rooted in classical academic drawing tradition. Influenced by: Conté crayon drawing tradition, classical academic tonal-drawing practice, life-drawing atelier technique, fine-art pastel-and-chalk method.",
    "negative": "glossy digital airbrush, crisp vector lines, flat opaque fill, 3D CGI render, photorealistic skin pores",
    "template": null,
-   "thumb": "Cont_Pastel.webp",
-   "pinned": true
-  },
-  {
-   "name": "Loose Crosshatched Character Sketch",
-   "section": "Drawing",
-   "source": "clio",
-   "prompt": "A lively, unfinished-feeling character-illustration style built on confident, visibly searching linework left intentionally raw rather than cleaned up, dense parallel crosshatching used sparingly to suggest volume and shadow without committing to full rendering, expressive, exaggerated facial modeling that prioritizes emotional intensity over anatomical polish, a loose, energetic looseness at the edges that keeps the whole piece feeling immediate and process-driven, and a spirited, illustrative rawness that reads as equal parts concept sketch and finished character study. Influenced by: contemporary character-design sketch practice, marker-and-pencil illustration technique, expressive digital-sketch rendering method, gesture-driven character-study tradition.",
-   "negative": "photorealistic rendering, smooth airbrushed gradients, 3D CGI render, flat opaque fill, fully polished finish",
-   "template": null,
-   "thumb": "Loose_Crosshatched_Character_Sketch.webp",
-   "pinned": true
-  },
-  {
-   "name": "Gibson Style Ink Drawing",
-   "section": "Drawing",
-   "source": "u/Dear-Spend-2865",
-   "prompt": "elegant fine pen-and-ink line, confident crosshatching, refined idealized faces, crisp black and white Edwardian finish, inspired by Charles Dana Gibson, Howard Chandler Christy, James Montgomery Flagg, pen and ink, edwardian, illustration, black and white.",
-   "negative": "photorealistic rendering, 3D CGI render, oil-painting impasto, digital airbrush gloss, flat vector fills",
-   "template": null,
-   "thumb": "Gibson_Style_Ink_Drawing.webp"
-  },
-  {
-   "name": "Fountain Pen Sketch",
-   "section": "Drawing",
-   "source": "u/Dear-Spend-2865",
-   "prompt": "flowing ink lines with natural pressure variation, quick hatching, slight ink pooling at stroke ends, occasional water-softened washes, lively sketchbook energy, inspired by Ronald Searle, Lapin, Jake Parker, fountain pen, ink sketch, loose, sketchbook.",
-   "negative": "photorealistic rendering, 3D CGI render, oil-painting impasto, digital airbrush gloss, flat vector fills",
-   "template": null,
-   "thumb": "Fountain_Pen_Sketch.webp"
-  },
-  {
-   "name": "Fineliner Doodle",
-   "section": "Drawing",
-   "source": "u/Dear-Spend-2865",
-   "prompt": "fineliner pen drawing, dense intricate fineliner patterns filling every area, uniform thin black lines, subtle layered glazing, zentangle-like detail, inspired by Vexx, Kerby Rosanes, Mr Doodle, doodle art, fineliner, lineart, black and white, intricate pattern.",
-   "negative": "photorealistic rendering, 3D CGI render, oil-painting impasto, digital airbrush gloss, flat vector fills",
-   "template": null,
-   "thumb": "Fineliner_Doodle.webp"
-  },
-  {
-   "name": "Powdered Graphite Drawing",
-   "section": "Drawing",
-   "source": "u/Dear-Spend-2865",
-   "prompt": "soft brushed graphite clouds, smooth smoky gradients, eraser-lifted highlights, velvety silver-grey tones, delicate hazy edges, inspired by Paul Cadden, Dirk Dzimirsky, Emanuele Dascanio, powdered graphite, pencil drawing, soft gradient, monochrome.",
-   "negative": "photorealistic rendering, 3D CGI render, oil-painting impasto, digital airbrush gloss, flat vector fills",
-   "template": null,
-   "thumb": "Powdered_Graphite_Drawing.webp"
-  },
-  {
-   "name": "Mechanical Pencil Drawing",
-   "section": "Drawing",
-   "source": "u/Dear-Spend-2865",
-   "prompt": "precise mechanical-pencil drawing, fine consistent graphite lines, compact layered hatching, subtle tonal buildup, clean paper texture, controlled technical precision, graphite drawing, mechanical pencil.",
-   "negative": "photorealistic rendering, 3D CGI render, oil-painting impasto, digital airbrush gloss, flat vector fills",
-   "template": null,
-   "thumb": "Mechanical_Pencil_Drawing.webp"
-  },
-  {
-   "name": "Hyperrealist Graphite",
-   "section": "Drawing",
-   "source": "u/Dear-Spend-2865",
-   "prompt": "photographic graphite drawing, precise tonal control, invisible blending, crisp fine detail, full grey-to-black range, inspired by Diego Fazio, Kelvin Okafor, Paul Cadden, hyperrealism, graphite, pencil drawing, photorealistic, ultra detailed.",
-   "negative": "photorealistic rendering, 3D CGI render, oil-painting impasto, digital airbrush gloss, flat vector fills",
-   "template": null,
-   "thumb": "Hyperrealist_Graphite.webp"
-  },
-  {
-   "name": "Graphite Realism",
-   "section": "Drawing",
-   "source": "u/Dear-Spend-2865",
-   "prompt": "fine graphite pencil rendering with smooth tonal blending, sharp detailed focal areas, lighter unfinished sketch lines at the edges, visible paper tooth, full range from silvery greys to deep blacks, inspired by Paul Cadden, Kelvin Okafor, Diego Fazio, graphite, pencil drawing, monochrome, realistic, paper texture, traditional media.",
-   "negative": "photorealistic rendering, 3D CGI render, oil-painting impasto, digital airbrush gloss, flat vector fills",
-   "template": null,
-   "thumb": "Graphite_Realism.webp"
-  },
-  {
-   "name": "Graphite and White Chalk Drawing",
-   "section": "Drawing",
-   "source": "u/Dear-Spend-2865",
-   "prompt": "graphite drawing on toned paper with layered grey modeling, refined contour construction, white chalk highlights, visible paper tooth, controlled academic finish, graphite, white chalk, toned paper.",
-   "negative": "photorealistic rendering, 3D CGI render, oil-painting impasto, digital airbrush gloss, flat vector fills",
-   "template": null,
-   "thumb": "Graphite_and_White_Chalk_Drawing.webp"
-  },
-  {
-   "name": "Charcoal Gesture",
-   "section": "Drawing",
-   "source": "u/Dear-Spend-2865",
-   "prompt": "smudged charcoal masses with energetic contour lines, rubbed tonal areas lifted with eraser marks, dusty black pigment on rough paper, expressive line weight variation, inspired by Kathe Kollwitz, Edgar Degas drawings, Jenny Saville sketches, charcoal, sketch, monochrome, smudged, rough paper, traditional media.",
-   "negative": "photorealistic rendering, 3D CGI render, oil-painting impasto, digital airbrush gloss, flat vector fills",
-   "template": null,
-   "thumb": "Charcoal_Gesture.webp"
-  },
-  {
-   "name": "Charcoal Drawing",
-   "section": "Drawing",
-   "source": "u/Dear-Spend-2865",
-   "prompt": "rich velvety charcoal blacks, smudged soft tonal gradients, expressive gestural strokes, kneaded-eraser highlights, visible toothy paper grain, dusty soft edges, inspired by Kathe Kollwitz, Odilon Redon noirs, Georges Seurat conte drawings, charcoal, drawing, monochrome, smudged, expressive.",
-   "negative": "photorealistic rendering, 3D CGI render, oil-painting impasto, digital airbrush gloss, flat vector fills",
-   "template": null,
-   "thumb": "Charcoal_Drawing.webp"
-  },
-  {
-   "name": "Brutalist Charcoal",
-   "section": "Drawing",
-   "source": "u/Dear-Spend-2865",
-   "prompt": "heavy charcoal deposits, chaotic overlapping strokes, smeared rough tonal masses, broken forms, raw visible drawing process, inspired by Ralph Steadman, Frank Frazetta sketches, Kathe Kollwitz, charcoal, gestural, rough sketch, high contrast, traditional media.",
-   "negative": "photorealistic rendering, 3D CGI render, oil-painting impasto, digital airbrush gloss, flat vector fills",
-   "template": null,
-   "thumb": "Brutalist_Charcoal.webp"
-  },
-  {
-   "name": "Academic Charcoal Prestige",
-   "section": "Drawing",
-   "source": "u/Dear-Spend-2865",
-   "prompt": "refined vine and compressed charcoal on toned paper, soft blended half-tones, crisp accents, white chalk highlights, precise atelier-grade modeling, inspired by Charles Bargue, Pierre-Paul Prud'hon, Juliette Aristides, charcoal, academic drawing, toned paper, atelier, masterpiece, traditional media.",
-   "negative": "photorealistic rendering, 3D CGI render, oil-painting impasto, digital airbrush gloss, flat vector fills",
-   "template": null,
-   "thumb": "Academic_Charcoal_Prestige.webp"
-  },
-  {
-   "name": "Traditional Marker Illustration",
-   "section": "Drawing",
-   "source": "clio",
-   "prompt": "handcrafted illustration aesthetics characterized by visible marker strokes, layered pigment buildup, rich tonal layering, controlled color blending, and confident sketch-based construction. The style emphasizes spontaneity, design clarity, and tactile artistic process, combining expressive linework with deliberate rendering decisions that preserve the character of traditional media. Rather than pursuing flawless digital smoothness, it celebrates material texture, artist hand presence, and dynamic visual energy through overlapping strokes, selective detail, and efficient visual communication. The resulting imagery feels immediate, vibrant, and authentically crafted, balancing presentation-quality finish with the warmth and personality of traditional illustration techniques, reminiscent of Mike Mignola's marker studies and Scott Robertson, inspired by The Skillful Huntsman and Design Studio Press marker rendering tutorials.",
-   "negative": "digital airbrush gradients, 3D CGI render, flat vector fill, photorealistic texture, crisp uniform linework",
-   "template": null,
-   "thumb": "Traditional_Marker_Illustration.webp"
-  },
-  {
-   "name": "Doodle",
-   "section": "Drawing",
-   "source": "clio",
-   "prompt": "A loose, casual illustration style built on quick, unplanned linework that meanders with playful spontaneity rather than deliberate structure, minimal to no shading beyond simple scribbled fill, an unselfconscious, low-stakes energy carried through impulsive, exploratory mark-making, small whimsical details scattered organically without formal composition, and a lighthearted, effortless charm that feels immediate, personal, and free of any polish. Influenced by: margin-doodle sketching tradition, casual ballpoint-pen illustration technique, unstructured gesture-drawing practice, personal notebook-sketch method.",
-   "negative": "photorealistic rendering, polished vector lines, 3D CGI render, dense crosshatching, fully rendered shading",
-   "template": null,
-   "thumb": "Doodle.webp"
+   "thumb": "Cont_Pastel.webp"
   },
   {
    "name": "Technical Drawing",
@@ -2658,6 +2475,51 @@
    "negative": "painterly brushstrokes, photorealistic texture, 3D CGI render, loose sketchy lines, decorative ornament",
    "template": null,
    "thumb": "Technical_Drawing.webp"
+  },
+  {
+   "name": "Loose Crosshatched Character Sketch",
+   "section": "Drawing",
+   "source": "clio",
+   "prompt": "A lively, unfinished-feeling character-illustration style built on confident, visibly searching linework left intentionally raw rather than cleaned up, dense parallel crosshatching used sparingly to suggest volume and shadow without committing to full rendering, expressive, exaggerated facial modeling that prioritizes emotional intensity over anatomical polish, a loose, energetic looseness at the edges that keeps the whole piece feeling immediate and process-driven, and a spirited, illustrative rawness that reads as equal parts concept sketch and finished character study. Influenced by: contemporary character-design sketch practice, marker-and-pencil illustration technique, expressive digital-sketch rendering method, gesture-driven character-study tradition.",
+   "negative": "photorealistic rendering, smooth airbrushed gradients, 3D CGI render, flat opaque fill, fully polished finish",
+   "template": null,
+   "thumb": "Loose_Crosshatched_Character_Sketch.webp"
+  },
+  {
+   "name": "Ink Pen Drawing",
+   "section": "Drawing",
+   "source": "clio",
+   "prompt": "A precise, linear illustration style built on confident, controlled strokes that construct every form entirely through line rather than blended tone, dense cross-hatching and stippling layered to achieve tonal depth purely through line density, a crisp, deliberate discipline carried through unhurried, considered mark-making, meticulous attention to line-weight variation suggesting weight and dimensionality, and a timeless, meticulous craftsmanship rooted in centuries of traditional pen-and-ink illustration practice. Influenced by: classical pen-and-ink illustration tradition, fine cross-hatching technique, engraving-adjacent linework practice, traditional academic drawing method.",
+   "negative": "flat digital color fill, soft airbrushed shading, photorealistic texture, 3D CGI render, loose scribbled lines",
+   "template": null,
+   "thumb": "Ink_Pen_Drawing.webp"
+  },
+  {
+   "name": "Sketch",
+   "section": "Drawing",
+   "source": "clio",
+   "prompt": "A raw, immediate illustration style built on loose, gestural linework that captures form through confident, economical mark-making rather than exhaustive rendering, visible construction lines and searching strokes left intentionally unresolved, minimal tonal shading achieved through quick cross-hatching or light smudging rather than smooth gradation, an energetic sense of spontaneity and unfinished momentum carried through every line, and a raw, honest immediacy that values gesture and observation over polish. Influenced by: life-drawing sketch tradition, charcoal and graphite illustration technique, quick-study figure drawing, academic atelier sketching method.",
+   "negative": "fully rendered painting, polished vector lines, photorealistic texture, 3D CGI render, heavy opaque color fill",
+   "template": null,
+   "thumb": "Sketch.webp"
+  },
+  {
+   "name": "Chinese Ink Drawing",
+   "section": "Drawing",
+   "source": "clio",
+   "prompt": "A meditative, gestural illustration style built on fluid, calligraphic brushwork that captures form through economical, confident strokes rather than exhaustive detail, deliberate negative space treated as an active compositional element carrying as much weight as rendered form, varying ink density achieved through brush pressure and water dilution rather than layered shading, a contemplative, breath-driven rhythm carried through unhurried, deliberate mark-making, and a timeless, philosophical restraint that values suggestion and empty space over exhaustive representation. Influenced by: traditional Chinese shuǐmò (ink-wash) painting tradition, literati brush-painting practice, Xu Beihong ink technique, classical Chinese calligraphy discipline.",
+   "negative": "dense crosshatched shading, opaque flat color, photorealistic texture, 3D CGI render, cluttered composition",
+   "template": null,
+   "thumb": "Chinese_Ink_Drawing.webp"
+  },
+  {
+   "name": "Hyperrealistic Colored-Pen Sketch",
+   "section": "Drawing",
+   "source": "clio",
+   "prompt": "A meticulously rendered drawing style built on dense, layered pen strokes that build tonal depth and material realism entirely through cross-hatching, stippling, and controlled ink-layering rather than blended shading, painstaking precision in capturing texture and light behavior with a fine-tipped, linear medium, an obsessive patience carried through countless overlapping passes to achieve photographic depth, a technically virtuosic tension between the rigidity of the pen medium and the softness of the rendered subject, and an intensely disciplined, prolonged-focus rendering intensity. Influenced by: hyperrealist pen-and-ink illustration technique, fine-liner cross-hatching method, contemporary colored-pen portrait artists, meticulous layered-ink rendering practice.",
+   "negative": "smooth airbrushed gradients, digital painting gloss, flat vector fill, 3D CGI render, loose unfinished sketch lines",
+   "template": null,
+   "thumb": "Hyperrealistic_Colored_Pen_Sketch.webp"
   },
   {
    "name": "Jarek Kubicki Style",
@@ -2768,6 +2630,15 @@
    "thumb": "Whimsical_Illustration.webp"
   },
   {
+   "name": "Doodle",
+   "section": "Drawing",
+   "source": "clio",
+   "prompt": "A loose, casual illustration style built on quick, unplanned linework that meanders with playful spontaneity rather than deliberate structure, minimal to no shading beyond simple scribbled fill, an unselfconscious, low-stakes energy carried through impulsive, exploratory mark-making, small whimsical details scattered organically without formal composition, and a lighthearted, effortless charm that feels immediate, personal, and free of any polish. Influenced by: margin-doodle sketching tradition, casual ballpoint-pen illustration technique, unstructured gesture-drawing practice, personal notebook-sketch method.",
+   "negative": "photorealistic rendering, polished vector lines, 3D CGI render, dense crosshatching, fully rendered shading",
+   "template": null,
+   "thumb": "Doodle.webp"
+  },
+  {
    "name": "Very Simplistic Doodle",
    "section": "Drawing",
    "source": "clio",
@@ -2802,6 +2673,15 @@
    "negative": "stiff static posing, flat vector fill, photorealistic rendering, 3D CGI plastic sheen, anime proportions",
    "template": null,
    "thumb": "Glen_Keane_Style.webp"
+  },
+  {
+   "name": "Traditional Marker Illustration",
+   "section": "Drawing",
+   "source": "clio",
+   "prompt": "handcrafted illustration aesthetics characterized by visible marker strokes, layered pigment buildup, rich tonal layering, controlled color blending, and confident sketch-based construction. The style emphasizes spontaneity, design clarity, and tactile artistic process, combining expressive linework with deliberate rendering decisions that preserve the character of traditional media. Rather than pursuing flawless digital smoothness, it celebrates material texture, artist hand presence, and dynamic visual energy through overlapping strokes, selective detail, and efficient visual communication. The resulting imagery feels immediate, vibrant, and authentically crafted, balancing presentation-quality finish with the warmth and personality of traditional illustration techniques, reminiscent of Mike Mignola's marker studies and Scott Robertson, inspired by The Skillful Huntsman and Design Studio Press marker rendering tutorials.",
+   "negative": "digital airbrush gradients, 3D CGI render, flat vector fill, photorealistic texture, crisp uniform linework",
+   "template": null,
+   "thumb": "Traditional_Marker_Illustration.webp"
   },
   {
    "name": "Stick-Figure Child Drawing",
@@ -2867,6 +2747,78 @@
    "thumb": "Watercolor_Pencil_Illustration.webp"
   },
   {
+   "name": "Academic Charcoal Prestige",
+   "section": "Drawing",
+   "source": "u/Dear-Spend-2865",
+   "prompt": "refined vine and compressed charcoal on toned paper, soft blended half-tones, crisp accents, white chalk highlights, precise atelier-grade modeling, inspired by Charles Bargue, Pierre-Paul Prud'hon, Juliette Aristides, charcoal, academic drawing, toned paper, atelier, masterpiece, traditional media.",
+   "negative": "photorealistic rendering, 3D CGI render, oil-painting impasto, digital airbrush gloss, flat vector fills",
+   "template": null,
+   "thumb": "Academic_Charcoal_Prestige.webp"
+  },
+  {
+   "name": "Brutalist Charcoal",
+   "section": "Drawing",
+   "source": "u/Dear-Spend-2865",
+   "prompt": "heavy charcoal deposits, chaotic overlapping strokes, smeared rough tonal masses, broken forms, raw visible drawing process, inspired by Ralph Steadman, Frank Frazetta sketches, Kathe Kollwitz, charcoal, gestural, rough sketch, high contrast, traditional media.",
+   "negative": "photorealistic rendering, 3D CGI render, oil-painting impasto, digital airbrush gloss, flat vector fills",
+   "template": null,
+   "thumb": "Brutalist_Charcoal.webp"
+  },
+  {
+   "name": "Charcoal Drawing",
+   "section": "Drawing",
+   "source": "u/Dear-Spend-2865",
+   "prompt": "rich velvety charcoal blacks, smudged soft tonal gradients, expressive gestural strokes, kneaded-eraser highlights, visible toothy paper grain, dusty soft edges, inspired by Kathe Kollwitz, Odilon Redon noirs, Georges Seurat conte drawings, charcoal, drawing, monochrome, smudged, expressive.",
+   "negative": "photorealistic rendering, 3D CGI render, oil-painting impasto, digital airbrush gloss, flat vector fills",
+   "template": null,
+   "thumb": "Charcoal_Drawing.webp"
+  },
+  {
+   "name": "Charcoal Gesture",
+   "section": "Drawing",
+   "source": "u/Dear-Spend-2865",
+   "prompt": "smudged charcoal masses with energetic contour lines, rubbed tonal areas lifted with eraser marks, dusty black pigment on rough paper, expressive line weight variation, inspired by Kathe Kollwitz, Edgar Degas drawings, Jenny Saville sketches, charcoal, sketch, monochrome, smudged, rough paper, traditional media.",
+   "negative": "photorealistic rendering, 3D CGI render, oil-painting impasto, digital airbrush gloss, flat vector fills",
+   "template": null,
+   "thumb": "Charcoal_Gesture.webp"
+  },
+  {
+   "name": "Graphite and White Chalk Drawing",
+   "section": "Drawing",
+   "source": "u/Dear-Spend-2865",
+   "prompt": "graphite drawing on toned paper with layered grey modeling, refined contour construction, white chalk highlights, visible paper tooth, controlled academic finish, graphite, white chalk, toned paper.",
+   "negative": "photorealistic rendering, 3D CGI render, oil-painting impasto, digital airbrush gloss, flat vector fills",
+   "template": null,
+   "thumb": "Graphite_and_White_Chalk_Drawing.webp"
+  },
+  {
+   "name": "Graphite Realism",
+   "section": "Drawing",
+   "source": "u/Dear-Spend-2865",
+   "prompt": "fine graphite pencil rendering with smooth tonal blending, sharp detailed focal areas, lighter unfinished sketch lines at the edges, visible paper tooth, full range from silvery greys to deep blacks, inspired by Paul Cadden, Kelvin Okafor, Diego Fazio, graphite, pencil drawing, monochrome, realistic, paper texture, traditional media.",
+   "negative": "photorealistic rendering, 3D CGI render, oil-painting impasto, digital airbrush gloss, flat vector fills",
+   "template": null,
+   "thumb": "Graphite_Realism.webp"
+  },
+  {
+   "name": "Hyperrealist Graphite",
+   "section": "Drawing",
+   "source": "u/Dear-Spend-2865",
+   "prompt": "photographic graphite drawing, precise tonal control, invisible blending, crisp fine detail, full grey-to-black range, inspired by Diego Fazio, Kelvin Okafor, Paul Cadden, hyperrealism, graphite, pencil drawing, photorealistic, ultra detailed.",
+   "negative": "photorealistic rendering, 3D CGI render, oil-painting impasto, digital airbrush gloss, flat vector fills",
+   "template": null,
+   "thumb": "Hyperrealist_Graphite.webp"
+  },
+  {
+   "name": "Mechanical Pencil Drawing",
+   "section": "Drawing",
+   "source": "u/Dear-Spend-2865",
+   "prompt": "precise mechanical-pencil drawing, fine consistent graphite lines, compact layered hatching, subtle tonal buildup, clean paper texture, controlled technical precision, graphite drawing, mechanical pencil.",
+   "negative": "photorealistic rendering, 3D CGI render, oil-painting impasto, digital airbrush gloss, flat vector fills",
+   "template": null,
+   "thumb": "Mechanical_Pencil_Drawing.webp"
+  },
+  {
    "name": "Old Master Drawing Prestige",
    "section": "Drawing",
    "source": "u/Dear-Spend-2865",
@@ -2874,6 +2826,15 @@
    "negative": "photorealistic rendering, 3D CGI render, oil-painting impasto, digital airbrush gloss, flat vector fills",
    "template": null,
    "thumb": "Old_Master_Drawing_Prestige.webp"
+  },
+  {
+   "name": "Powdered Graphite Drawing",
+   "section": "Drawing",
+   "source": "u/Dear-Spend-2865",
+   "prompt": "soft brushed graphite clouds, smooth smoky gradients, eraser-lifted highlights, velvety silver-grey tones, delicate hazy edges, inspired by Paul Cadden, Dirk Dzimirsky, Emanuele Dascanio, powdered graphite, pencil drawing, soft gradient, monochrome.",
+   "negative": "photorealistic rendering, 3D CGI render, oil-painting impasto, digital airbrush gloss, flat vector fills",
+   "template": null,
+   "thumb": "Powdered_Graphite_Drawing.webp"
   },
   {
    "name": "Ballpoint Pen",
@@ -2892,6 +2853,15 @@
    "negative": "photorealistic rendering, 3D CGI render, oil-painting impasto, digital airbrush gloss, flat vector fills",
    "template": null,
    "thumb": "Doodle_Illustration.webp"
+  },
+  {
+   "name": "Fineliner Doodle",
+   "section": "Drawing",
+   "source": "u/Dear-Spend-2865",
+   "prompt": "fineliner pen drawing, dense intricate fineliner patterns filling every area, uniform thin black lines, subtle layered glazing, zentangle-like detail, inspired by Vexx, Kerby Rosanes, Mr Doodle, doodle art, fineliner, lineart, black and white, intricate pattern.",
+   "negative": "photorealistic rendering, 3D CGI render, oil-painting impasto, digital airbrush gloss, flat vector fills",
+   "template": null,
+   "thumb": "Fineliner_Doodle.webp"
   },
   {
    "name": "Kidcore Illustration",
@@ -2955,6 +2925,24 @@
    "negative": "photorealistic rendering, 3D CGI render, oil-painting impasto, digital airbrush gloss, flat vector fills",
    "template": null,
    "thumb": "Continuous_Line_Drawing.webp"
+  },
+  {
+   "name": "Fountain Pen Sketch",
+   "section": "Drawing",
+   "source": "u/Dear-Spend-2865",
+   "prompt": "flowing ink lines with natural pressure variation, quick hatching, slight ink pooling at stroke ends, occasional water-softened washes, lively sketchbook energy, inspired by Ronald Searle, Lapin, Jake Parker, fountain pen, ink sketch, loose, sketchbook.",
+   "negative": "photorealistic rendering, 3D CGI render, oil-painting impasto, digital airbrush gloss, flat vector fills",
+   "template": null,
+   "thumb": "Fountain_Pen_Sketch.webp"
+  },
+  {
+   "name": "Gibson Style Ink Drawing",
+   "section": "Drawing",
+   "source": "u/Dear-Spend-2865",
+   "prompt": "elegant fine pen-and-ink line, confident crosshatching, refined idealized faces, crisp black and white Edwardian finish, inspired by Charles Dana Gibson, Howard Chandler Christy, James Montgomery Flagg, pen and ink, edwardian, illustration, black and white.",
+   "negative": "photorealistic rendering, 3D CGI render, oil-painting impasto, digital airbrush gloss, flat vector fills",
+   "template": null,
+   "thumb": "Gibson_Style_Ink_Drawing.webp"
   },
   {
    "name": "Gothic Whimsy Illustration",
@@ -3344,15 +3332,6 @@
    "thumb": "Gekiga_Realism_Ink_Drawing.webp"
   },
   {
-   "name": "Paint-on-Glass Animation Frame",
-   "section": "Painting",
-   "source": "u/Dear-Spend-2865",
-   "prompt": "soft smeared oil paint frames, fluid dissolving brush trails, glowing backlit color, painterly morphing texture, inspired by Aleksandr Petrov, Caroline Leaf, The Old Man and the Sea, paint on glass, animation, oil paint, painterly.",
-   "negative": "photorealistic anatomy, 3D CGI render, oil-painting texture, anime large-eye proportions, gritty horror shading",
-   "template": null,
-   "thumb": "Paint_on_Glass_Animation_Frame.webp"
-  },
-  {
    "name": "Acrylic Dreamscape",
    "section": "Painting",
    "source": "clio",
@@ -3370,16 +3349,6 @@
    "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
    "template": null,
    "thumb": "Korean_Ink_Painting.webp",
-   "pinned": true
-  },
-  {
-   "name": "Raja Ravi Varma Style",
-   "section": "Painting",
-   "source": "manual",
-   "prompt": "oil painting in the style of Raja Ravi Varma, 19th-century Indian academic realism, dramatic side lighting, warm golden undertones, richly detailed silk saree, zari gold embroidery, classical Indian portraiture, contemplative gaze, deep earthy color palette, subtle oil paint texture, vintage aesthetic.",
-   "negative": "anime, cartoon, 3D CGI plastic sheen, flat vector fill, neon color palette, modern clothing, photographic skin pores",
-   "template": null,
-   "thumb": "Raja_Ravi_Varma_Style.webp",
    "pinned": true
   },
   {
@@ -3413,40 +3382,14 @@
    "pinned": true
   },
   {
-   "name": "Arthur Rackham Style Illustration",
+   "name": "Raja Ravi Varma Style",
    "section": "Painting",
-   "source": "u/Dear-Spend-2865",
-   "prompt": "pen and watercolor illustration, sinuous delicate pen line, earthy muted tonal harmony, soft tonal transitions, gnarled twisting linear rhythms, aged paper softness, inspired by Arthur Rackham, Edmund Dulac, Kay Nielsen, golden age illustration, pen and ink, watercolor, fairy tale, muted palette.",
-   "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
+   "source": "manual",
+   "prompt": "oil painting in the style of Raja Ravi Varma, 19th-century Indian academic realism, dramatic side lighting, warm golden undertones, richly detailed silk saree, zari gold embroidery, classical Indian portraiture, contemplative gaze, deep earthy color palette, subtle oil paint texture, vintage aesthetic.",
+   "negative": "anime, cartoon, 3D CGI plastic sheen, flat vector fill, neon color palette, modern clothing, photographic skin pores",
    "template": null,
-   "thumb": "Arthur_Rackham_Style_Illustration.webp"
-  },
-  {
-   "name": "Horror Painting",
-   "section": "Painting",
-   "source": "u/Dear-Spend-2865",
-   "prompt": "dark unsettling rendering, deep heavy shadows, cool restrained color temperature, decaying textures, harsh low light, distorted uncanny forms, grainy gritty finish, inspired by Zdzislaw Beksinski, Bernie Wrightson, Junji Ito, horror art, dark, eerie, macabre, gritty.",
-   "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
-   "template": null,
-   "thumb": "Horror_Painting.webp"
-  },
-  {
-   "name": "Encaustic Wax",
-   "section": "Painting",
-   "source": "u/Dear-Spend-2865",
-   "prompt": "wax, layered translucent beeswax paint, soft glossy depth, scraped and fused textures, embedded pigment layers, inspired by Jasper Johns, Fayum mummy portraits, Tony Scherman, encaustic, wax painting, layered, textured, translucent.",
-   "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
-   "template": null,
-   "thumb": "Encaustic_Wax.webp"
-  },
-  {
-   "name": "Edgy Grunge Painting",
-   "section": "Painting",
-   "source": "u/Dear-Spend-2865",
-   "prompt": "mixed media painting, raw aggressive brush slashes, splattered paint, distressed scratched textures, high-contrast black and acid accents, gritty urban energy, inspired by Ashley Wood, Bill Sienkiewicz, Dave McKean, edgy, grunge, gritty, expressive, mixed media, high contrast.",
-   "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
-   "template": null,
-   "thumb": "Edgy_Grunge_Painting.webp"
+   "thumb": "Raja_Ravi_Varma_Style.webp",
+   "pinned": true
   },
   {
    "name": "Detailed Painting",
@@ -3455,25 +3398,136 @@
    "prompt": "detailed rendering, well-defined forms, clean crisp edges, visible fine textures, readable small elements, balanced level of detail across the image, sharp focus, detailed, high detail, crisp, well-defined.",
    "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
    "template": null,
-   "thumb": "Detailed_Painting.webp"
+   "thumb": "Detailed_Painting.webp",
+   "pinned": true
   },
   {
-   "name": "Grimdark Fantasy Painting",
+   "name": "Masterpiece Painting",
    "section": "Painting",
    "source": "u/Dear-Spend-2865",
-   "prompt": "painting, heavily textured dark painterly rendering, gritty desaturated palette, worn rough material textures, scratchy brush marks, inspired by Adrian Smith, Karl Kopinski, Zdzislaw Beksinski, dark fantasy, grimdark, painterly, gritty, desaturated.",
+   "prompt": "masterpiece oil painting, masterpiece, best quality, highest quality, amazing quality, very aesthetic, absurdres, highres, ultra detailed, 8k, intricate details, sharp focus, perfect composition, flawless rendering, professional, award winning, stunning, beautiful, extremely detailed, vivid colors, rich textures, perfect lighting, high dynamic range, crisp clarity, polished finish, trending on artstation.",
    "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
    "template": null,
-   "thumb": "Grimdark_Fantasy_Painting.webp"
+   "thumb": "Masterpiece_Painting.webp",
+   "pinned": true
   },
   {
-   "name": "Tachisme Painting",
+   "name": "Fine Art Masterpiece",
    "section": "Painting",
    "source": "u/Dear-Spend-2865",
-   "prompt": "painting, loose spontaneous blots and dabs of paint, layered splashes, dripped and dabbed color patches, raw gestural texture, lyrical abstract rhythm, inspired by Pierre Soulages, Hans Hartung, Georges Mathieu, tachisme, lyrical abstraction, gestural, painterly.",
+   "prompt": "museum-grade traditional painting, impeccable draftsmanship, sophisticated color harmony, refined glazed and painterly passages, aged varnish luster, timeless gallery finish, inspired by Diego Velazquez, Johannes Vermeer, John Singer Sargent, fine art, masterpiece, oil painting, old master, museum quality.",
    "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
    "template": null,
-   "thumb": "Tachisme_Painting.webp"
+   "thumb": "Fine_Art_Masterpiece.webp",
+   "pinned": true
+  },
+  {
+   "name": "Contemporary Oil Painting",
+   "section": "Painting",
+   "source": "clio",
+   "prompt": "A richly layered painting style built on confident, visible brushwork that constructs form through deliberate, physically present strokes, meticulous blended tonal transition achieved through wet-on-wet and glazing technique in equal measure, a tactile, hand-crafted depth that preserves brush character even within refined passages, deliberate value and contrast control giving every form convincing dimensional weight, and a timeless yet unmistakably current painterly sincerity that bridges classical technique with a contemporary rendering sensibility. Influenced by: contemporary figurative-oil-painting tradition, classical atelier technique, alla prima painting practice, modern gallery-oil-painting method.",
+   "negative": "digital airbrush gloss, flat vector fill, 3D CGI plastic sheen, photographic skin pores, sketchy construction lines",
+   "template": null,
+   "thumb": "Contemporary_Oil_Painting.webp",
+   "pinned": true
+  },
+  {
+   "name": "Oil Painting",
+   "section": "Painting",
+   "source": "u/Dear-Spend-2865",
+   "prompt": "rich buttery oil paint, blended and layered strokes, glazed depth in the darks, thick lights, subtle canvas weave, warm varnished finish, inspired by Rembrandt van Rijn, John Singer Sargent, Ilya Repin, oil painting, oil on canvas, painterly, traditional media, fine art.",
+   "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
+   "template": null,
+   "thumb": "Oil_Painting.webp",
+   "pinned": true
+  },
+  {
+   "name": "Painting",
+   "section": "Painting",
+   "source": "clio",
+   "prompt": "A richly layered illustration style built on confident brushwork that constructs form through visible, considered strokes rather than flat mechanical fill, blended tonal transition achieved through layered pigment application, a tactile, hand-crafted texture that preserves the character of the medium even within refined rendering, deliberate value and contrast control that gives form convincing dimensional weight, and a timeless, painterly sincerity rooted in foundational fine-art tradition. Influenced by: traditional oil-painting tradition, classical atelier technique, painterly fine-art practice, foundational tonal-rendering method.",
+   "negative": "digital airbrush gloss, flat vector fill, 3D CGI render, photographic skin pores, sketchy construction lines",
+   "template": null,
+   "thumb": "Painting.webp",
+   "pinned": true
+  },
+  {
+   "name": "Swirling Impasto",
+   "section": "Painting",
+   "source": "clio",
+   "prompt": "A richly textured painting style built on thick, confident circular brushstrokes that curl and swirl across every extent, dense impasto ridges catching directional light with sculptural, tactile weight, sweeping curved strokes carrying dynamic, windswept motion throughout the composition, a warm, glowing luminosity built through layered circular dabs rather than smooth blending, and a lush, expressive painterly grandeur that feels alive with rhythmic, swirling energy. Influenced by: J.C. Leyendecker, Vincent van Gogh, impasto oil-painting technique, contemporary digital-painting practice.",
+   "negative": "flat vector fill, smooth airbrushed gradients, photorealistic skin pores, 3D CGI plastic sheen, tight controlled strokes",
+   "template": null,
+   "thumb": "Swirling_Impasto.webp",
+   "pinned": true
+  },
+  {
+   "name": "Norman Rockwell Style",
+   "section": "Painting",
+   "source": "clio",
+   "prompt": "A warm, narrative-driven illustration style built on meticulous, brushy realism with sincere, storytelling detail, confident tonal modeling giving convincing dimensional presence, a nostalgic, wholesome sensibility carried through carefully staged, relatable composition, richly rendered expression and gesture conveying gentle humor or quiet emotion, and a timeless, homespun sincerity that feels deeply American, comforting, and effortlessly narrative. Influenced by: Norman Rockwell, Golden Age American illustration tradition, oil-painting technique, magazine-cover narrative-illustration practice.",
+   "negative": "photorealistic skin pores, gritty horror shading, 3D CGI plastic sheen, surreal distortion, muted muddy palette",
+   "template": null,
+   "thumb": "Norman_Rockwell_Style.webp",
+   "pinned": true
+  },
+  {
+   "name": "Hyperrealism",
+   "section": "Painting",
+   "source": "clio",
+   "prompt": "A meticulously rendered painting style built on obsessive photographic precision that reproduces every subtle tonal shift and textural nuance with painstaking accuracy, dramatic, controlled lighting establishing convincing sculptural dimensionality throughout, countless layered passes building convincing depth and translucency beneath the outermost extent, a disciplined, patient rendering approach that prioritizes photographic conviction over visible brushwork, and a technically virtuosic intensity that treats absolute fidelity itself as the compositional achievement. Influenced by: Chuck Close, hyperrealist oil-painting tradition, photorealism painting technique, contemporary hyperreal-portraiture practice.",
+   "negative": "visible painterly brushstrokes, loose sketch lines, flat cartoon fill, 3D CGI plastic sheen, abstract distortion",
+   "template": null,
+   "thumb": "Hyperrealism.webp",
+   "pinned": true
+  },
+  {
+   "name": "Brushwork Emphasis",
+   "section": "Painting",
+   "source": "clio",
+   "prompt": "painterly aesthetics centered on expressive brush handling, visible mark-making, sophisticated texture variation, dynamic surface energy, and handcrafted visual character, prioritizing artistic gesture and material presence over perfectly smooth rendering while maintaining strong structural cohesion, visual depth, and refined craftsmanship throughout the image, reminiscent of John Singer Sargent and Joaquín Sorolla, inspired by Carnation, Lily, Lily, Rose and Walk on the Beach.",
+   "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
+   "template": null,
+   "thumb": "Brushwork_Emphasis.webp",
+   "pinned": true
+  },
+  {
+   "name": "Academic Precision Realism",
+   "section": "Painting",
+   "source": "clio",
+   "prompt": "A meticulously rendered academic-realist illustration style built on immaculate, glass-smooth surface finish achieved through countless thin layered glazes rather than visible brushwork, dramatic architectural lighting that rakes across richly detailed ornamental surface and fabric with near-photographic exactness, a controlled, studio-disciplined precision in every fold, texture, and reflective highlight, a hushed, contemplative grandeur carried through carefully staged compositional balance, and a polished, old-world craftsmanship that treats technical mastery itself as the subject. Influenced by: William-Adolphe Bouguereau, academic realism painting tradition, oil-glazing technique, classical atelier training method.",
+   "negative": "visible loose brushstrokes, sketchy lines, flat cartoon fill, 3D CGI plastic sheen, muted muddy palette",
+   "template": null,
+   "thumb": "Academic_Precision_Realism.webp",
+   "pinned": true
+  },
+  {
+   "name": "Alphonse Mucha Masterwork",
+   "section": "Painting",
+   "source": "clio",
+   "prompt": "elegant decorative illustration characterized by flowing organic linework, intricate ornamental detailing, harmonious visual rhythms, refined craftsmanship, graceful contours, and highly polished surface treatment, blending fine art sophistication with graphic clarity and a strong sense of decorative unity, reminiscent of Alphonse Mucha and Gustav Klimt, inspired by Job Cigarettes Poster and The Slav Epic.",
+   "negative": "photorealistic texture, 3D CGI plastic sheen, rough sketch lines, muted muddy palette, chaotic asymmetry",
+   "template": null,
+   "thumb": "Alphonse_Mucha_Masterwork.webp",
+   "pinned": true
+  },
+  {
+   "name": "Thick Brushstrokes Painting",
+   "section": "Painting",
+   "source": "clio",
+   "prompt": "A richly physical painting style built on visible, confident strokes carrying real textural weight and directional energy across the entire composition, dense, impasto-like pigment application replacing any smooth or blended transition, dramatic value contrast doing the heavy lifting instead of fine linework, loose, expressive edges that dissolve detail in favor of gestural conviction, and a raw, emotive intensity that celebrates the physical mark of the brush over polished precision. Influenced by: John Singer Sargent, Vincent van Gogh, impasto brushwork technique, alla prima oil-painting method.",
+   "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
+   "template": null,
+   "thumb": "Thick_Brushstrokes_Painting.webp"
+  },
+  {
+   "name": "Dark Gothic Aesthetic Painting",
+   "section": "Painting",
+   "source": "u/Dear-Spend-2865",
+   "prompt": "gothic oil painting, rich saturated color depth, warm amber glow, crisp refined edge work, antique textures, brooding romantic mood, inspired by Tim Burton, Crimson Peak, Victorian gothic illustration, gothic, dark aesthetic, victorian, moody, romantic.",
+   "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
+   "template": null,
+   "thumb": "Dark_Gothic_Aesthetic_Painting.webp"
   },
   {
    "name": "Ghostly Palette Knife Painting",
@@ -3483,87 +3537,6 @@
    "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
    "template": null,
    "thumb": "Ghostly_Palette_Knife_Painting.webp"
-  },
-  {
-   "name": "Dark Fantasy Horror Painting",
-   "section": "Painting",
-   "source": "u/Dear-Spend-2865",
-   "prompt": "dark fantasy oil painting, decaying textures, cool restrained color temperature, heavy shadow masses, scratchy painterly brushwork, eerie dim glows, unsettling distorted forms, inspired by Zdzislaw Beksinski, Seb McKinnon, Brom, horror art, dark fantasy, oil painting, eerie, grim, painterly.",
-   "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
-   "template": null,
-   "thumb": "Dark_Fantasy_Horror_Painting.webp"
-  },
-  {
-   "name": "Francis Bacon Style Painting",
-   "section": "Painting",
-   "source": "u/Dear-Spend-2865",
-   "prompt": "painting, smeared distorted painted forms, raw swiped brushstrokes, flat saturated color fields, blurred twisting flesh tones, unsettling raw energy, inspired by Francis Bacon, Lucian Freud, Frank Auerbach, expressionism, distorted, oil painting, raw.",
-   "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
-   "template": null,
-   "thumb": "Francis_Bacon_Style_Painting.webp"
-  },
-  {
-   "name": "Masterpiece Painting",
-   "section": "Painting",
-   "source": "u/Dear-Spend-2865",
-   "prompt": "masterpiece oil painting, masterpiece, best quality, highest quality, amazing quality, very aesthetic, absurdres, highres, ultra detailed, 8k, intricate details, sharp focus, perfect composition, flawless rendering, professional, award winning, stunning, beautiful, extremely detailed, vivid colors, rich textures, perfect lighting, high dynamic range, crisp clarity, polished finish, trending on artstation.",
-   "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
-   "template": null,
-   "thumb": "Masterpiece_Painting.webp"
-  },
-  {
-   "name": "Loose Handling Painting",
-   "section": "Painting",
-   "source": "u/Dear-Spend-2865",
-   "prompt": "oil painting, broad economical brush marks, lost and found edges, suggested rather than defined details, visible canvas texture, inspired by Edouard Manet, Frans Hals, Zhaoming Wu, loose brushwork, painterly, sketchy, oil painting, expressive.",
-   "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
-   "template": null,
-   "thumb": "Loose_Handling_Painting.webp"
-  },
-  {
-   "name": "Grisaille",
-   "section": "Painting",
-   "source": "u/Dear-Spend-2865",
-   "prompt": "monochrome grey underpainting, tonal modeling in greys only, sculptural relief-like illusion, cool silvery finish, inspired by Jan van Eyck, Andrea Mantegna, Hendrick Goltzius, grisaille, monochrome, oil painting, grey tones, tonal.",
-   "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
-   "template": null,
-   "thumb": "Grisaille.webp"
-  },
-  {
-   "name": "Fine Art Masterpiece",
-   "section": "Painting",
-   "source": "u/Dear-Spend-2865",
-   "prompt": "museum-grade traditional painting, impeccable draftsmanship, sophisticated color harmony, refined glazed and painterly passages, aged varnish luster, timeless gallery finish, inspired by Diego Velazquez, Johannes Vermeer, John Singer Sargent, fine art, masterpiece, oil painting, old master, museum quality.",
-   "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
-   "template": null,
-   "thumb": "Fine_Art_Masterpiece.webp"
-  },
-  {
-   "name": "Dark Academia Painting",
-   "section": "Painting",
-   "source": "u/Dear-Spend-2865",
-   "prompt": "oil painting, earthy muted tonal harmony, warm dim low-key light, old paper tones, worn tactile surface textures, muted vintage grain, inspired by The Secret History, Dead Poets Society, John Atkinson Grimshaw, dark academia, vintage, muted colors, classic.",
-   "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
-   "template": null,
-   "thumb": "Dark_Academia_Painting.webp"
-  },
-  {
-   "name": "Aestheticism Painting",
-   "section": "Painting",
-   "source": "u/Dear-Spend-2865",
-   "prompt": "oil painting, harmonious muted color arrangements, decorative flattened design, refined tonal unity, soft subdued palette, Japanese-influenced composition, inspired by James McNeill Whistler, Albert Moore, Frederic Leighton, aestheticism, tonal harmony, decorative, oil painting, muted colors.",
-   "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
-   "template": null,
-   "thumb": "Aestheticism_Painting.webp"
-  },
-  {
-   "name": "Turner Atmospheric Painting",
-   "section": "Painting",
-   "source": "u/Dear-Spend-2865",
-   "prompt": "oil painting, luminous swirling washes of light and color, dissolving forms, golden and pearl haze, loose expressive oil glazes, inspired by J. M. W. Turner, Claude Lorrain, Thomas Moran, romanticism, atmospheric, oil painting, luminous, painterly.",
-   "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
-   "template": null,
-   "thumb": "Turner_Atmospheric_Painting.webp"
   },
   {
    "name": "Impressionist Painting",
@@ -3584,42 +3557,6 @@
    "thumb": "Dappled_Light_Painting.webp"
   },
   {
-   "name": "Frazetta Oil Painting",
-   "section": "Painting",
-   "source": "u/Dear-Spend-2865",
-   "prompt": "oil painting, dramatic painterly oil rendering, dynamic powerful forms, dark earthy palette with warm highlights, loose atmospheric edges, inspired by Frank Frazetta, Boris Vallejo, Ken Kelly, fantasy art, oil painting, dramatic, painterly, sword and sorcery.",
-   "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
-   "template": null,
-   "thumb": "Frazetta_Oil_Painting.webp"
-  },
-  {
-   "name": "Dark Gothic Aesthetic Painting",
-   "section": "Painting",
-   "source": "u/Dear-Spend-2865",
-   "prompt": "gothic oil painting, rich saturated color depth, warm amber glow, crisp refined edge work, antique textures, brooding romantic mood, inspired by Tim Burton, Crimson Peak, Victorian gothic illustration, gothic, dark aesthetic, victorian, moody, romantic.",
-   "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
-   "template": null,
-   "thumb": "Dark_Gothic_Aesthetic_Painting.webp"
-  },
-  {
-   "name": "Scumbling Painting",
-   "section": "Painting",
-   "source": "u/Dear-Spend-2865",
-   "prompt": "painting, thin broken opaque layers dragged over dry paint, hazy veiled color, soft granular texture, atmospheric softness, inspired by J. M. W. Turner, Titian late works, Rembrandt, scumbling, oil painting, broken color, hazy, textured.",
-   "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
-   "template": null,
-   "thumb": "Scumbling_Painting.webp"
-  },
-  {
-   "name": "Oil Painting",
-   "section": "Painting",
-   "source": "u/Dear-Spend-2865",
-   "prompt": "rich buttery oil paint, blended and layered strokes, glazed depth in the darks, thick lights, subtle canvas weave, warm varnished finish, inspired by Rembrandt van Rijn, John Singer Sargent, Ilya Repin, oil painting, oil on canvas, painterly, traditional media, fine art.",
-   "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
-   "template": null,
-   "thumb": "Oil_Painting.webp"
-  },
-  {
    "name": "Imprimatura Underpainting",
    "section": "Painting",
    "source": "u/Dear-Spend-2865",
@@ -3627,15 +3564,6 @@
    "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
    "template": null,
    "thumb": "Imprimatura_Underpainting.webp"
-  },
-  {
-   "name": "Painterly Gouache Illustration",
-   "section": "Painting",
-   "source": "u/Dear-Spend-2865",
-   "prompt": "opaque gouache illustration with visible loaded-brush marks, softly layered color, dry-brush edge texture, selective crisp detail, matte painted finish.",
-   "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
-   "template": null,
-   "thumb": "Painterly_Gouache_Illustration.webp"
   },
   {
    "name": "Impasto",
@@ -3647,130 +3575,13 @@
    "thumb": "Impasto.webp"
   },
   {
-   "name": "Norman Rockwell Style",
+   "name": "Rembrandt Painting",
    "section": "Painting",
    "source": "clio",
-   "prompt": "A warm, narrative-driven illustration style built on meticulous, brushy realism with sincere, storytelling detail, confident tonal modeling giving convincing dimensional presence, a nostalgic, wholesome sensibility carried through carefully staged, relatable composition, richly rendered expression and gesture conveying gentle humor or quiet emotion, and a timeless, homespun sincerity that feels deeply American, comforting, and effortlessly narrative. Influenced by: Norman Rockwell, Golden Age American illustration tradition, oil-painting technique, magazine-cover narrative-illustration practice.",
-   "negative": "photorealistic skin pores, gritty horror shading, 3D CGI plastic sheen, surreal distortion, muted muddy palette",
+   "prompt": "A masterfully controlled classical painting style built on single-source directional light carving a small, dignified highlight against an otherwise deeply shadowed composition, rich, warm chiaroscuro tonal harmony bathing every plane in umber and near-black depth, thick, confident impasto brushwork in the illuminated passages contrasted against thinly glazed shadow, a quiet, contemplative gravitas carried through restrained, dignified composition, and an old-master intensity rooted in centuries of masterful oil-painting tradition. Influenced by: Rembrandt van Rijn, Dutch Golden Age painting tradition, chiaroscuro oil-painting technique, classical impasto-and-glazing method.",
+   "negative": "flat even lighting, high-key exposure, saturated neon palette, photorealistic skin pores, 3D CGI plastic sheen",
    "template": null,
-   "thumb": "Norman_Rockwell_Style.webp"
-  },
-  {
-   "name": "Contemporary Oil Painting",
-   "section": "Painting",
-   "source": "clio",
-   "prompt": "A richly layered painting style built on confident, visible brushwork that constructs form through deliberate, physically present strokes, meticulous blended tonal transition achieved through wet-on-wet and glazing technique in equal measure, a tactile, hand-crafted depth that preserves brush character even within refined passages, deliberate value and contrast control giving every form convincing dimensional weight, and a timeless yet unmistakably current painterly sincerity that bridges classical technique with a contemporary rendering sensibility. Influenced by: contemporary figurative-oil-painting tradition, classical atelier technique, alla prima painting practice, modern gallery-oil-painting method.",
-   "negative": "digital airbrush gloss, flat vector fill, 3D CGI plastic sheen, photographic skin pores, sketchy construction lines",
-   "template": null,
-   "thumb": "Contemporary_Oil_Painting.webp"
-  },
-  {
-   "name": "Commercial Illustration",
-   "section": "Painting",
-   "source": "clio",
-   "prompt": "polished professional illustration aesthetics characterized by exceptional visual clarity, refined draftsmanship, sophisticated rendering, strong communication value, and broad audience appeal, emphasizing readability, craftsmanship, and conceptual effectiveness through balanced composition, controlled detail hierarchy, premium surface treatment, and production-ready execution, reminiscent of J.C. Leyendecker and Norman Rockwell, inspired by The Saturday Evening Post and American Illustrators Gallery exhibitions.",
-   "negative": "gritty texture, crude sketch lines, 3D CGI plastic sheen, muted muddy palette, experimental abstraction",
-   "template": null,
-   "thumb": "Commercial_Illustration.webp"
-  },
-  {
-   "name": "Ultrarealism",
-   "section": "Painting",
-   "source": "clio",
-   "prompt": "A meticulously rendered painting style built on hyper-precise attention to minute detail that surpasses ordinary photographic fidelity, dramatic, controlled lighting establishing an almost tangible dimensionality throughout the composition, obsessive layering that builds convincing depth, translucency, and subtle tonal variation, a disciplined, painstaking rendering approach that treats absolute technical mastery as the primary goal, and an uncanny, almost hyper-vivid intensity that pushes representational accuracy beyond what unaided vision typically perceives. Influenced by: hyperrealist and ultrarealist oil-painting tradition, contemporary photorealism technique, meticulous layered-glazing practice, technically obsessive figurative-painting method.",
-   "negative": "visible impasto brushstrokes, flat cartoon fill, 3D CGI plastic sheen, loose sketch lines, muted muddy palette",
-   "template": null,
-   "thumb": "Ultrarealism.webp"
-  },
-  {
-   "name": "Bill Sienkiewicz Expressionism",
-   "section": "Painting",
-   "source": "clio",
-   "prompt": "highly experimental illustration aesthetics combining expressive brushwork, mixed-media textures, abstract visual fragmentation, painterly distortion, emotional intensity, and unconventional storytelling techniques, blending fine art sensibilities with graphic narrative through bold mark-making, layered surfaces, and a fearless approach to visual interpretation, reminiscent of Bill Sienkiewicz and Ralph Steadman, inspired by Elektra: Assassin and Stray Toasters.",
-   "negative": "clean polished vector lines, flat cel fill, photorealistic skin pores, 3D CGI plastic sheen, calm static composition",
-   "template": null,
-   "thumb": "Bill_Sienkiewicz_Expressionism.webp"
-  },
-  {
-   "name": "Monet Style",
-   "section": "Painting",
-   "source": "clio",
-   "prompt": "A luminous, atmospheric painting style built on loose, broken brushstrokes that dissolve precise form in favor of captured light and momentary sensation, delicate layered dabs of pigment that blend optically at a distance rather than through physical mixing, a soft, hazy compositional atmosphere that prioritizes fleeting impression over structural clarity, an unhurried, contemplative rhythm carried through repeated, patient mark-making, and a tranquil, light-drenched painterly sincerity rooted in plein-air impressionist observation. Influenced by: Claude Monet, French impressionist painting tradition, plein-air painting technique, broken-color brushwork practice.",
-   "negative": "hard-edged outlines, photorealistic detail, flat vector fill, 3D CGI plastic sheen, high-contrast black shadow",
-   "template": null,
-   "thumb": "Monet_Style.webp"
-  },
-  {
-   "name": "Painting",
-   "section": "Painting",
-   "source": "clio",
-   "prompt": "A richly layered illustration style built on confident brushwork that constructs form through visible, considered strokes rather than flat mechanical fill, blended tonal transition achieved through layered pigment application, a tactile, hand-crafted texture that preserves the character of the medium even within refined rendering, deliberate value and contrast control that gives form convincing dimensional weight, and a timeless, painterly sincerity rooted in foundational fine-art tradition. Influenced by: traditional oil-painting tradition, classical atelier technique, painterly fine-art practice, foundational tonal-rendering method.",
-   "negative": "digital airbrush gloss, flat vector fill, 3D CGI render, photographic skin pores, sketchy construction lines",
-   "template": null,
-   "thumb": "Painting.webp"
-  },
-  {
-   "name": "Abstract Expressionism",
-   "section": "Painting",
-   "source": "clio",
-   "prompt": "A raw, gestural painting style built on sweeping, spontaneous brushwork that prioritizes emotional intensity over representational accuracy, bold physical mark-making where the visible energy of the stroke becomes the subject itself, dramatic tonal contrast and dense layered texture built through accumulated, unrestrained applications of paint, a chaotic yet deliberate compositional freedom that resists conventional structure, and a raw, cathartic painterly intensity that channels pure emotional immediacy over polished technique. Influenced by: Jackson Pollock, Willem de Kooning, action painting technique, mid-century American painting movement.",
-   "negative": "realistic anatomy, precise hard-edged geometry, photorealistic detail, 3D CGI render, flat vector fill",
-   "template": null,
-   "thumb": "Abstract_Expressionism.webp"
-  },
-  {
-   "name": "Swirling Impasto",
-   "section": "Painting",
-   "source": "clio",
-   "prompt": "A richly textured painting style built on thick, confident circular brushstrokes that curl and swirl across every extent, dense impasto ridges catching directional light with sculptural, tactile weight, sweeping curved strokes carrying dynamic, windswept motion throughout the composition, a warm, glowing luminosity built through layered circular dabs rather than smooth blending, and a lush, expressive painterly grandeur that feels alive with rhythmic, swirling energy. Influenced by: J.C. Leyendecker, Vincent van Gogh, impasto oil-painting technique, contemporary digital-painting practice.",
-   "negative": "flat vector fill, smooth airbrushed gradients, photorealistic skin pores, 3D CGI plastic sheen, tight controlled strokes",
-   "template": null,
-   "thumb": "Swirling_Impasto.webp"
-  },
-  {
-   "name": "Jean-Gabriel Domergue Style",
-   "section": "Painting",
-   "source": "clio",
-   "prompt": "An elegant Art Deco portrait-illustration style built on smooth, confident linework tracing idealized, statuesque proportion with graceful economy, refined tonal shading applied with restrained, sophisticated subtlety rather than dramatic contrast, a poised, glamorous stillness carried through deliberate, composed posing, meticulous attention to graceful line quality over exhaustive detail, and a chic, timeless sophistication that feels effortlessly elegant and quietly luxurious. Influenced by: Jean-Gabriel Domergue, Art Deco portraiture but modern, French illustration contemporary technique , glamour-digital illustration,",
-   "negative": "photorealistic skin pores, loose chaotic brushwork, 3D CGI plastic sheen, muted muddy palette, rough sketch lines",
-   "template": null,
-   "thumb": "Jean_Gabriel_Domergue_Style.webp"
-  },
-  {
-   "name": "Academic Precision Realism",
-   "section": "Painting",
-   "source": "clio",
-   "prompt": "A meticulously rendered academic-realist illustration style built on immaculate, glass-smooth surface finish achieved through countless thin layered glazes rather than visible brushwork, dramatic architectural lighting that rakes across richly detailed ornamental surface and fabric with near-photographic exactness, a controlled, studio-disciplined precision in every fold, texture, and reflective highlight, a hushed, contemplative grandeur carried through carefully staged compositional balance, and a polished, old-world craftsmanship that treats technical mastery itself as the subject. Influenced by: William-Adolphe Bouguereau, academic realism painting tradition, oil-glazing technique, classical atelier training method.",
-   "negative": "visible loose brushstrokes, sketchy lines, flat cartoon fill, 3D CGI plastic sheen, muted muddy palette",
-   "template": null,
-   "thumb": "Academic_Precision_Realism.webp"
-  },
-  {
-   "name": "Adventure Illustration",
-   "section": "Painting",
-   "source": "clio",
-   "prompt": "dynamic narrative artwork emphasizing strong visual storytelling, confident draftsmanship, expressive action, atmospheric depth, adventurous mood, detailed craftsmanship, readable composition, classic illustration traditions, polished rendering, and timeless sense of exploration, reminiscent of N.C. Wyeth and Howard Pyle, inspired by Treasure Island and The Adventures of Robin Hood.",
-   "negative": "flat vector minimalism, 3D CGI plastic sheen, static stiff posing, muted muddy palette, crude sketch lines",
-   "template": null,
-   "thumb": "Adventure_Illustration.webp"
-  },
-  {
-   "name": "Agnes Cecile Style",
-   "section": "Painting",
-   "source": "clio",
-   "prompt": "A delicately dissolving watercolor illustration style built on translucent washes that bleed and diffuse outward from a sharply rendered focal point, a deliberate contrast between crisp, precise detail at the center and loose, dripping fluidity toward the edges, ethereal fragmented form that seems to be dissolving into or emerging from pure pigment, a hushed, melancholic tenderness carried through soft tonal gradation, and a poetic, emotionally raw fragility that treats controlled dissolution as the compositional heart of the piece. Influenced by: Agnes Cecile, watercolor-and-ink illustration technique, contemporary fine-art dissolution practice, expressive wet-media portraiture method.",
-   "negative": "opaque flat fill, hard vector edges, glossy 3D shading, photorealistic skin pores, dense crosshatching",
-   "template": null,
-   "thumb": "Agnes_Cecile_Style.webp"
-  },
-  {
-   "name": "Airbrush Fantasy",
-   "section": "Painting",
-   "source": "clio",
-   "prompt": "highly polished fantasy illustration featuring exceptionally smooth gradients, refined atmospheric rendering, soft transitions, luminous depth, meticulous surface treatment, commercial illustration sensibilities, elegant visual flow, and a perfected painterly finish that emphasizes clarity and visual appeal, reminiscent of Boris Vallejo and Chris Achilleos, inspired by Heavy Metal Magazine and classic fantasy paperback cover art.",
-   "negative": "visible impasto brushstrokes, rough canvas texture, flat cartoon fill, 3D CGI plastic sheen, muted palette",
-   "template": null,
-   "thumb": "Airbrush_Fantasy.webp"
+   "thumb": "Rembrandt_Painting.webp"
   },
   {
    "name": "Van Gogh Style",
@@ -3782,13 +3593,193 @@
    "thumb": "Van_Gogh_Style.webp"
   },
   {
-   "name": "Alphonse Mucha Masterwork",
+   "name": "Monet Style",
    "section": "Painting",
    "source": "clio",
-   "prompt": "elegant decorative illustration characterized by flowing organic linework, intricate ornamental detailing, harmonious visual rhythms, refined craftsmanship, graceful contours, and highly polished surface treatment, blending fine art sophistication with graphic clarity and a strong sense of decorative unity, reminiscent of Alphonse Mucha and Gustav Klimt, inspired by Job Cigarettes Poster and The Slav Epic.",
-   "negative": "photorealistic texture, 3D CGI plastic sheen, rough sketch lines, muted muddy palette, chaotic asymmetry",
+   "prompt": "A luminous, atmospheric painting style built on loose, broken brushstrokes that dissolve precise form in favor of captured light and momentary sensation, delicate layered dabs of pigment that blend optically at a distance rather than through physical mixing, a soft, hazy compositional atmosphere that prioritizes fleeting impression over structural clarity, an unhurried, contemplative rhythm carried through repeated, patient mark-making, and a tranquil, light-drenched painterly sincerity rooted in plein-air impressionist observation. Influenced by: Claude Monet, French impressionist painting tradition, plein-air painting technique, broken-color brushwork practice.",
+   "negative": "hard-edged outlines, photorealistic detail, flat vector fill, 3D CGI plastic sheen, high-contrast black shadow",
    "template": null,
-   "thumb": "Alphonse_Mucha_Masterwork.webp"
+   "thumb": "Monet_Style.webp"
+  },
+  {
+   "name": "Abstract Expressionism",
+   "section": "Painting",
+   "source": "clio",
+   "prompt": "A raw, gestural painting style built on sweeping, spontaneous brushwork that prioritizes emotional intensity over representational accuracy, bold physical mark-making where the visible energy of the stroke becomes the subject itself, dramatic tonal contrast and dense layered texture built through accumulated, unrestrained applications of paint, a chaotic yet deliberate compositional freedom that resists conventional structure, and a raw, cathartic painterly intensity that channels pure emotional immediacy over polished technique. Influenced by: Jackson Pollock, Willem de Kooning, action painting technique, mid-century American painting movement.",
+   "negative": "realistic anatomy, precise hard-edged geometry, photorealistic detail, 3D CGI render, flat vector fill",
+   "template": null,
+   "thumb": "Abstract_Expressionism.webp"
+  },
+  {
+   "name": "Painterly Gouache Illustration",
+   "section": "Painting",
+   "source": "u/Dear-Spend-2865",
+   "prompt": "opaque gouache illustration with visible loaded-brush marks, softly layered color, dry-brush edge texture, selective crisp detail, matte painted finish.",
+   "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
+   "template": null,
+   "thumb": "Painterly_Gouache_Illustration.webp"
+  },
+  {
+   "name": "Ultrarealism",
+   "section": "Painting",
+   "source": "clio",
+   "prompt": "A meticulously rendered painting style built on hyper-precise attention to minute detail that surpasses ordinary photographic fidelity, dramatic, controlled lighting establishing an almost tangible dimensionality throughout the composition, obsessive layering that builds convincing depth, translucency, and subtle tonal variation, a disciplined, painstaking rendering approach that treats absolute technical mastery as the primary goal, and an uncanny, almost hyper-vivid intensity that pushes representational accuracy beyond what unaided vision typically perceives. Influenced by: hyperrealist and ultrarealist oil-painting tradition, contemporary photorealism technique, meticulous layered-glazing practice, technically obsessive figurative-painting method.",
+   "negative": "visible impasto brushstrokes, flat cartoon fill, 3D CGI plastic sheen, loose sketch lines, muted muddy palette",
+   "template": null,
+   "thumb": "Ultrarealism.webp"
+  },
+  {
+   "name": "Frazetta Oil Painting",
+   "section": "Painting",
+   "source": "u/Dear-Spend-2865",
+   "prompt": "oil painting, dramatic painterly oil rendering, dynamic powerful forms, dark earthy palette with warm highlights, loose atmospheric edges, inspired by Frank Frazetta, Boris Vallejo, Ken Kelly, fantasy art, oil painting, dramatic, painterly, sword and sorcery.",
+   "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
+   "template": null,
+   "thumb": "Frazetta_Oil_Painting.webp"
+  },
+  {
+   "name": "Turner Atmospheric Painting",
+   "section": "Painting",
+   "source": "u/Dear-Spend-2865",
+   "prompt": "oil painting, luminous swirling washes of light and color, dissolving forms, golden and pearl haze, loose expressive oil glazes, inspired by J. M. W. Turner, Claude Lorrain, Thomas Moran, romanticism, atmospheric, oil painting, luminous, painterly.",
+   "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
+   "template": null,
+   "thumb": "Turner_Atmospheric_Painting.webp"
+  },
+  {
+   "name": "Loose Handling Painting",
+   "section": "Painting",
+   "source": "u/Dear-Spend-2865",
+   "prompt": "oil painting, broad economical brush marks, lost and found edges, suggested rather than defined details, visible canvas texture, inspired by Edouard Manet, Frans Hals, Zhaoming Wu, loose brushwork, painterly, sketchy, oil painting, expressive.",
+   "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
+   "template": null,
+   "thumb": "Loose_Handling_Painting.webp"
+  },
+  {
+   "name": "Tachisme Painting",
+   "section": "Painting",
+   "source": "u/Dear-Spend-2865",
+   "prompt": "painting, loose spontaneous blots and dabs of paint, layered splashes, dripped and dabbed color patches, raw gestural texture, lyrical abstract rhythm, inspired by Pierre Soulages, Hans Hartung, Georges Mathieu, tachisme, lyrical abstraction, gestural, painterly.",
+   "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
+   "template": null,
+   "thumb": "Tachisme_Painting.webp"
+  },
+  {
+   "name": "Encaustic Wax",
+   "section": "Painting",
+   "source": "u/Dear-Spend-2865",
+   "prompt": "wax, layered translucent beeswax paint, soft glossy depth, scraped and fused textures, embedded pigment layers, inspired by Jasper Johns, Fayum mummy portraits, Tony Scherman, encaustic, wax painting, layered, textured, translucent.",
+   "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
+   "template": null,
+   "thumb": "Encaustic_Wax.webp"
+  },
+  {
+   "name": "Arthur Rackham Style Illustration",
+   "section": "Painting",
+   "source": "u/Dear-Spend-2865",
+   "prompt": "pen and watercolor illustration, sinuous delicate pen line, earthy muted tonal harmony, soft tonal transitions, gnarled twisting linear rhythms, aged paper softness, inspired by Arthur Rackham, Edmund Dulac, Kay Nielsen, golden age illustration, pen and ink, watercolor, fairy tale, muted palette.",
+   "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
+   "template": null,
+   "thumb": "Arthur_Rackham_Style_Illustration.webp"
+  },
+  {
+   "name": "Horror Painting",
+   "section": "Painting",
+   "source": "u/Dear-Spend-2865",
+   "prompt": "dark unsettling rendering, deep heavy shadows, cool restrained color temperature, decaying textures, harsh low light, distorted uncanny forms, grainy gritty finish, inspired by Zdzislaw Beksinski, Bernie Wrightson, Junji Ito, horror art, dark, eerie, macabre, gritty.",
+   "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
+   "template": null,
+   "thumb": "Horror_Painting.webp"
+  },
+  {
+   "name": "Edgy Grunge Painting",
+   "section": "Painting",
+   "source": "u/Dear-Spend-2865",
+   "prompt": "mixed media painting, raw aggressive brush slashes, splattered paint, distressed scratched textures, high-contrast black and acid accents, gritty urban energy, inspired by Ashley Wood, Bill Sienkiewicz, Dave McKean, edgy, grunge, gritty, expressive, mixed media, high contrast.",
+   "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
+   "template": null,
+   "thumb": "Edgy_Grunge_Painting.webp"
+  },
+  {
+   "name": "Grimdark Fantasy Painting",
+   "section": "Painting",
+   "source": "u/Dear-Spend-2865",
+   "prompt": "painting, heavily textured dark painterly rendering, gritty desaturated palette, worn rough material textures, scratchy brush marks, inspired by Adrian Smith, Karl Kopinski, Zdzislaw Beksinski, dark fantasy, grimdark, painterly, gritty, desaturated.",
+   "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
+   "template": null,
+   "thumb": "Grimdark_Fantasy_Painting.webp"
+  },
+  {
+   "name": "Dark Fantasy Horror Painting",
+   "section": "Painting",
+   "source": "u/Dear-Spend-2865",
+   "prompt": "dark fantasy oil painting, decaying textures, cool restrained color temperature, heavy shadow masses, scratchy painterly brushwork, eerie dim glows, unsettling distorted forms, inspired by Zdzislaw Beksinski, Seb McKinnon, Brom, horror art, dark fantasy, oil painting, eerie, grim, painterly.",
+   "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
+   "template": null,
+   "thumb": "Dark_Fantasy_Horror_Painting.webp"
+  },
+  {
+   "name": "Francis Bacon Style Painting",
+   "section": "Painting",
+   "source": "u/Dear-Spend-2865",
+   "prompt": "painting, smeared distorted painted forms, raw swiped brushstrokes, flat saturated color fields, blurred twisting flesh tones, unsettling raw energy, inspired by Francis Bacon, Lucian Freud, Frank Auerbach, expressionism, distorted, oil painting, raw.",
+   "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
+   "template": null,
+   "thumb": "Francis_Bacon_Style_Painting.webp"
+  },
+  {
+   "name": "Grisaille",
+   "section": "Painting",
+   "source": "u/Dear-Spend-2865",
+   "prompt": "monochrome grey underpainting, tonal modeling in greys only, sculptural relief-like illusion, cool silvery finish, inspired by Jan van Eyck, Andrea Mantegna, Hendrick Goltzius, grisaille, monochrome, oil painting, grey tones, tonal.",
+   "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
+   "template": null,
+   "thumb": "Grisaille.webp"
+  },
+  {
+   "name": "Dark Academia Painting",
+   "section": "Painting",
+   "source": "u/Dear-Spend-2865",
+   "prompt": "oil painting, earthy muted tonal harmony, warm dim low-key light, old paper tones, worn tactile surface textures, muted vintage grain, inspired by The Secret History, Dead Poets Society, John Atkinson Grimshaw, dark academia, vintage, muted colors, classic.",
+   "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
+   "template": null,
+   "thumb": "Dark_Academia_Painting.webp"
+  },
+  {
+   "name": "Aestheticism Painting",
+   "section": "Painting",
+   "source": "u/Dear-Spend-2865",
+   "prompt": "oil painting, harmonious muted color arrangements, decorative flattened design, refined tonal unity, soft subdued palette, Japanese-influenced composition, inspired by James McNeill Whistler, Albert Moore, Frederic Leighton, aestheticism, tonal harmony, decorative, oil painting, muted colors.",
+   "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
+   "template": null,
+   "thumb": "Aestheticism_Painting.webp"
+  },
+  {
+   "name": "Scumbling Painting",
+   "section": "Painting",
+   "source": "u/Dear-Spend-2865",
+   "prompt": "painting, thin broken opaque layers dragged over dry paint, hazy veiled color, soft granular texture, atmospheric softness, inspired by J. M. W. Turner, Titian late works, Rembrandt, scumbling, oil painting, broken color, hazy, textured.",
+   "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
+   "template": null,
+   "thumb": "Scumbling_Painting.webp"
+  },
+  {
+   "name": "Bill Sienkiewicz Expressionism",
+   "section": "Painting",
+   "source": "clio",
+   "prompt": "highly experimental illustration aesthetics combining expressive brushwork, mixed-media textures, abstract visual fragmentation, painterly distortion, emotional intensity, and unconventional storytelling techniques, blending fine art sensibilities with graphic narrative through bold mark-making, layered surfaces, and a fearless approach to visual interpretation, reminiscent of Bill Sienkiewicz and Ralph Steadman, inspired by Elektra: Assassin and Stray Toasters.",
+   "negative": "clean polished vector lines, flat cel fill, photorealistic skin pores, 3D CGI plastic sheen, calm static composition",
+   "template": null,
+   "thumb": "Bill_Sienkiewicz_Expressionism.webp"
+  },
+  {
+   "name": "Jean-Gabriel Domergue Style",
+   "section": "Painting",
+   "source": "clio",
+   "prompt": "An elegant Art Deco portrait-illustration style built on smooth, confident linework tracing idealized, statuesque proportion with graceful economy, refined tonal shading applied with restrained, sophisticated subtlety rather than dramatic contrast, a poised, glamorous stillness carried through deliberate, composed posing, meticulous attention to graceful line quality over exhaustive detail, and a chic, timeless sophistication that feels effortlessly elegant and quietly luxurious. Influenced by: Jean-Gabriel Domergue, Art Deco portraiture but modern, French illustration contemporary technique , glamour-digital illustration,",
+   "negative": "photorealistic skin pores, loose chaotic brushwork, 3D CGI plastic sheen, muted muddy palette, rough sketch lines",
+   "template": null,
+   "thumb": "Jean_Gabriel_Domergue_Style.webp"
   },
   {
    "name": "Anato Finnstark Style",
@@ -3800,15 +3791,6 @@
    "thumb": "Anato_Finnstark_Style.webp"
   },
   {
-   "name": "Rembrandt Painting",
-   "section": "Painting",
-   "source": "clio",
-   "prompt": "A masterfully controlled classical painting style built on single-source directional light carving a small, dignified highlight against an otherwise deeply shadowed composition, rich, warm chiaroscuro tonal harmony bathing every plane in umber and near-black depth, thick, confident impasto brushwork in the illuminated passages contrasted against thinly glazed shadow, a quiet, contemplative gravitas carried through restrained, dignified composition, and an old-master intensity rooted in centuries of masterful oil-painting tradition. Influenced by: Rembrandt van Rijn, Dutch Golden Age painting tradition, chiaroscuro oil-painting technique, classical impasto-and-glazing method.",
-   "negative": "flat even lighting, high-key exposure, saturated neon palette, photorealistic skin pores, 3D CGI plastic sheen",
-   "template": null,
-   "thumb": "Rembrandt_Painting.webp"
-  },
-  {
    "name": "Art Deco Gold Highlights",
    "section": "Painting",
    "source": "clio",
@@ -3816,15 +3798,6 @@
    "negative": "photorealistic texture, 3D CGI plastic sheen, rough sketch lines, muted muddy palette, ornate organic clutter",
    "template": null,
    "thumb": "Art_Deco_Gold_Highlights.webp"
-  },
-  {
-   "name": "Ashley Wood Illustration",
-   "section": "Painting",
-   "source": "clio",
-   "prompt": "expressive mixed-media aesthetics combining energetic brushwork, sketch-like spontaneity, painterly abstraction, layered textures, and graphic novel sensibilities, blending raw artistic gesture with sophisticated visual design through atmospheric rendering, controlled chaos, and a distinctly handcrafted appearance that prioritizes mood, emotion, and visual impact over strict realism, reminiscent of Ashley Wood and Bill Sienkiewicz, inspired by World War Robot and Metal Gear Solid concept artwork.",
-   "negative": "clean polished vector lines, flat cel fill, photorealistic skin pores, 3D CGI plastic sheen, calm static composition",
-   "template": null,
-   "thumb": "Ashley_Wood_Illustration.webp"
   },
   {
    "name": "Tenebrism",
@@ -3863,42 +3836,6 @@
    "thumb": "Boris_Vallejo_Style.webp"
   },
   {
-   "name": "Brushwork Emphasis",
-   "section": "Painting",
-   "source": "clio",
-   "prompt": "painterly aesthetics centered on expressive brush handling, visible mark-making, sophisticated texture variation, dynamic surface energy, and handcrafted visual character, prioritizing artistic gesture and material presence over perfectly smooth rendering while maintaining strong structural cohesion, visual depth, and refined craftsmanship throughout the image, reminiscent of John Singer Sargent and Joaquín Sorolla, inspired by Carnation, Lily, Lily, Rose and Walk on the Beach.",
-   "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
-   "template": null,
-   "thumb": "Brushwork_Emphasis.webp"
-  },
-  {
-   "name": "Pin-Up",
-   "section": "Painting",
-   "source": "clio",
-   "prompt": "A charming, playful glamour-illustration style built on smooth, confident linework tracing idealized, curve-forward proportion with cheerful vitality, soft, evenly blended shading giving skin a flattering, luminous glow, a flirtatious, lighthearted posing sensibility charged with cheeky confidence, meticulous attention to graceful gesture and inviting expression, and a nostalgic, wholesome glamour charm that feels playful, warm, and effortlessly appealing. Influenced by: Gil Elvgren, Alberto Vargas, classic American pin-up illustration tradition, mid-century airbrush glamour technique.",
-   "negative": "photorealistic skin pores, gritty horror shading, 3D CGI plastic sheen, muted muddy palette, rough sketch lines",
-   "template": null,
-   "thumb": "Pin_Up.webp"
-  },
-  {
-   "name": "2020s Pin-Up",
-   "section": "Painting",
-   "source": "clio",
-   "prompt": "A polished, contemporary glamour-illustration style built on smooth digital rendering that blends idealized, curve-forward proportion with a cleaner, high-production finish than its mid-century roots, richly airbrushed shading giving skin a flawless, luminous glow, a confident, self-assured posing sensibility balancing playful charm with modern empowerment, meticulous attention to crisp, contemporary silhouette and expression, and a vibrant, current glamour-illustration polish that feels playful, confident, and unmistakably of-the-moment. Influenced by: contemporary digital pin-up illustration tradition, semi-realistic airbrush-rendering technique, modern glamour-illustration practice, digital-painting portrait method.",
-   "negative": "mid-century airbrush texture, visible canvas grain, rough sketch lines, 3D CGI plastic sheen, muted muddy palette",
-   "template": null,
-   "thumb": "2020s_Pin_Up.webp"
-  },
-  {
-   "name": "Hyperrealism",
-   "section": "Painting",
-   "source": "clio",
-   "prompt": "A meticulously rendered painting style built on obsessive photographic precision that reproduces every subtle tonal shift and textural nuance with painstaking accuracy, dramatic, controlled lighting establishing convincing sculptural dimensionality throughout, countless layered passes building convincing depth and translucency beneath the outermost extent, a disciplined, patient rendering approach that prioritizes photographic conviction over visible brushwork, and a technically virtuosic intensity that treats absolute fidelity itself as the compositional achievement. Influenced by: Chuck Close, hyperrealist oil-painting tradition, photorealism painting technique, contemporary hyperreal-portraiture practice.",
-   "negative": "visible painterly brushstrokes, loose sketch lines, flat cartoon fill, 3D CGI plastic sheen, abstract distortion",
-   "template": null,
-   "thumb": "Hyperrealism.webp"
-  },
-  {
    "name": "Casey Baugh Style",
    "section": "Painting",
    "source": "clio",
@@ -3924,24 +3861,6 @@
    "negative": "realistic anatomy, precise hard-edged geometry, photorealistic detail, 3D CGI render, flat vector fill",
    "template": null,
    "thumb": "Jackson_Pollock_Style.webp"
-  },
-  {
-   "name": "Pop Art",
-   "section": "Painting",
-   "source": "clio",
-   "prompt": "A bold, graphic illustration style built on flat, punchy color fields separated by crisp confident outline, mechanically repeated dot or halftone patterning standing in for naturalistic shading, a deliberately mass-produced, commercial-print aesthetic replacing painterly nuance with graphic clarity, exaggerated expressive framing that borrows from advertising and comic-panel drama, and a bold, ironic, instantly recognizable commercial-culture punch. Influenced by: Roy Lichtenstein, Andy Warhol, Ben-Day dot printing technique, mid-century advertising illustration.",
-   "negative": "photorealistic texture, painterly brushstrokes, 3D CGI plastic sheen, subtle muted palette, no halftone pattern",
-   "template": null,
-   "thumb": "Pop_Art.webp"
-  },
-  {
-   "name": "Thick Brushstrokes Painting",
-   "section": "Painting",
-   "source": "clio",
-   "prompt": "A richly physical painting style built on visible, confident strokes carrying real textural weight and directional energy across the entire composition, dense, impasto-like pigment application replacing any smooth or blended transition, dramatic value contrast doing the heavy lifting instead of fine linework, loose, expressive edges that dissolve detail in favor of gestural conviction, and a raw, emotive intensity that celebrates the physical mark of the brush over polished precision. Influenced by: John Singer Sargent, Vincent van Gogh, impasto brushwork technique, alla prima oil-painting method.",
-   "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
-   "template": null,
-   "thumb": "Thick_Brushstrokes_Painting.webp"
   },
   {
    "name": "Ashcan School Style",
@@ -4025,15 +3944,6 @@
    "thumb": "Andy_Warhol_Style.webp"
   },
   {
-   "name": "1950s Fashion Illustration",
-   "section": "Painting",
-   "source": "u/Dear-Spend-2865",
-   "prompt": "1950s gouache fashion illustration, sweeping confident brush lines, gouache washes, nipped-waist hourglass forms, chic minimal backgrounds, inspired by Rene Gruau, Eric Stemp, Tod Draz, 1950s fashion illustration, gouache, brush ink, elegant, vintage.",
-   "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
-   "template": null,
-   "thumb": "1950s_Fashion_Illustration.webp"
-  },
-  {
    "name": "Detailed Gouache Painting",
    "section": "Painting",
    "source": "u/Dear-Spend-2865",
@@ -4068,33 +3978,6 @@
    "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
    "template": null,
    "thumb": "Gouache_Flat.webp"
-  },
-  {
-   "name": "Syd Mead Style illustration",
-   "section": "Painting",
-   "source": "u/Dear-Spend-2865",
-   "prompt": "sleek gouache futurism, glossy reflective design on metallic textures, luminous gradients, precise perspective, inspired by Syd Mead, Ralph McQuarrie, Robert McCall, futurism, concept art, gouache, sci-fi.",
-   "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
-   "template": null,
-   "thumb": "Syd_Mead_Style_illustration.webp"
-  },
-  {
-   "name": "African Folk Storybook Illustration",
-   "section": "Painting",
-   "source": "u/Dear-Spend-2865",
-   "prompt": "storybook illustration, bold simplified forms, flat earthy pigment, rhythmic pattern accents, hand-painted contour variation, clear visual storytelling, inspired by African folk painting and modern picture-book illustration, storybook, gouache.",
-   "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
-   "template": null,
-   "thumb": "African_Folk_Storybook_Illustration.webp"
-  },
-  {
-   "name": "Indian Folk Storybook Illustration",
-   "section": "Painting",
-   "source": "u/Dear-Spend-2865",
-   "prompt": "storybook illustration with crisp decorative contours, flat opaque color, rhythmic textile-like patterning, simplified readable forms, visible handmade texture, inspired by Indian folk painting and mid-century book illustration, storybook, gouache.",
-   "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
-   "template": null,
-   "thumb": "Indian_Folk_Storybook_Illustration.webp"
   },
   {
    "name": "Little Golden Book Gouache",
@@ -4835,15 +4718,6 @@
    "thumb": "Lunarpunk_Painting.webp"
   },
   {
-   "name": "Chinese Folk Storybook Illustration",
-   "section": "Painting",
-   "source": "u/Dear-Spend-2865",
-   "prompt": "Chinese storybook illustration, bold brush outlines, flat mineral colors, simplified decorative forms, rhythmic folk motifs, clear painted shapes, inspired by Chinese folk prints, Yangliuqing prints, traditional picture books, storybook illustration.",
-   "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
-   "template": null,
-   "thumb": "Chinese_Folk_Storybook_Illustration.webp"
-  },
-  {
    "name": "Clouded Pointillism Painting",
    "section": "Painting",
    "source": "u/Dear-Spend-2865",
@@ -4878,15 +4752,6 @@
    "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
    "template": null,
    "thumb": "Insular_Celtic_Manuscript_Painting.webp"
-  },
-  {
-   "name": "Lineless Illustration",
-   "section": "Painting",
-   "source": "u/Dear-Spend-2865",
-   "prompt": "illustration constructed entirely from adjoining color shapes, edges defined by value and hue contrast, no drawn contour lines, smooth painted transitions, clean readable forms, polished finish, lineless art, color-shape illustration.",
-   "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
-   "template": null,
-   "thumb": "Lineless_Illustration.webp"
   },
   {
    "name": "Mesoamerican Codex",
@@ -5031,15 +4896,6 @@
    "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
    "template": null,
    "thumb": "Autumn_Palette_Painting.webp"
-  },
-  {
-   "name": "Cottagecore Illustration",
-   "section": "Painting",
-   "source": "u/Dear-Spend-2865",
-   "prompt": "illustration, soft hand-painted textures, warm cream and sage tonality, cozy handmade surface quality, gentle diffused light, soft vintage finish, inspired by Holly Hobbie, Beatrix Potter, Tasha Tudor, cottagecore, cozy, vintage, pastel, rustic.",
-   "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
-   "template": null,
-   "thumb": "Cottagecore_Illustration.webp"
   },
   {
    "name": "Decopunk Painting",
@@ -5321,15 +5177,6 @@
    "thumb": "Reverse_Glass_Painting.webp"
   },
   {
-   "name": "Solarpunk Illustration",
-   "section": "Painting",
-   "source": "u/Dear-Spend-2865",
-   "prompt": "illustration, warm harmonious color temperature, flowing organic shapes, bright saturated palette, art nouveau curves, glossy sustainable-tech sheen, inspired by Studio Ghibli, Jessica Perlstein, Imperial Boy, solarpunk, futuristic, utopian, bright, art nouveau.",
-   "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
-   "template": null,
-   "thumb": "Solarpunk_Illustration.webp"
-  },
-  {
    "name": "Swiss Illustration",
    "section": "Painting",
    "source": "u/Dear-Spend-2865",
@@ -5337,51 +5184,6 @@
    "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
    "template": null,
    "thumb": "Swiss_Illustration.webp"
-  },
-  {
-   "name": "Fashion Illustration",
-   "section": "Painting",
-   "source": "u/Dear-Spend-2865",
-   "prompt": "elegant elongated form, fluid confident brush and marker lines, loose watercolor and gouache washes, minimal facial detail, generous white paper, chic stylized finish, inspired by Rene Gruau, Antonio Lopez, David Downton, fashion illustration, croquis, marker, watercolor, elegant.",
-   "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
-   "template": null,
-   "thumb": "Fashion_Illustration.webp"
-  },
-  {
-   "name": "Arabian Folk Storybook Illustration",
-   "section": "Painting",
-   "source": "u/Dear-Spend-2865",
-   "prompt": "gouache and watercolor storybook illustration, refined flowing contours, flat decorative color, intricate geometric pattern accents, soft paper grain, polished literary finish, inspired by Edmund Dulac, Sani ol-Molk, Arabic book illustration, storybook.",
-   "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
-   "template": null,
-   "thumb": "Arabian_Folk_Storybook_Illustration.webp"
-  },
-  {
-   "name": "Arabian Nights Orientalist Illustration",
-   "section": "Painting",
-   "source": "u/Dear-Spend-2865",
-   "prompt": "golden age watercolor illustration, luminous deeply saturated colors, soft warm golden glow, smooth stippled gradations, delicate fine outlines, dreamy storybook atmosphere, clean image area free of lettering, inspired by Edmund Dulac, Kay Nielsen, Maxfield Parrish, arabian nights, fairy tale, luminous, storybook.",
-   "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
-   "template": null,
-   "thumb": "Arabian_Nights_Orientalist_Illustration.webp"
-  },
-  {
-   "name": "Czech Storybook Illustration",
-   "section": "Painting",
-   "source": "u/Dear-Spend-2865",
-   "prompt": "whimsical storybook illustration, soft watercolor and gouache, lively hand-drawn contours, simplified theatrical forms, delicate paper texture, inspired by Jiri Trnka, Josef Lada, Adolf Born, Czech illustration, storybook.",
-   "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
-   "template": null,
-   "thumb": "Czech_Storybook_Illustration.webp"
-  },
-  {
-   "name": "Edmund Dulac Style Watercolor",
-   "section": "Painting",
-   "source": "u/Dear-Spend-2865",
-   "prompt": "luminous deeply saturated watercolor, delicate fine outlines, deep night-toned washes with glowing warm accents, smooth stippled gradations, refined elegance, inspired by Edmund Dulac, Kay Nielsen, Warwick Goble, golden age illustration, watercolor, luminous, delicate.",
-   "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
-   "template": null,
-   "thumb": "Edmund_Dulac_Style_Watercolor.webp"
   },
   {
    "name": "Fairy Tale Masterpiece Painting",
@@ -5393,15 +5195,6 @@
    "thumb": "Fairy_Tale_Masterpiece_Painting.webp"
   },
   {
-   "name": "Korean Storybook Illustration",
-   "section": "Painting",
-   "source": "u/Dear-Spend-2865",
-   "prompt": "gouache and watercolor storybook illustration, clean flowing contours, flat mineral-like color, subtle hanji texture, restrained folk patterning, inspired by Korean picture-book artists and minhwa traditions, Korean storybook, illustration.",
-   "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
-   "template": null,
-   "thumb": "Korean_Storybook_Illustration.webp"
-  },
-  {
    "name": "Nordic Folklore Storybook Painting",
    "section": "Painting",
    "source": "u/Dear-Spend-2865",
@@ -5411,24 +5204,6 @@
    "thumb": "Nordic_Folklore_Storybook_Painting.webp"
   },
   {
-   "name": "Sendak Style Illustration",
-   "section": "Painting",
-   "source": "u/Dear-Spend-2865",
-   "prompt": "delicate crosshatched pen lines, soft muted watercolor washes, round chunky forms, gentle warm storybook glow, clean image area free of lettering, inspired by Maurice Sendak, Tomi Ungerer, Wilhelm Busch, children's book, crosshatching, watercolor, storybook.",
-   "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
-   "template": null,
-   "thumb": "Sendak_Style_Illustration.webp"
-  },
-  {
-   "name": "Botanical Vignette Illustration",
-   "section": "Painting",
-   "source": "u/Dear-Spend-2865",
-   "prompt": "meticulous botanical illustration contained within a compact central cluster, precise fine contours, delicate watercolor tints, accurate organic textures, softly layered pigment, refined natural-history detail, surrounding elements forming an elegant implied frame, generous untouched paper around the unified composition, edges gradually thinning into sparse delicate marks, inspired by Maria Sibylla Merian, Pierre-Joseph Redouté, Margaret Mee, botanical art, watercolor, scientific illustration, vignette composition.",
-   "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
-   "template": null,
-   "thumb": "Botanical_Vignette_Illustration.webp"
-  },
-  {
    "name": "Naturalist Plate",
    "section": "Painting",
    "source": "u/Dear-Spend-2865",
@@ -5436,15 +5211,6 @@
    "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
    "template": null,
    "thumb": "Naturalist_Plate.webp"
-  },
-  {
-   "name": "Paul Klee Style Watercolor",
-   "section": "Painting",
-   "source": "u/Dear-Spend-2865",
-   "prompt": "watercolor, playful geometric shapes, childlike delicate lines, layered translucent color patches, textured paper grain, whimsical poetic abstraction, inspired by Paul Klee, Wassily Kandinsky, Joan Miro, bauhaus, abstract, whimsical, watercolor.",
-   "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
-   "template": null,
-   "thumb": "Paul_Klee_Style_Watercolor.webp"
   },
   {
    "name": "Vargas Airbrush Pin-Up",
@@ -5465,15 +5231,6 @@
    "thumb": "Spray_Paint_Art.webp"
   },
   {
-   "name": "Giger Biomechanical art",
-   "section": "Painting",
-   "source": "u/Dear-Spend-2865",
-   "prompt": "airbrushed monochrome biomechanical subject, fused ribbed organic-mechanical textures, glossy dark sheen, intricate repeating organic-mechanical patterns, inspired by H. R. Giger, Zdzislaw Beksinski, Alien (1979), biomechanical, airbrush, dark surrealism, monochrome, intricate.",
-   "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
-   "template": null,
-   "thumb": "Giger_Biomechanical_art.webp"
-  },
-  {
    "name": "Gothic Horror Literature Painting",
    "section": "Painting",
    "source": "u/Dear-Spend-2865",
@@ -5490,6 +5247,15 @@
    "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
    "template": null,
    "thumb": "Mughal_Miniature_Watercolor.webp"
+  },
+  {
+   "name": "Paint-on-Glass Animation Frame",
+   "section": "Painting",
+   "source": "u/Dear-Spend-2865",
+   "prompt": "soft smeared oil paint frames, fluid dissolving brush trails, glowing backlit color, painterly morphing texture, inspired by Aleksandr Petrov, Caroline Leaf, The Old Man and the Sea, paint on glass, animation, oil paint, painterly.",
+   "negative": "photorealistic anatomy, 3D CGI render, oil-painting texture, anime large-eye proportions, gritty horror shading",
+   "template": null,
+   "thumb": "Paint_on_Glass_Animation_Frame.webp"
   },
   {
    "name": "Concept Art",
@@ -11198,22 +10964,14 @@
    "thumb": "Fine_Voxel_Render.webp"
   },
   {
-   "name": "American Pulp Illustration",
-   "section": "Illustration",
-   "source": "clio",
-   "prompt": "bold commercial illustration defined by dramatic storytelling, striking visual impact, confident draftsmanship, dynamic composition, rich painterly rendering, and a heightened sense of adventure and spectacle, combining accessible narrative clarity with highly crafted imagery through vibrant visual energy, polished execution, and iconic genre aesthetics, reminiscent of N.C. Wyeth and Frank McCarthy, inspired by Doc Savage magazine covers and The Shadow pulp illustrations.",
-   "negative": "flat vector minimalism, anime proportions, 3D CGI render, soft pastel palette, empty minimalist composition",
-   "template": null,
-   "thumb": "American_Pulp_Illustration.webp"
-  },
-  {
    "name": "Zenescope Illustration",
    "section": "Illustration",
    "source": "clio",
    "prompt": "polished fantasy-comic aesthetics characterized by premium character-focused rendering, elegant anatomy, contemporary fantasy glamour, intricate ornamental detailing, cinematic presentation, and highly refined digital craftsmanship. The style emphasizes visual impact, clarity, collector-edition quality, and a seamless balance between realism and stylization through sophisticated lighting, luxurious material treatment, dynamic composition, and meticulously rendered textures. Rather than relying on gritty realism or abstraction, it prioritizes beauty, readability, and high-end commercial appeal, producing imagery that feels dramatic, immersive, and immediately marketable. The visual language merges modern comic-book aesthetics with fantasy art sensibilities, creating artwork that is vibrant, aspirational, and visually striking, reminiscent of J. Scott Campbell and Elias Chatzoudis, inspired by Grimm Fairy Tales and Wonderland.",
    "negative": "flat cartoon fill, chibi proportions, crude sketch lines, 3D CGI plastic sheen, muted muddy palette",
    "template": null,
-   "thumb": "Zenescope_Illustration.webp"
+   "thumb": "Zenescope_Illustration.webp",
+   "pinned": true
   },
   {
    "name": "Collector Storybook Illustration",
@@ -11222,7 +10980,18 @@
    "prompt": "premium narrative illustration aesthetics characterized by refined draftsmanship, elegant visual storytelling, intricate decorative detail, polished painterly rendering, and a timeless sense of wonder, blending classic storybook craftsmanship with modern production-quality execution through sophisticated composition, atmospheric depth, and meticulously curated visual richness, reminiscent of Arthur Rackham and Kinuko Y. Craft, inspired by The Fairy Tales of the Brothers Grimm and The Chronicles of Narnia.",
    "negative": "flat crude sketch lines, 3D CGI plastic sheen, photorealistic horror texture, minimal detail, muted muddy palette",
    "template": null,
-   "thumb": "Collector_Storybook_Illustration.webp"
+   "thumb": "Collector_Storybook_Illustration.webp",
+   "pinned": true
+  },
+  {
+   "name": "American Pulp Illustration",
+   "section": "Illustration",
+   "source": "clio",
+   "prompt": "bold commercial illustration defined by dramatic storytelling, striking visual impact, confident draftsmanship, dynamic composition, rich painterly rendering, and a heightened sense of adventure and spectacle, combining accessible narrative clarity with highly crafted imagery through vibrant visual energy, polished execution, and iconic genre aesthetics, reminiscent of N.C. Wyeth and Frank McCarthy, inspired by Doc Savage magazine covers and The Shadow pulp illustrations.",
+   "negative": "flat vector minimalism, anime proportions, 3D CGI render, soft pastel palette, empty minimalist composition",
+   "template": null,
+   "thumb": "American_Pulp_Illustration.webp",
+   "pinned": true
   },
   {
    "name": "Bookplate Illustration",
@@ -11231,7 +11000,149 @@
    "prompt": "refined decorative illustration aesthetics characterized by meticulous linework, engraved-inspired detailing, ornamental sophistication, literary craftsmanship, balanced composition, and timeless artisanal quality, blending classical printmaking traditions with elegant visual storytelling through intricate textures, disciplined draftsmanship, and exceptionally polished design sensibilities, reminiscent of Arthur Rackham and Aubrey Beardsley, inspired by Golden Age Bookplates and The Fairy Tales of the Brothers Grimm.",
    "negative": "flat contemporary vector art, 3D CGI render, photorealistic texture, crude sketch lines, minimalist negative space",
    "template": null,
-   "thumb": "Bookplate_Illustration.webp"
+   "thumb": "Bookplate_Illustration.webp",
+   "pinned": true
+  },
+  {
+   "name": "Luxury Advertising Illustration",
+   "section": "Illustration",
+   "source": "u/Dear-Spend-2865",
+   "prompt": "flawless airbrushed finish, seamless soft gradients, glossy controlled highlights, elegant elongated proportions, confident fluid contours, polished tonal depth, refined high-end commercial rendering, inspired by Bob Peak, Bernie Fuchs, Rene Gruau, advertising illustration, airbrush, luxury.",
+   "negative": "photorealistic skin pores, 3D CGI render, crude low-detail rendering, muddy desaturated palette, cluttered composition",
+   "template": null,
+   "thumb": "Luxury_Advertising_Illustration.webp",
+   "pinned": true
+  },
+  {
+   "name": "2020s Pin-Up",
+   "section": "Illustration",
+   "source": "clio",
+   "prompt": "A polished, contemporary glamour-illustration style built on smooth digital rendering that blends idealized, curve-forward proportion with a cleaner, high-production finish than its mid-century roots, richly airbrushed shading giving skin a flawless, luminous glow, a confident, self-assured posing sensibility balancing playful charm with modern empowerment, meticulous attention to crisp, contemporary silhouette and expression, and a vibrant, current glamour-illustration polish that feels playful, confident, and unmistakably of-the-moment. Influenced by: contemporary digital pin-up illustration tradition, semi-realistic airbrush-rendering technique, modern glamour-illustration practice, digital-painting portrait method.",
+   "negative": "mid-century airbrush texture, visible canvas grain, rough sketch lines, 3D CGI plastic sheen, muted muddy palette",
+   "template": null,
+   "thumb": "2020s_Pin_Up.webp",
+   "pinned": true
+  },
+  {
+   "name": "Commercial Illustration",
+   "section": "Illustration",
+   "source": "clio",
+   "prompt": "polished professional illustration aesthetics characterized by exceptional visual clarity, refined draftsmanship, sophisticated rendering, strong communication value, and broad audience appeal, emphasizing readability, craftsmanship, and conceptual effectiveness through balanced composition, controlled detail hierarchy, premium surface treatment, and production-ready execution, reminiscent of J.C. Leyendecker and Norman Rockwell, inspired by The Saturday Evening Post and American Illustrators Gallery exhibitions.",
+   "negative": "gritty texture, crude sketch lines, 3D CGI plastic sheen, muted muddy palette, experimental abstraction",
+   "template": null,
+   "thumb": "Commercial_Illustration.webp",
+   "pinned": true
+  },
+  {
+   "name": "Adventure Illustration",
+   "section": "Illustration",
+   "source": "clio",
+   "prompt": "dynamic narrative artwork emphasizing strong visual storytelling, confident draftsmanship, expressive action, atmospheric depth, adventurous mood, detailed craftsmanship, readable composition, classic illustration traditions, polished rendering, and timeless sense of exploration, reminiscent of N.C. Wyeth and Howard Pyle, inspired by Treasure Island and The Adventures of Robin Hood.",
+   "negative": "flat vector minimalism, 3D CGI plastic sheen, static stiff posing, muted muddy palette, crude sketch lines",
+   "template": null,
+   "thumb": "Adventure_Illustration.webp",
+   "pinned": true
+  },
+  {
+   "name": "Detailed Fantasy Storybook Illustration",
+   "section": "Illustration",
+   "source": "u/Dear-Spend-2865",
+   "prompt": "richly rendered storybook illustration, fine controlled linework, layered watercolor and gouache, intricate material detail, polished literary finish, clean image area free of lettering, inspired by Arthur Rackham, Edmund Dulac, John Bauer, fantasy storybook.",
+   "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
+   "template": null,
+   "thumb": "Detailed_Fantasy_Storybook_Illustration.webp",
+   "pinned": true
+  },
+  {
+   "name": "Ashley Wood Illustration",
+   "section": "Illustration",
+   "source": "clio",
+   "prompt": "expressive mixed-media aesthetics combining energetic brushwork, sketch-like spontaneity, painterly abstraction, layered textures, and graphic novel sensibilities, blending raw artistic gesture with sophisticated visual design through atmospheric rendering, controlled chaos, and a distinctly handcrafted appearance that prioritizes mood, emotion, and visual impact over strict realism, reminiscent of Ashley Wood and Bill Sienkiewicz, inspired by World War Robot and Metal Gear Solid concept artwork.",
+   "negative": "clean polished vector lines, flat cel fill, photorealistic skin pores, 3D CGI plastic sheen, calm static composition",
+   "template": null,
+   "thumb": "Ashley_Wood_Illustration.webp",
+   "pinned": true
+  },
+  {
+   "name": "Pin-Up",
+   "section": "Illustration",
+   "source": "clio",
+   "prompt": "A charming, playful glamour-illustration style built on smooth, confident linework tracing idealized, curve-forward proportion with cheerful vitality, soft, evenly blended shading giving skin a flattering, luminous glow, a flirtatious, lighthearted posing sensibility charged with cheeky confidence, meticulous attention to graceful gesture and inviting expression, and a nostalgic, wholesome glamour charm that feels playful, warm, and effortlessly appealing. Influenced by: Gil Elvgren, Alberto Vargas, classic American pin-up illustration tradition, mid-century airbrush glamour technique.",
+   "negative": "photorealistic skin pores, gritty horror shading, 3D CGI plastic sheen, muted muddy palette, rough sketch lines",
+   "template": null,
+   "thumb": "Pin_Up.webp"
+  },
+  {
+   "name": "Editorial Illustration",
+   "section": "Illustration",
+   "source": "clio",
+   "prompt": "A conceptually driven illustration style built on confident, considered composition designed to communicate a single idea with immediate clarity, restrained shading and color logic that supports rather than overwhelms the central concept, meticulous attention to symbolic or metaphorical visual shorthand, a polished, deadline-tested economy of mark-making that favors clever communication over exhaustive rendering, and a sharp, intelligent illustrative wit rooted in contemporary magazine and publication practice. Influenced by: contemporary editorial-illustration tradition, conceptual magazine-illustration technique, symbolic visual-metaphor practice, publication-illustration method.",
+   "negative": "photorealistic texture, dense rendering, 3D CGI render, ornate clutter, muted muddy palette",
+   "template": null,
+   "thumb": "Editorial_Illustration.webp"
+  },
+  {
+   "name": "Contemporary Commercial Illustration",
+   "section": "Illustration",
+   "source": "clio",
+   "prompt": "A polished, versatile illustration style built on clean, confident linework balanced with smooth digital shading calibrated for broad commercial appeal, bright, approachable lighting logic that keeps every composition legible and inviting, a deliberate, market-tested clarity favoring instant communication over artistic ambiguity, meticulous attention to appealing, on-trend rendering finish, and a professional, versatile illustrative polish rooted in contemporary advertising and editorial practice. Influenced by: contemporary commercial-illustration tradition, advertising-illustration technique, editorial-illustration practice, digital-brand illustration method.",
+   "negative": "gritty texture, dark horror shading, crude sketch lines, 3D CGI render, muted muddy palette",
+   "template": null,
+   "thumb": "Contemporary_Commercial_Illustration.webp"
+  },
+  {
+   "name": "Premium Line-and-Fill Illustration",
+   "section": "Illustration",
+   "source": "u/Dear-Spend-2865",
+   "prompt": "crisp vector linework, rich flat fills, subtle metallic-like gradient sheen, balanced symmetrical arrangement, fine consistent line weight, clean polished shapes, high-end retail finish, inspired by Paul Rand, Alexander Girard, vector art, brand illustration, premium.",
+   "negative": "photorealistic skin pores, 3D CGI render, crude low-detail rendering, muddy desaturated palette, cluttered composition",
+   "template": null,
+   "thumb": "Premium_Line_and_Fill_Illustration.webp"
+  },
+  {
+   "name": "Illustration (2)",
+   "section": "Illustration",
+   "source": "u/Dear-Spend-2865",
+   "prompt": "clearly defined shapes, controlled contours, balanced tonal shading, coherent textures, readable fine detail, smooth transitions, selective edge definition, unified visual treatment, polished illustrative finish.",
+   "negative": "photorealistic skin pores, 3D CGI render, crude low-detail rendering, muddy desaturated palette, cluttered composition",
+   "template": null,
+   "thumb": "Illustration_2.webp"
+  },
+  {
+   "name": "Poe-Inspired Gothic Illustration",
+   "section": "Illustration",
+   "source": "u/Dear-Spend-2865",
+   "prompt": "brooding Victorian gothic illustration, ink and wash in black, rich saturated color depth, fine engraved hatching, detailed textures, inspired by Harry Clarke, Gustave Dore, Edmund Dulac, edgar allan poe, gothic, victorian, macabre, ink wash, horror.",
+   "negative": "photorealistic skin pores, 3D CGI render, crude low-detail rendering, muddy desaturated palette, cluttered composition",
+   "template": null,
+   "thumb": "Poe_Inspired_Gothic_Illustration.webp"
+  },
+  {
+   "name": "Illustration",
+   "section": "Illustration",
+   "source": "u/Dear-Spend-2865",
+   "prompt": "professional illustration, clean confident linework, harmonious color, readable shapes, polished finish, inspired by Norman Rockwell, N.C. Wyeth, Mary Blair, illustration, digital illustration, colorful, detailed, professional.",
+   "negative": "photorealistic skin pores, 3D CGI render, crude low-detail rendering, muddy desaturated palette, cluttered composition",
+   "template": null,
+   "thumb": "Illustration.webp"
+  },
+  {
+   "name": "Hyper-Polished Airbrush Glamour Illustration",
+   "section": "Illustration",
+   "source": "u/Dear-Spend-2865",
+   "prompt": "idealized exaggerated proportions, seamless airbrushed modeling, crisp specular highlight accents, sleek high-fashion finish, confident clinical luxury intimate mood. polished realistic textures, Influenced by: Hajime Sorayama, Instagram modeling, Patrick Nagel, Robert McGinnis, Bob Peak.",
+   "negative": "photorealistic skin pores, 3D CGI render, crude low-detail rendering, muddy desaturated palette, cluttered composition",
+   "template": null,
+   "thumb": "Hyper_Polished_Airbrush_Glamour_Illustration.webp"
+  },
+  {
+   "name": "Airbrush Pin-Up Illustration",
+   "section": "Illustration",
+   "source": "u/Dear-Spend-2865",
+   "prompt": "smooth airbrushed gradients, idealized soft contemporary Instagram modeling, elongated elegant proportions, luminous seamless blending, coy playful mood,erotic and sultry atmosphere, polished finish. Influenced by: Instagram model, Alberto Vargas, George Petty, Olivia De Berardinis, Earl Moran.",
+   "negative": "photorealistic skin pores, 3D CGI render, crude low-detail rendering, muddy desaturated palette, cluttered composition",
+   "template": null,
+   "thumb": "Airbrush_Pin_Up_Illustration.webp"
   },
   {
    "name": "Graphic Commercial Illustration",
@@ -11241,15 +11152,6 @@
    "negative": "photorealistic skin pores, 3D CGI render, crude low-detail rendering, muddy desaturated palette, cluttered composition",
    "template": null,
    "thumb": "Graphic_Commercial_Illustration.webp"
-  },
-  {
-   "name": "Luxury Advertising Illustration",
-   "section": "Illustration",
-   "source": "u/Dear-Spend-2865",
-   "prompt": "flawless airbrushed finish, seamless soft gradients, glossy controlled highlights, elegant elongated proportions, confident fluid contours, polished tonal depth, refined high-end commercial rendering, inspired by Bob Peak, Bernie Fuchs, Rene Gruau, advertising illustration, airbrush, luxury.",
-   "negative": "photorealistic skin pores, 3D CGI render, crude low-detail rendering, muddy desaturated palette, cluttered composition",
-   "template": null,
-   "thumb": "Luxury_Advertising_Illustration.webp"
   },
   {
    "name": "Luxury Advertising Illustration (2)",
@@ -11288,24 +11190,6 @@
    "thumb": "1980s_Fashion_Illustration.webp"
   },
   {
-   "name": "Airbrush Pin-Up Illustration",
-   "section": "Illustration",
-   "source": "u/Dear-Spend-2865",
-   "prompt": "smooth airbrushed gradients, idealized soft contemporary Instagram modeling, elongated elegant proportions, luminous seamless blending, coy playful mood,erotic and sultry atmosphere, polished finish. Influenced by: Instagram model, Alberto Vargas, George Petty, Olivia De Berardinis, Earl Moran.",
-   "negative": "photorealistic skin pores, 3D CGI render, crude low-detail rendering, muddy desaturated palette, cluttered composition",
-   "template": null,
-   "thumb": "Airbrush_Pin_Up_Illustration.webp"
-  },
-  {
-   "name": "Hyper-Polished Airbrush Glamour Illustration",
-   "section": "Illustration",
-   "source": "u/Dear-Spend-2865",
-   "prompt": "idealized exaggerated proportions, seamless airbrushed modeling, crisp specular highlight accents, sleek high-fashion finish, confident clinical luxury intimate mood. polished realistic textures, Influenced by: Hajime Sorayama, Instagram modeling, Patrick Nagel, Robert McGinnis, Bob Peak.",
-   "negative": "photorealistic skin pores, 3D CGI render, crude low-detail rendering, muddy desaturated palette, cluttered composition",
-   "template": null,
-   "thumb": "Hyper_Polished_Airbrush_Glamour_Illustration.webp"
-  },
-  {
    "name": "Smooth Airbrush Illustration",
    "section": "Illustration",
    "source": "u/Dear-Spend-2865",
@@ -11342,15 +11226,6 @@
    "thumb": "Guofeng_Illustration.webp"
   },
   {
-   "name": "Illustration",
-   "section": "Illustration",
-   "source": "u/Dear-Spend-2865",
-   "prompt": "professional illustration, clean confident linework, harmonious color, readable shapes, polished finish, inspired by Norman Rockwell, N.C. Wyeth, Mary Blair, illustration, digital illustration, colorful, detailed, professional.",
-   "negative": "photorealistic skin pores, 3D CGI render, crude low-detail rendering, muddy desaturated palette, cluttered composition",
-   "template": null,
-   "thumb": "Illustration.webp"
-  },
-  {
    "name": "Katoki Hard Surface Illustration",
    "section": "Illustration",
    "source": "u/Dear-Spend-2865",
@@ -11376,15 +11251,6 @@
    "negative": "photorealistic skin pores, 3D CGI render, crude low-detail rendering, muddy desaturated palette, cluttered composition",
    "template": null,
    "thumb": "Neon_Palette_Illustration.webp"
-  },
-  {
-   "name": "Poe-Inspired Gothic Illustration",
-   "section": "Illustration",
-   "source": "u/Dear-Spend-2865",
-   "prompt": "brooding Victorian gothic illustration, ink and wash in black, rich saturated color depth, fine engraved hatching, detailed textures, inspired by Harry Clarke, Gustave Dore, Edmund Dulac, edgar allan poe, gothic, victorian, macabre, ink wash, horror.",
-   "negative": "photorealistic skin pores, 3D CGI render, crude low-detail rendering, muddy desaturated palette, cluttered composition",
-   "template": null,
-   "thumb": "Poe_Inspired_Gothic_Illustration.webp"
   },
   {
    "name": "Saint Seiya Illustration",
@@ -11468,15 +11334,6 @@
    "thumb": "Extremely_Stylized_Illustration.webp"
   },
   {
-   "name": "Illustration (2)",
-   "section": "Illustration",
-   "source": "u/Dear-Spend-2865",
-   "prompt": "clearly defined shapes, controlled contours, balanced tonal shading, coherent textures, readable fine detail, smooth transitions, selective edge definition, unified visual treatment, polished illustrative finish.",
-   "negative": "photorealistic skin pores, 3D CGI render, crude low-detail rendering, muddy desaturated palette, cluttered composition",
-   "template": null,
-   "thumb": "Illustration_2.webp"
-  },
-  {
    "name": "Peter Max Cosmic Illustration",
    "section": "Illustration",
    "source": "u/Dear-Spend-2865",
@@ -11484,15 +11341,6 @@
    "negative": "photorealistic skin pores, 3D CGI render, crude low-detail rendering, muddy desaturated palette, cluttered composition",
    "template": null,
    "thumb": "Peter_Max_Cosmic_Illustration.webp"
-  },
-  {
-   "name": "Premium Line-and-Fill Illustration",
-   "section": "Illustration",
-   "source": "u/Dear-Spend-2865",
-   "prompt": "crisp vector linework, rich flat fills, subtle metallic-like gradient sheen, balanced symmetrical arrangement, fine consistent line weight, clean polished shapes, high-end retail finish, inspired by Paul Rand, Alexander Girard, vector art, brand illustration, premium.",
-   "negative": "photorealistic skin pores, 3D CGI render, crude low-detail rendering, muddy desaturated palette, cluttered composition",
-   "template": null,
-   "thumb": "Premium_Line_and_Fill_Illustration.webp"
   },
   {
    "name": "Ultradetailed No-Lineart Illustration",
@@ -11576,24 +11424,6 @@
    "thumb": "Historical_Sageuk_Romance_Manhwa_Illustration.webp"
   },
   {
-   "name": "Contemporary Commercial Illustration",
-   "section": "Illustration",
-   "source": "clio",
-   "prompt": "A polished, versatile illustration style built on clean, confident linework balanced with smooth digital shading calibrated for broad commercial appeal, bright, approachable lighting logic that keeps every composition legible and inviting, a deliberate, market-tested clarity favoring instant communication over artistic ambiguity, meticulous attention to appealing, on-trend rendering finish, and a professional, versatile illustrative polish rooted in contemporary advertising and editorial practice. Influenced by: contemporary commercial-illustration tradition, advertising-illustration technique, editorial-illustration practice, digital-brand illustration method.",
-   "negative": "gritty texture, dark horror shading, crude sketch lines, 3D CGI render, muted muddy palette",
-   "template": null,
-   "thumb": "Contemporary_Commercial_Illustration.webp"
-  },
-  {
-   "name": "Editorial Illustration",
-   "section": "Illustration",
-   "source": "clio",
-   "prompt": "A conceptually driven illustration style built on confident, considered composition designed to communicate a single idea with immediate clarity, restrained shading and color logic that supports rather than overwhelms the central concept, meticulous attention to symbolic or metaphorical visual shorthand, a polished, deadline-tested economy of mark-making that favors clever communication over exhaustive rendering, and a sharp, intelligent illustrative wit rooted in contemporary magazine and publication practice. Influenced by: contemporary editorial-illustration tradition, conceptual magazine-illustration technique, symbolic visual-metaphor practice, publication-illustration method.",
-   "negative": "photorealistic texture, dense rendering, 3D CGI render, ornate clutter, muted muddy palette",
-   "template": null,
-   "thumb": "Editorial_Illustration.webp"
-  },
-  {
    "name": "Modern Storybook Illustration",
    "section": "Illustration",
    "source": "u/Dear-Spend-2865",
@@ -11648,15 +11478,6 @@
    "thumb": "Chris_Foss_Style_Illustration.webp"
   },
   {
-   "name": "Detailed Fantasy Storybook Illustration",
-   "section": "Illustration",
-   "source": "u/Dear-Spend-2865",
-   "prompt": "richly rendered storybook illustration, fine controlled linework, layered watercolor and gouache, intricate material detail, polished literary finish, clean image area free of lettering, inspired by Arthur Rackham, Edmund Dulac, John Bauer, fantasy storybook.",
-   "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
-   "template": null,
-   "thumb": "Detailed_Fantasy_Storybook_Illustration.webp"
-  },
-  {
    "name": "Eastern European Storybook Illustration",
    "section": "Illustration",
    "source": "u/Dear-Spend-2865",
@@ -11709,6 +11530,159 @@
    "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
    "template": null,
    "thumb": "Tolkien_Illustration.webp"
+  },
+  {
+   "name": "Airbrush Fantasy",
+   "section": "Illustration",
+   "source": "clio",
+   "prompt": "highly polished fantasy illustration featuring exceptionally smooth gradients, refined atmospheric rendering, soft transitions, luminous depth, meticulous surface treatment, commercial illustration sensibilities, elegant visual flow, and a perfected painterly finish that emphasizes clarity and visual appeal, reminiscent of Boris Vallejo and Chris Achilleos, inspired by Heavy Metal Magazine and classic fantasy paperback cover art.",
+   "negative": "visible impasto brushstrokes, rough canvas texture, flat cartoon fill, 3D CGI plastic sheen, muted palette",
+   "template": null,
+   "thumb": "Airbrush_Fantasy.webp"
+  },
+  {
+   "name": "Pop Art",
+   "section": "Illustration",
+   "source": "clio",
+   "prompt": "A bold, graphic illustration style built on flat, punchy color fields separated by crisp confident outline, mechanically repeated dot or halftone patterning standing in for naturalistic shading, a deliberately mass-produced, commercial-print aesthetic replacing painterly nuance with graphic clarity, exaggerated expressive framing that borrows from advertising and comic-panel drama, and a bold, ironic, instantly recognizable commercial-culture punch. Influenced by: Roy Lichtenstein, Andy Warhol, Ben-Day dot printing technique, mid-century advertising illustration.",
+   "negative": "photorealistic texture, painterly brushstrokes, 3D CGI plastic sheen, subtle muted palette, no halftone pattern",
+   "template": null,
+   "thumb": "Pop_Art.webp"
+  },
+  {
+   "name": "1950s Fashion Illustration",
+   "section": "Illustration",
+   "source": "u/Dear-Spend-2865",
+   "prompt": "1950s gouache fashion illustration, sweeping confident brush lines, gouache washes, nipped-waist hourglass forms, chic minimal backgrounds, inspired by Rene Gruau, Eric Stemp, Tod Draz, 1950s fashion illustration, gouache, brush ink, elegant, vintage.",
+   "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
+   "template": null,
+   "thumb": "1950s_Fashion_Illustration.webp"
+  },
+  {
+   "name": "Syd Mead Style illustration",
+   "section": "Illustration",
+   "source": "u/Dear-Spend-2865",
+   "prompt": "sleek gouache futurism, glossy reflective design on metallic textures, luminous gradients, precise perspective, inspired by Syd Mead, Ralph McQuarrie, Robert McCall, futurism, concept art, gouache, sci-fi.",
+   "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
+   "template": null,
+   "thumb": "Syd_Mead_Style_illustration.webp"
+  },
+  {
+   "name": "African Folk Storybook Illustration",
+   "section": "Illustration",
+   "source": "u/Dear-Spend-2865",
+   "prompt": "storybook illustration, bold simplified forms, flat earthy pigment, rhythmic pattern accents, hand-painted contour variation, clear visual storytelling, inspired by African folk painting and modern picture-book illustration, storybook, gouache.",
+   "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
+   "template": null,
+   "thumb": "African_Folk_Storybook_Illustration.webp"
+  },
+  {
+   "name": "Indian Folk Storybook Illustration",
+   "section": "Illustration",
+   "source": "u/Dear-Spend-2865",
+   "prompt": "storybook illustration with crisp decorative contours, flat opaque color, rhythmic textile-like patterning, simplified readable forms, visible handmade texture, inspired by Indian folk painting and mid-century book illustration, storybook, gouache.",
+   "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
+   "template": null,
+   "thumb": "Indian_Folk_Storybook_Illustration.webp"
+  },
+  {
+   "name": "Chinese Folk Storybook Illustration",
+   "section": "Illustration",
+   "source": "u/Dear-Spend-2865",
+   "prompt": "Chinese storybook illustration, bold brush outlines, flat mineral colors, simplified decorative forms, rhythmic folk motifs, clear painted shapes, inspired by Chinese folk prints, Yangliuqing prints, traditional picture books, storybook illustration.",
+   "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
+   "template": null,
+   "thumb": "Chinese_Folk_Storybook_Illustration.webp"
+  },
+  {
+   "name": "Lineless Illustration",
+   "section": "Illustration",
+   "source": "u/Dear-Spend-2865",
+   "prompt": "illustration constructed entirely from adjoining color shapes, edges defined by value and hue contrast, no drawn contour lines, smooth painted transitions, clean readable forms, polished finish, lineless art, color-shape illustration.",
+   "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
+   "template": null,
+   "thumb": "Lineless_Illustration.webp"
+  },
+  {
+   "name": "Cottagecore Illustration",
+   "section": "Illustration",
+   "source": "u/Dear-Spend-2865",
+   "prompt": "illustration, soft hand-painted textures, warm cream and sage tonality, cozy handmade surface quality, gentle diffused light, soft vintage finish, inspired by Holly Hobbie, Beatrix Potter, Tasha Tudor, cottagecore, cozy, vintage, pastel, rustic.",
+   "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
+   "template": null,
+   "thumb": "Cottagecore_Illustration.webp"
+  },
+  {
+   "name": "Solarpunk Illustration",
+   "section": "Illustration",
+   "source": "u/Dear-Spend-2865",
+   "prompt": "illustration, warm harmonious color temperature, flowing organic shapes, bright saturated palette, art nouveau curves, glossy sustainable-tech sheen, inspired by Studio Ghibli, Jessica Perlstein, Imperial Boy, solarpunk, futuristic, utopian, bright, art nouveau.",
+   "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
+   "template": null,
+   "thumb": "Solarpunk_Illustration.webp"
+  },
+  {
+   "name": "Fashion Illustration",
+   "section": "Illustration",
+   "source": "u/Dear-Spend-2865",
+   "prompt": "elegant elongated form, fluid confident brush and marker lines, loose watercolor and gouache washes, minimal facial detail, generous white paper, chic stylized finish, inspired by Rene Gruau, Antonio Lopez, David Downton, fashion illustration, croquis, marker, watercolor, elegant.",
+   "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
+   "template": null,
+   "thumb": "Fashion_Illustration.webp"
+  },
+  {
+   "name": "Arabian Folk Storybook Illustration",
+   "section": "Illustration",
+   "source": "u/Dear-Spend-2865",
+   "prompt": "gouache and watercolor storybook illustration, refined flowing contours, flat decorative color, intricate geometric pattern accents, soft paper grain, polished literary finish, inspired by Edmund Dulac, Sani ol-Molk, Arabic book illustration, storybook.",
+   "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
+   "template": null,
+   "thumb": "Arabian_Folk_Storybook_Illustration.webp"
+  },
+  {
+   "name": "Arabian Nights Orientalist Illustration",
+   "section": "Illustration",
+   "source": "u/Dear-Spend-2865",
+   "prompt": "golden age watercolor illustration, luminous deeply saturated colors, soft warm golden glow, smooth stippled gradations, delicate fine outlines, dreamy storybook atmosphere, clean image area free of lettering, inspired by Edmund Dulac, Kay Nielsen, Maxfield Parrish, arabian nights, fairy tale, luminous, storybook.",
+   "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
+   "template": null,
+   "thumb": "Arabian_Nights_Orientalist_Illustration.webp"
+  },
+  {
+   "name": "Czech Storybook Illustration",
+   "section": "Illustration",
+   "source": "u/Dear-Spend-2865",
+   "prompt": "whimsical storybook illustration, soft watercolor and gouache, lively hand-drawn contours, simplified theatrical forms, delicate paper texture, inspired by Jiri Trnka, Josef Lada, Adolf Born, Czech illustration, storybook.",
+   "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
+   "template": null,
+   "thumb": "Czech_Storybook_Illustration.webp"
+  },
+  {
+   "name": "Korean Storybook Illustration",
+   "section": "Illustration",
+   "source": "u/Dear-Spend-2865",
+   "prompt": "gouache and watercolor storybook illustration, clean flowing contours, flat mineral-like color, subtle hanji texture, restrained folk patterning, inspired by Korean picture-book artists and minhwa traditions, Korean storybook, illustration.",
+   "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
+   "template": null,
+   "thumb": "Korean_Storybook_Illustration.webp"
+  },
+  {
+   "name": "Sendak Style Illustration",
+   "section": "Illustration",
+   "source": "u/Dear-Spend-2865",
+   "prompt": "delicate crosshatched pen lines, soft muted watercolor washes, round chunky forms, gentle warm storybook glow, clean image area free of lettering, inspired by Maurice Sendak, Tomi Ungerer, Wilhelm Busch, children's book, crosshatching, watercolor, storybook.",
+   "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
+   "template": null,
+   "thumb": "Sendak_Style_Illustration.webp"
+  },
+  {
+   "name": "Botanical Vignette Illustration",
+   "section": "Illustration",
+   "source": "u/Dear-Spend-2865",
+   "prompt": "meticulous botanical illustration contained within a compact central cluster, precise fine contours, delicate watercolor tints, accurate organic textures, softly layered pigment, refined natural-history detail, surrounding elements forming an elegant implied frame, generous untouched paper around the unified composition, edges gradually thinning into sparse delicate marks, inspired by Maria Sibylla Merian, Pierre-Joseph Redouté, Margaret Mee, botanical art, watercolor, scientific illustration, vignette composition.",
+   "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
+   "template": null,
+   "thumb": "Botanical_Vignette_Illustration.webp"
   },
   {
    "name": "Sam Yang-Inspired Character Design",
@@ -12665,6 +12639,33 @@
    "thumb": "Watercolor_Wash.webp"
   },
   {
+   "name": "Agnes Cecile Style",
+   "section": "Watercolour",
+   "source": "clio",
+   "prompt": "A delicately dissolving watercolor illustration style built on translucent washes that bleed and diffuse outward from a sharply rendered focal point, a deliberate contrast between crisp, precise detail at the center and loose, dripping fluidity toward the edges, ethereal fragmented form that seems to be dissolving into or emerging from pure pigment, a hushed, melancholic tenderness carried through soft tonal gradation, and a poetic, emotionally raw fragility that treats controlled dissolution as the compositional heart of the piece. Influenced by: Agnes Cecile, watercolor-and-ink illustration technique, contemporary fine-art dissolution practice, expressive wet-media portraiture method.",
+   "negative": "opaque flat fill, hard vector edges, glossy 3D shading, photorealistic skin pores, dense crosshatching",
+   "template": null,
+   "thumb": "Agnes_Cecile_Style.webp"
+  },
+  {
+   "name": "Edmund Dulac Style Watercolor",
+   "section": "Watercolour",
+   "source": "u/Dear-Spend-2865",
+   "prompt": "luminous deeply saturated watercolor, delicate fine outlines, deep night-toned washes with glowing warm accents, smooth stippled gradations, refined elegance, inspired by Edmund Dulac, Kay Nielsen, Warwick Goble, golden age illustration, watercolor, luminous, delicate.",
+   "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
+   "template": null,
+   "thumb": "Edmund_Dulac_Style_Watercolor.webp"
+  },
+  {
+   "name": "Paul Klee Style Watercolor",
+   "section": "Watercolour",
+   "source": "u/Dear-Spend-2865",
+   "prompt": "watercolor, playful geometric shapes, childlike delicate lines, layered translucent color patches, textured paper grain, whimsical poetic abstraction, inspired by Paul Klee, Wassily Kandinsky, Joan Miro, bauhaus, abstract, whimsical, watercolor.",
+   "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
+   "template": null,
+   "thumb": "Paul_Klee_Style_Watercolor.webp"
+  },
+  {
    "name": "Detailed Brick-Built Model",
    "section": "Special Effects",
    "source": "u/Dear-Spend-2865",
@@ -12708,6 +12709,15 @@
    "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
    "template": null,
    "thumb": "Tarot_Card.webp"
+  },
+  {
+   "name": "Giger Biomechanical art",
+   "section": "Special Effects",
+   "source": "u/Dear-Spend-2865",
+   "prompt": "airbrushed monochrome biomechanical subject, fused ribbed organic-mechanical textures, glossy dark sheen, intricate repeating organic-mechanical patterns, inspired by H. R. Giger, Zdzislaw Beksinski, Alien (1979), biomechanical, airbrush, dark surrealism, monochrome, intricate.",
+   "negative": "smooth airbrushed gradients, flat vector fill, photorealistic skin pores, 3D CGI plastic sheen, crisp uniform lines",
+   "template": null,
+   "thumb": "Giger_Biomechanical_art.webp"
   },
   {
    "name": "Caricature",
