@@ -653,23 +653,78 @@ INDEX_HTML = r"""<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <title>Skutils Style Editor</title>
 <style>
   :root {
-    --bg: #0f1116;
-    --panel: #151922;
-    --panel-2: #1b2130;
-    --panel-3: #222a3c;
-    --border: #2a3142;
-    --border-strong: #39425a;
-    --text: #e8ebf2;
-    --muted: #8a93a6;
-    --accent: #7c9cff;
-    --accent-strong: #5b7fff;
-    --ok: #6fcf97;
-    --warn: #f2c94c;
-    --err: #ff6b6b;
-    color-scheme: dark;
+    --bg: #f3f5f9;
+    --panel: #ffffff;
+    --panel-2: #eef1f6;
+    --panel-3: #e3e8f0;
+    --border: #d8dee9;
+    --border-strong: #bcc6d6;
+    --text: #1b2230;
+    --muted: #5d6779;
+    --accent: #4a6cf7;
+    --accent-strong: #3554d8;
+    --accent-2: #8b5cf6;
+    --on-accent: #ffffff;
+    --ok: #1f8a55;
+    --warn: #946200;
+    --err: #c73535;
+    --topbar-a: rgba(255, 255, 255, .98);
+    --topbar-b: rgba(255, 255, 255, .92);
+    --toolbar-bg: rgba(243, 245, 249, .96);
+    --thumb-bg: #e6ebf3;
+    --glass: rgba(255, 255, 255, .95);
+    --overlay: rgba(232, 237, 245, .9);
+    --shadow: rgba(28, 40, 70, .28);
+    --mark: rgba(74, 108, 247, .18);
+    --pin-tint: rgba(242, 184, 0, .16);
+    --pin-tint-strong: rgba(242, 184, 0, .24);
+    --pin-border-soft: rgba(148, 98, 0, .35);
+    --note-bg: rgba(242, 184, 0, .12);
+    --note-border: rgba(148, 98, 0, .35);
+    --note-hover: rgba(242, 184, 0, .2);
+    --fatal-text: #8d2020;
+    --error-tint: rgba(199, 53, 53, .08);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1116;
+      --panel: #151922;
+      --panel-2: #1b2130;
+      --panel-3: #222a3c;
+      --border: #2a3142;
+      --border-strong: #39425a;
+      --text: #e8ebf2;
+      --muted: #8a93a6;
+      --accent: #7c9cff;
+      --accent-strong: #5b7fff;
+      --accent-2: #b58cff;
+      --on-accent: #0b1020;
+      --ok: #6fcf97;
+      --warn: #f2c94c;
+      --err: #ff6b6b;
+      --topbar-a: rgba(20, 24, 33, .98);
+      --topbar-b: rgba(20, 24, 33, .92);
+      --toolbar-bg: rgba(15, 17, 22, .96);
+      --thumb-bg: #0b0d12;
+      --glass: rgba(21, 25, 34, .92);
+      --overlay: rgba(5, 7, 11, .9);
+      --shadow: rgba(0, 0, 0, .65);
+      --mark: rgba(124, 156, 255, .38);
+      --pin-tint: rgba(242, 201, 76, .09);
+      --pin-tint-strong: rgba(242, 201, 76, .14);
+      --pin-border-soft: rgba(242, 201, 76, .45);
+      --note-bg: rgba(242, 201, 76, .1);
+      --note-border: rgba(242, 201, 76, .35);
+      --note-hover: rgba(242, 201, 76, .16);
+      --fatal-text: #ffd7d7;
+      --error-tint: rgba(255, 107, 107, .08);
+      color-scheme: dark;
+    }
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; }
@@ -690,7 +745,7 @@ INDEX_HTML = r"""<!doctype html>
     align-items: center;
     gap: 16px;
     padding: 10px 18px;
-    background: linear-gradient(180deg, rgba(20, 24, 33, .98), rgba(20, 24, 33, .92));
+    background: linear-gradient(180deg, var(--topbar-a), var(--topbar-b));
     border-bottom: 1px solid var(--border);
     backdrop-filter: blur(8px);
   }
@@ -703,7 +758,7 @@ INDEX_HTML = r"""<!doctype html>
   .brand .logo {
     font-weight: 700;
     letter-spacing: .02em;
-    background: linear-gradient(90deg, var(--accent), #b58cff);
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -744,7 +799,7 @@ INDEX_HTML = r"""<!doctype html>
   .btn.primary {
     background: linear-gradient(180deg, var(--accent), var(--accent-strong));
     border-color: var(--accent-strong);
-    color: #0b1020;
+    color: var(--on-accent);
     font-weight: 700;
   }
   .toolbar {
@@ -756,7 +811,7 @@ INDEX_HTML = r"""<!doctype html>
     align-items: center;
     gap: 10px;
     padding: 9px 18px;
-    background: rgba(15, 17, 22, .96);
+    background: var(--toolbar-bg);
     border-bottom: 1px solid var(--border);
   }
   .toolbar input[type="search"] {
@@ -783,8 +838,8 @@ INDEX_HTML = r"""<!doctype html>
     align-items: center;
     gap: 12px;
     padding: 8px 18px;
-    background: rgba(242, 201, 76, .1);
-    border-bottom: 1px solid rgba(242, 201, 76, .35);
+    background: var(--note-bg);
+    border-bottom: 1px solid var(--note-border);
     color: var(--warn);
     font-size: 12px;
     line-height: 1.5;
@@ -804,7 +859,7 @@ INDEX_HTML = r"""<!doctype html>
     line-height: 1;
     cursor: pointer;
   }
-  .mode-note-close:hover { background: rgba(242, 201, 76, .16); border-color: rgba(242, 201, 76, .4); }
+  .mode-note-close:hover { background: var(--note-hover); border-color: var(--note-border); }
   main { padding: 4px 18px 40px; max-width: 1280px; margin: 0 auto; }
   .group {
     margin: 16px 0;
@@ -833,7 +888,7 @@ INDEX_HTML = r"""<!doctype html>
     border-radius: 999px;
     padding: 1px 7px;
   }
-  .count.pinned-count { color: var(--warn); border-color: rgba(242, 201, 76, .45); }
+  .count.pinned-count { color: var(--warn); border-color: var(--pin-border-soft); }
   .icon-btn {
     border: 1px solid transparent;
     background: transparent;
@@ -860,7 +915,7 @@ INDEX_HTML = r"""<!doctype html>
   .row:hover { background: var(--panel-2); }
   .row.dragging { opacity: .45; outline: 1px dashed var(--accent); outline-offset: -1px; }
   .row.pinned {
-    background-image: linear-gradient(90deg, rgba(242, 201, 76, .09), transparent 260px);
+    background-image: linear-gradient(90deg, var(--pin-tint), transparent 260px);
     box-shadow: inset 3px 0 0 var(--warn);
   }
   .grip {
@@ -890,7 +945,7 @@ INDEX_HTML = r"""<!doctype html>
     height: var(--thumb-size);
     border-radius: 6px;
     overflow: hidden;
-    background: #0b0d12;
+    background: var(--thumb-bg);
     display: grid;
     place-items: center;
     color: var(--muted);
@@ -926,7 +981,7 @@ INDEX_HTML = r"""<!doctype html>
     overflow-wrap: anywhere;
   }
   mark {
-    background: rgba(124, 156, 255, .38);
+    background: var(--mark);
     color: var(--text);
     border-radius: 2px;
     padding: 0 1px;
@@ -953,7 +1008,7 @@ INDEX_HTML = r"""<!doctype html>
   .moves .pin-btn.active {
     filter: none;
     opacity: 1;
-    background: rgba(242, 201, 76, .14);
+    background: var(--pin-tint-strong);
     border-color: var(--warn);
   }
   .empty { padding: 14px; color: var(--muted); font-style: italic; }
@@ -963,8 +1018,8 @@ INDEX_HTML = r"""<!doctype html>
     padding: 18px;
     border: 1px solid var(--err);
     border-radius: 10px;
-    background: rgba(255, 107, 107, .08);
-    color: #ffd7d7;
+    background: var(--error-tint);
+    color: var(--fatal-text);
   }
   /* Full-size preview */
   .lightbox {
@@ -975,7 +1030,7 @@ INDEX_HTML = r"""<!doctype html>
     align-items: center;
     justify-content: center;
     padding: 24px;
-    background: rgba(5, 7, 11, .9);
+    background: var(--overlay);
     backdrop-filter: blur(6px);
   }
   .lightbox.open { display: flex; }
@@ -996,8 +1051,8 @@ INDEX_HTML = r"""<!doctype html>
     max-height: calc(100vh - 280px);
     object-fit: contain;
     border-radius: 10px;
-    background: #0b0d12;
-    box-shadow: 0 24px 80px rgba(0, 0, 0, .65);
+    background: var(--thumb-bg);
+    box-shadow: 0 24px 80px var(--shadow);
   }
   .lightbox-placeholder {
     display: none;
@@ -1006,7 +1061,7 @@ INDEX_HTML = r"""<!doctype html>
     height: min(70vw, 512px);
     border: 1px dashed var(--border-strong);
     border-radius: 10px;
-    background: #12151d;
+    background: var(--thumb-bg);
     color: var(--muted);
     font-size: 48px;
     font-weight: 700;
@@ -1029,7 +1084,7 @@ INDEX_HTML = r"""<!doctype html>
   }
   .lightbox button {
     border: 1px solid var(--border-strong);
-    background: rgba(21, 25, 34, .92);
+    background: var(--glass);
     color: var(--text);
     cursor: pointer;
   }
