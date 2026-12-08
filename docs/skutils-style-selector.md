@@ -297,8 +297,10 @@ it.
 
 The tool resolves the user file with the plugin's own logic (the three steps
 above). Outside ComfyUI's interpreter `folder_paths` is unavailable, so it
-also checks `COMFYUI_USER_DIR`, `COMFYUI_PATH` / `COMFYUI_BASE_PATH`, and
-ComfyUI Desktop's `config.json` (`basePath`). The user-directory file wins
+also checks ComfyUI Desktop's `config.json` (`basePath`) and the
+checkout-relative `<base>/user` path. Environment variables are intentionally
+not read (the registry scanner flags them); use `--user-styles` to point at a
+file explicitly. The user-directory file wins
 when it exists; otherwise an existing package-local
 `skutils_style_selector/user_styles.json` beside `styles.json` is used
 (gitignored, created on the first `user`-target save), with a note on startup.

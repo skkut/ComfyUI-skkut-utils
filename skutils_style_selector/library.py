@@ -176,9 +176,8 @@ def _user_directory():
 
     Outside ComfyUI's interpreter (the organizer tool runs with a plain
     Python), ``folder_paths`` is unavailable, so the directory is also taken
-    from ``COMFYUI_USER_DIR`` / ``COMFYUI_PATH`` and from ComfyUI Desktop's
-    config.  The last resort recognizes a checkout that sits inside
-    ``<ComfyUI>/custom_nodes/``.
+    from ComfyUI Desktop's config.  The last resort recognizes a checkout
+    that sits inside ``<ComfyUI>/custom_nodes/``.
     """
     try:
         import folder_paths
@@ -199,14 +198,6 @@ def _user_directory():
         if base:
             return os.path.join(base, "user")
 
-    value = os.environ.get("COMFYUI_USER_DIR")
-    if value:
-        return value
-    for variable in ("COMFYUI_PATH", "COMFYUI_BASE_PATH"):
-        value = os.environ.get(variable)
-        if value:
-            return os.path.join(value, "user")
-
     desktop = _desktop_user_directory()
     if desktop:
         return desktop
@@ -222,15 +213,11 @@ def _user_directory():
 def _desktop_user_directory():
     """``<basePath>/user`` from ComfyUI Desktop's config, if it exists."""
     if os.name == "nt":
-        appdata = os.environ.get("APPDATA")
-        config_dir = os.path.join(appdata, "ComfyUI") if appdata else None
+        config_dir = os.path.expanduser("~/AppData/Roaming/ComfyUI")
     elif sys.platform == "darwin":
         config_dir = os.path.expanduser("~/Library/Application Support/ComfyUI")
     else:
-        xdg = os.environ.get("XDG_CONFIG_HOME") or os.path.expanduser("~/.config")
-        config_dir = os.path.join(xdg, "ComfyUI")
-    if not config_dir:
-        return None
+        config_dir = os.path.expanduser("~/.config/ComfyUI")
 
     try:
         with open(os.path.join(config_dir, "config.json"), "r", encoding="utf-8") as handle:
