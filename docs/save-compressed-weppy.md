@@ -32,21 +32,15 @@ Each image is saved as `{prefix}_{suffix}_{counter:05}.webp` in the output direc
 
 ## Right-click context menu (backend route)
 
-The context-menu entry sends `POST /save_compressed_weppy` with:
+The context-menu entry fetches the image the browser is already displaying and sends it as `multipart/form-data` to `POST /save_compressed_weppy`:
 
-```json
-{
-  "filename": "…",      // filename from the image preview URL
-  "type": "output",     // output | temp | input
-  "subfolder": "…",
-  "prompt": {…},        // current graph as prompt (optional)
-  "workflow": {…}       // current graph layout (optional)
-}
-```
+- `image` — the image bytes
+- `prompt` — current graph as JSON (optional)
+- `workflow` — current graph layout as JSON (optional)
 
-The server resolves the image via `folder_paths.get_directory_by_type`, re-encodes it as WebP (quality 80, lossy), embeds the metadata, and returns the file as an attachment (`Content-Disposition: attachment`). The frontend turns the response into a browser download — in ComfyUI Desktop (or browsers set to ask) this opens the native save dialog.
+The server re-encodes the uploaded bytes as WebP (quality 80, lossy), embeds the metadata, and returns the file as an attachment (`Content-Disposition: attachment`). The frontend turns the response into a browser download — in ComfyUI Desktop (or browsers set to ask) this opens the native save dialog.
 
-The `filename` / `subfolder` pair is confined to the directory selected by `type`: after joining, the path is resolved with `os.path.realpath` and must remain inside that directory. Absolute paths, `..` traversal and symlinks pointing outside it are rejected with a `404`, so the unauthenticated route cannot be used to read arbitrary files.
+The route never accepts a filename or reads server-side files, so it cannot be used to read or disclose files from the ComfyUI directories. Error responses are generic; exception details (which can contain absolute paths) go to the server log only.
 
 ### Download filename
 

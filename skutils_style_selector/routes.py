@@ -23,6 +23,7 @@ from aiohttp import web
 from server import PromptServer
 
 from .library import (
+    UserLibraryError,
     bundled_thumb_path,
     delete_custom,
     delete_override,
@@ -97,13 +98,17 @@ async def custom_endpoint(request):
         else:
             return _error("action must be 'save' or 'delete'.")
     except ValueError as error:
+        # Deliberate validation messages (names and limits), not server paths.
         return _error(str(error))
-    except RuntimeError as error:
+    except UserLibraryError:
+        LOGGER.exception("Could not read user styles")
+        return _error("Could not read user styles.", status=500)
+    except RuntimeError:
         LOGGER.exception("Could not write user styles")
-        return _error(str(error), status=500)
-    except OSError as error:
+        return _error("Could not write user styles.", status=500)
+    except OSError:
         LOGGER.exception("Could not write user styles")
-        return _error(f"Could not write user styles: {error}", status=500)
+        return _error("Could not write user styles.", status=500)
 
     return web.json_response(
         {"status": "ok", "library": merged_library()},

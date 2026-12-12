@@ -16,31 +16,28 @@ app.registerExtension({
                     callback: async () => {
                         let img = this.imgs[imageIndex];
                         if (!img || !img.src) return;
-                        
-                        let url = new URL(img.src);
-                        let filename = url.searchParams.get("filename");
-                        let type = url.searchParams.get("type");
-                        let subfolder = url.searchParams.get("subfolder") || "";
-                        
-                        if (!filename) return;
 
                         const p = await app.graphToPrompt();
                         const prompt = p.output;
                         const workflow = p.workflow;
 
                         try {
+                            const imageResponse = await fetch(img.src);
+                            if (!imageResponse.ok) {
+                                throw new Error("Image fetch failed (" + imageResponse.status + ")");
+                            }
+                            const imageBlob = await imageResponse.blob();
+
+                            const formData = new FormData();
+                            formData.append("image", imageBlob, "image");
+                            formData.append("prompt", JSON.stringify(prompt));
+                            if (workflow) {
+                                formData.append("workflow", JSON.stringify(workflow));
+                            }
+
                             const response = await fetch("/save_compressed_weppy", {
                                 method: "POST",
-                                headers: {
-                                    "Content-Type": "application/json",
-                                },
-                                body: JSON.stringify({
-                                    filename,
-                                    type,
-                                    subfolder,
-                                    prompt,
-                                    workflow
-                                })
+                                body: formData
                             });
 
                             if (response.ok) {

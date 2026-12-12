@@ -15,13 +15,24 @@ EXIF size limits).  Two entry points:
 from .download_name import build as build_download_name
 from .save_compressed_weppy import SaveCompressedWeppy, strip_binary_from_workflow
 
-import os
 import io
 import json
+import logging
 from server import PromptServer
 from aiohttp import web
-import folder_paths
 from PIL import Image
+
+LOGGER = logging.getLogger("skkut-utils.save_compressed_weppy")
+
+
+def _json_field(value):
+    """Parse a JSON-encoded form field, treating malformed input as absent."""
+    if not isinstance(value, str) or not value:
+        return None
+    try:
+        return json.loads(value)
+    except ValueError:
+        return None
 
 NODE_CLASS_MAPPINGS = {
     "SaveCompressedWeppy": SaveCompressedWeppy
@@ -35,46 +46,28 @@ __all__ = ["NODE_CLASS_MAPPINGS", "NODE_DISPLAY_NAME_MAPPINGS"]
 
 @PromptServer.instance.routes.post("/save_compressed_weppy")
 async def save_compressed_weppy_endpoint(request):
-    post_data = await request.json()
-    filename = post_data.get("filename")
-    subfolder = post_data.get("subfolder", "")
-    type = post_data.get("type", "temp")
-    prompt = post_data.get("prompt")
-    workflow = post_data.get("workflow")
-
-    if not isinstance(filename, str) or not filename:
-        return web.json_response(
-            {"status": "error", "message": "A filename is required"}, status=400
-        )
-    if not isinstance(subfolder, str):
-        return web.json_response(
-            {"status": "error", "message": "subfolder must be a string"}, status=400
-        )
-    if not isinstance(type, str):
-        return web.json_response(
-            {"status": "error", "message": "type must be a string"}, status=400
-        )
-
-    image_dir = folder_paths.get_directory_by_type(type)
-    if image_dir is None:
-        return web.json_response({"status": "error", "message": f"Unknown type {type}"}, status=400)
-
-    # The filename/subfolder pair comes from the browser and may be absolute
-    # or contain `..`. Confine the resolved path to the selected ComfyUI
-    # directory; realpath also catches symlinks that escape it.
-    root = os.path.realpath(image_dir)
-    candidate = os.path.realpath(os.path.join(root, subfolder, filename))
+    # The browser posts the image it already displays, so this route never
+    # touches the filesystem and cannot disclose server-side files.
     try:
-        inside = os.path.commonpath([root, candidate]) == root
-    except ValueError:  # different drives on Windows
-        inside = False
-    if not inside or not os.path.isfile(candidate):
-        return web.json_response({"status": "error", "message": "Image not found"}, status=404)
+        post = await request.post()
+    except Exception:
+        LOGGER.exception("Could not read image upload")
+        return web.json_response(
+            {"status": "error", "message": "Invalid upload."}, status=400
+        )
 
-    image_path = candidate
+    image_field = post.get("image")
+    image_file = getattr(image_field, "file", None)
+    if image_file is None:
+        return web.json_response(
+            {"status": "error", "message": "An image is required."}, status=400
+        )
+
+    prompt = _json_field(post.get("prompt"))
+    workflow = _json_field(post.get("workflow"))
 
     try:
-        img = Image.open(image_path)
+        img = Image.open(io.BytesIO(image_file.read()))
         exif_bytes = b""
 
         exif_dict = {"0th": {}, "Exif": {}, "GPS": {}, "1st": {}, "thumbnail": None}
@@ -103,5 +96,9 @@ async def save_compressed_weppy_endpoint(request):
             content_type="image/webp",
             headers={"Content-Disposition": f'attachment; filename="{name}"'}
         )
-    except Exception as e:
-        return web.json_response({"status": "error", "message": str(e)}, status=500)
+    except Exception:
+        # Never echo exception text: PIL/OS errors include absolute paths.
+        LOGGER.exception("Could not re-encode image")
+        return web.json_response(
+            {"status": "error", "message": "Could not process image."}, status=500
+        )
