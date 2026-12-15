@@ -153,8 +153,35 @@ class SkutilsStyleSelector:
 
     @classmethod
     def INPUT_TYPES(cls):
+        # Input slot order matters for ComfyUI's bypass passthrough: when this
+        # node is bypassed, the frontend maps output slot N to input slot N
+        # when the types are compatible.  The outputs are positive (0),
+        # negative (1) and file_name (2), all STRING, so positive/negative
+        # must be input slots 0/1 for their links to pass through.  The
+        # frontend orders required inputs before optional ones, so every
+        # input is declared under "optional" to keep positive/negative first
+        # while preserving their optionality.  file_name (slot 2) maps to
+        # select_styles (STRING, normally unlinked), which resolves to nothing
+        # and lets the downstream filename prefix fall back to its own value.
         return {
-            "required": {
+            "required": {},
+            "optional": {
+                "positive": (
+                    "STRING",
+                    {
+                        "forceInput": True,
+                        "dynamicPrompts": False,
+                        "tooltip": "Main subject prompt (connect a text/String output).",
+                    },
+                ),
+                "negative": (
+                    "STRING",
+                    {
+                        "forceInput": True,
+                        "dynamicPrompts": False,
+                        "tooltip": "Base negative prompt; each selected style may add its own.",
+                    },
+                ),
                 "select_styles": (
                     "STRING",
                     {
@@ -181,24 +208,6 @@ class SkutilsStyleSelector:
                         "dynamicPrompts": False,
                         "advanced": True,
                         "tooltip": "Wrap template for styles without their own template. Placeholders: {name}, {style}, {prompt}.",
-                    },
-                ),
-            },
-            "optional": {
-                "positive": (
-                    "STRING",
-                    {
-                        "forceInput": True,
-                        "dynamicPrompts": False,
-                        "tooltip": "Main subject prompt (connect a text/String output).",
-                    },
-                ),
-                "negative": (
-                    "STRING",
-                    {
-                        "forceInput": True,
-                        "dynamicPrompts": False,
-                        "tooltip": "Base negative prompt; each selected style may add its own.",
                     },
                 ),
             },

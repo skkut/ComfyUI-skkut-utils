@@ -54,6 +54,18 @@ mode and the no-selection case return one-item lists, batch mode returns one
 item per selected style, and ComfyUI fans the graph out into **one downstream
 run per style** (the same behavior as OreX's batch mode).
 
+**Bypass passthrough:** disabling the node (bypass mode, individually or via a
+group toggle) forwards `positive` → `positive` and `negative` → `negative`
+straight through. ComfyUI's bypass maps output slot *N* to input slot *N* when
+the types are compatible, so `positive` and `negative` are declared as the
+first two input slots. All inputs live in the `optional` section because the
+frontend always orders `required` inputs before `optional` ones — this keeps
+the widgets from pushing the prompt sockets out of slots 0/1 while leaving
+the inputs optional. `file_name` (slot 2) maps to the widget-only
+`select_styles` slot, which resolves to nothing on bypass; downstream save
+nodes keep their own filename prefix. Keep this declaration order when
+editing `INPUT_TYPES`.
+
 ## Using the picker
 
 The `select_styles` widget is hidden and replaced by a small panel: the
