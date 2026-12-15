@@ -79,6 +79,10 @@ Link back to the root README for install instructions.
    `README.md` (feature table + link to the new doc).
 5. If the feature needs a Python package not already in `requirements.txt`,
    add it there (keep optional deps commented as optional).
+6. Review the feature against the **Comfy security practices** below: no
+   `subprocess` / `os.environ` / network calls in packaged code, no
+   request-supplied file paths, and no paths or raw exception text in HTTP
+   responses.
 
 ## Releasing to the Comfy Registry
 
@@ -106,6 +110,95 @@ No local `comfy node publish` needed.
   either means a new registry package.
 - A failed workflow run usually means the version was already published (did
   you bump?) or the token is missing.
+- Before bumping the version, run the security pre-flight checks in **Comfy
+  security practices** below.
+
+## Comfy security practices (mandatory)
+
+Every published version is scanned by the Comfy Registry and may also be
+reviewed manually. **A single finding — even `severity: info` — marks the
+version `NodeVersionStatusFlagged`**, and published versions are immutable, so
+a fix always requires a new version. `comfy node validate` only runs ruff and
+does not predict the registry scans. ComfyUI-Manager's `security_level`
+setting only changes local install policy; it does not change registry status
+or which code ComfyUI loads.
+
+### Keep out of packaged code
+
+Packaged code is every git-tracked file not excluded by `.comfyignore`
+(`docs/`, `scripts/`, `tools/`, `Agents.md` are excluded). Grep the packaged
+files before every release:
+
+- **No process execution or dynamic code**: `subprocess`, `os.system`,
+  `os.popen`, `os.exec*`, `eval`, `exec`, runtime package installs. Flagged as
+  `python_command_injection_risk` / `any-code-execute`.
+- **No environment-variable reads**: `os.environ`, `os.environ.get`,
+  `os.getenv`. Reads are flagged as well as writes
+  (`python_environment_manipulation`, tags `any-folder-access` /
+  `system-modification`). Use `folder_paths`, fixed OS preference files,
+  `os.path.expanduser`, or an explicit option instead.
+- **No network calls** (`urllib`, `requests`, `socket`, ...) unless the
+  feature truly needs them; if so, pin the host/scheme and document it for
+  review (`python_network_operations`, `ssrf`). Watch for false positives in
+  bundled JS (e.g. `.bind(`) and vendored dependency scans.
+- **No obfuscation or scanner evasion.** Fix the design; do not hide calls
+  with string tricks, `getattr`, base64, or similar.
+
+### HTTP routes (manual review)
+
+Routes registered on `PromptServer.instance.routes` are unauthenticated by
+default — treat every route as externally reachable.
+
+- **Never open a request-supplied path.** Prefer accepting the bytes directly
+  (see `/save_compressed_weppy`, which takes the displayed image as a
+  multipart upload). If a path is unavoidable, validate types, reject
+  absolute paths, resolve with `os.path.realpath`, and require
+  `os.path.commonpath([root, candidate]) == root` before reading; fail with a
+  generic 404. Past flags: `arbitrary-file-read`, `path-traversal`.
+- **Never return absolute paths or raw exception text.** Catch `OSError`,
+  `UserLibraryError`, PIL errors, etc., log details server-side with
+  `LOGGER.exception(...)`, and return a fixed message (e.g.
+  `"Could not process image."`). Never put `str(e)` or path-bearing exception
+  messages in an HTTP response — this is the `information-disclosure` policy.
+- **Do not expose user data over unauthenticated routes.** User styles and
+  overrides are user data; keep routes limited to what the UI needs and avoid
+  new endpoints that return user files or private data.
+- **Confine writes** to fixed plugin/user directories with validated input.
+- **Keep backend and frontend in sync.** Route protocol changes require a
+  matching `web/` change and a browser hard refresh; cached JS may still send
+  the previous format.
+
+### Registry status and review
+
+- Check the registry (the undocumented `include_status_reason=true` exposes
+  finding details):
+  `curl -s "https://api.comfy.org/nodes/skkut-utils/versions?include_status_reason=true"`
+- `Pending` resolves to `Active` (checks passed) or `Flagged`; a reviewer can
+  add manual `policy-vX: <issue>` tags with no scanner findings (seen:
+  `arbitrary-file-read`, `information-disclosure`, `reflag-pending-review`,
+  `ssrf`). Flagged versions never auto-clear; fix, bump, and publish a new
+  version. Old versions stay flagged permanently.
+- Scans normally take ~90 minutes; manual review can take days. If a version
+  is pending for more than ~2 hours or carries a manual policy tag without
+  findings, request review in Comfy Org Discord `#security-review-council`
+  and/or open a `Comfy-Org/registry-backend` issue with node ID, version,
+  status reason, and the exact fix. Do not keep publishing versions hoping to
+  clear a queue.
+- `.comfyignore` keeps dev-only tooling (`scripts/`, `tools/`) out of the
+  package. Dev/test scripts commonly contain `subprocess` / `urllib` /
+  `os.environ`; never ship them, and add new dev-only files to `.comfyignore`.
+
+### Current design constraints (from past findings)
+
+- `/save_compressed_weppy` accepts the browser's displayed image as a
+  multipart upload — no filename/path lookup and no server file reads. Do not
+  reintroduce `filename` / `subfolder` file access.
+- `auto_dark_mode` reads OS preferences directly (Windows registry, macOS
+  plist, Gio/GTK/KDE config files) — no `subprocess`, no `os.environ`.
+- `skutils_style_selector` resolves the user directory through `folder_paths`
+  / Desktop `config.json` / checkout-relative paths — no env vars;
+  `--user-styles` is the explicit override.
+- Route errors are generic; exception details belong in server logs only.
 
 ## Conventions
 
