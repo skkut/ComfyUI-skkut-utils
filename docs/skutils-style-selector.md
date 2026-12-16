@@ -1,7 +1,7 @@
 # Skutils Style Selector
 
 A visual style picker for prompt building: choose one or more styles from a
-bundled library of **1,416 styles**, wire the subject in once, and the node
+bundled library of **2,033 styles**, wire the subject in once, and the node
 emits the finished **positive** and **negative** prompts plus a
 **filename-ready style name**. It combines what the Clio Style Library and
 OreX selectors each do well — a large categorized picker, multi-select,
@@ -357,7 +357,8 @@ then merged with the curated Classified set by
 | OreX `Klein_Edit` | 16 |
 | Classified set (u/Dear-Spend-2865) | 982 |
 | Hand-added | 1 |
-| **Total** | **1,416** |
+| Style Atlas additions | 617 |
+| **Total** | **2,033** |
 
 The curation pass made the following changes to the generated data:
 
@@ -380,14 +381,47 @@ The curation pass made the following changes to the generated data:
 
 OreX entries whose names duplicate Clio are dropped (Clio is treated as the
 updated source). A later merge imported 982 styles from the curated Classified
-set, which also added the Watercolour and Special Effects sections, for
-**1,416 styles across 21 sections**. Thumbnails are 512 px WebP
-(`assets/thumbs/`, committed with the library), and every bundled style has
-one. The 1,400 text-to-image styles — including the hand-added Raja Ravi Varma
-Style and the imported set — use purpose-generated previews named after the
-style (`Anime_Style.webp`); the 16 Edit styles keep their original images.
-Previews are re-encoded from their generated source images, so they carry
-**no embedded workflow/prompt metadata**.
+set, which also added the Watercolour and Special Effects sections; the
+library then held 1,416 styles.
+
+**Style Atlas import (library 8.0).** `scripts/import_style_atlas.py` appended
+617 new base styles from [atlasimp/Style_Atlas](https://github.com/atlasimp/Style_Atlas)
+(`style_atlas_library.xlsx`, `Styles` sheet) without touching any existing
+entry. Only `Layer = Base Style` rows whose `Subcategory` is not `Artist` are
+considered; names already in the library are skipped, as are sheet duplicates
+(`Blue Archive Style`, kept once), the 692 artists, the 1,025 hyperstyles and
+the 175 modifier rows. New prompts use the sheet's `Short Version` (the `Long
+Version` for the 16 rows without one) with the leading `<style name>:` prefix
+removed, the same section-level baseline negatives as the Classified import,
+and the existing sections. Their `source` is `Style Atlas`. Re-running the
+importer is additive and idempotent; it never modifies an existing style.
+
+```bash
+python scripts/import_style_atlas.py            # dry run
+python scripts/import_style_atlas.py --apply    # append new rows to styles.json
+# optional: --input path/to/style_atlas_library.xlsx
+```
+
+The library now holds **2,033 styles across 22 sections**. Thumbnails are
+512 px WebP (`assets/thumbs/`, committed with the library), and every style
+has one. The original 1,416 styles keep their previews: the 1,400
+text-to-image styles — including the hand-added Raja Ravi Varma Style and the
+imported set — use purpose-generated previews named after the style
+(`Anime_Style.webp`); the 16 Edit styles keep their original images; these
+previews carry **no embedded workflow/prompt metadata**. The 617 Style Atlas
+additions have previews named after the style (`Anime.webp`,
+`Blue_Archive_Style.webp`), generated with the Krea 2 Thumbs workflow from
+992 px sources and re-encoded to 512 px by `scripts/apply_style_atlas_thumbs.py`
+with the source metadata stripped. `scripts/import_style_atlas.py` still
+assigns `needs_regeneration.webp`, a hazard-striped **REGENERATE THUMBNAIL**
+placeholder, to new rows until their real previews are applied; replacing a
+style's thumbnail is a one-field change in `styles.json`.
+
+```bash
+# re-encode generated Krea 2 Thumbs previews and update styles.json
+python scripts/apply_style_atlas_thumbs.py \
+  --input-dir "C:/Programs/ComfyDocs/output/Thumbs2" --apply
+```
 
 **Regeneration warning:** re-running `build_style_library.py` rebuilds the raw
 generated library and **discards the curation** above (negative prompts,
@@ -451,6 +485,11 @@ existing OreX and Clio readers. See
 - `scripts/build_style_library.py` — generator for the bundled library.
 - `scripts/merge_classified_styles.py` — comparison merge for the Classified
   set (`styles2.json`; never edits the live library).
+- `scripts/import_style_atlas.py` — additive importer for the Style Atlas
+  workbook; appends new base styles and writes the
+  `assets/thumbs/needs_regeneration.webp` placeholder.
+- `scripts/apply_style_atlas_thumbs.py` — re-encodes generated Krea 2 Thumbs
+  images to the bundled 512 px WebP thumbnails and updates `styles.json`.
 - `tools/reorganize_styles.py` — local organizer; saves organisation to the
   user layer by default, or rewrites `styles.json` with
   `--target internal`.
@@ -466,6 +505,9 @@ third-party content**, credited in `styles.json` and reproduced here:
   LICENSE explicitly states that those descriptions are **not** claimed under
   its MIT license.
 - OreX (`comfyui-orex`) Emotion and Edit sets. OreX ships no license file.
+- Style Atlas (`atlasimp/Style_Atlas`, `style_atlas_library.xlsx`, library
+  8.0) — 617 base styles added by `scripts/import_style_atlas.py`. No license
+  is stated for the library; the prompts are bundled with attribution only.
 
 The **Fooocus style set is deliberately excluded**: it is GPL-3.0, which
 would conflict with this repo's MIT license. The two Fooocus modifier entries
