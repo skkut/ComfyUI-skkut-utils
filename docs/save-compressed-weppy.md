@@ -30,6 +30,16 @@ Node name: **Save Compressed Weppy** · Category: `skkut-utils` (Nodes → Exten
 
 Each image is saved as `{prefix}_{suffix}_{counter:05}.webp` in the output directory.
 
+## Performance
+
+Saving large images (64 MP, e.g. 6912×9216 upscales) used to take about 30 seconds **per image** — roughly 120 s for a batch of 4. The bottleneck is libwebp's encoder effort, controlled by Pillow's `method` option, whose default is 4 (very slow at this resolution).
+
+- **Fast encoder method.** The node always passes `method=0` to Pillow (overriding Pillow's default of 4), which encodes a 64 MP image in ~2 s instead of ~30 s, producing files ~3% larger at the same `quality` (e.g. 9.98 MB vs 9.66 MB for q80). `lossless=True` is still intrinsically slow (tens of seconds per 64 MP image).
+- **Parallel batch encoding.** libwebp releases the GIL while encoding, so the node encodes the images of a batch concurrently in a thread pool (up to 8 workers, limited by CPU count and batch size). A 4×64 MP batch completes in about 3 s on a 16-core machine.
+- **Low-memory conversion.** ComfyUI IMAGE tensors are converted to 8-bit rows in chunks instead of allocating a full-size float32 copy (which would be ~770 MB per 64 MP image), so parallel workers keep memory use bounded.
+- **EXIF built once.** The piexif block is serialized once per `save_images` call and reused across images.
+- **Context-menu route.** `POST /save_compressed_weppy` uses the same `method=0` setting, and runs the re-encode in a worker thread (`asyncio.to_thread`) so a large upload no longer blocks the ComfyUI event loop.
+
 ## Right-click context menu (backend route)
 
 The context-menu entry fetches the image the browser is already displaying and sends it as `multipart/form-data` to `POST /save_compressed_weppy`:

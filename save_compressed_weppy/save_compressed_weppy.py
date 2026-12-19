@@ -1,3 +1,4 @@
+import concurrent.futures
 import os
 import json
 import random
@@ -6,6 +7,53 @@ from PIL import Image
 import folder_paths
 
 TEXT_PREVIEW_NODE = "SkutilsTextPreview"
+
+# libwebp "method" controls compression effort. Pillow's default is 4, which
+# takes ~30 s for a single 64 MP image; method 0 encodes the same image in
+# ~2 s with only a few percent larger files.
+WEBP_METHOD = 0
+MAX_ENCODE_WORKERS = 8
+
+
+def _to_pil_image(image):
+    """Convert a ComfyUI IMAGE tensor (H, W, C float 0..1) to a PIL image.
+
+    Rows are processed in chunks so the temporary float32 buffer stays small
+    instead of duplicating the full image (which would be ~770 MB at 64 MP).
+    """
+    array = np.asarray(image.cpu().numpy(), dtype=np.float32)
+    out = np.empty(array.shape, dtype=np.uint8)
+    row_elems = max(1, array.shape[1] * array.shape[2])
+    step = max(1, (1 << 21) // row_elems)
+    for y in range(0, array.shape[0], step):
+        chunk = array[y:y + step] * np.float32(255.0)
+        np.clip(chunk, 0, 255, out=chunk)
+        out[y:y + step] = chunk.astype(np.uint8)
+    return Image.fromarray(out)
+
+
+def _build_exif_bytes(prompt_metadata, workflow_metadata):
+    """Build EXIF bytes once with piexif, or return None if unavailable."""
+    try:
+        import piexif
+    except ImportError:
+        return None
+    exif_dict = {"0th": {}, "Exif": {}, "GPS": {}, "1st": {}, "thumbnail": None}
+    if prompt_metadata is not None:
+        exif_dict["0th"][piexif.ImageIFD.Make] = prompt_metadata.encode("utf-8")
+    if workflow_metadata is not None:
+        exif_dict["0th"][piexif.ImageIFD.ImageDescription] = workflow_metadata.encode("utf-8")
+    return piexif.dump(exif_dict)
+
+
+def _fallback_exif(img, prompt_metadata, workflow_metadata):
+    """Pillow-native EXIF used when piexif is not installed."""
+    exif = img.getexif()
+    if prompt_metadata is not None:
+        exif[0x010f] = prompt_metadata.encode("utf-8")
+    if workflow_metadata is not None:
+        exif[0x010e] = workflow_metadata.encode("utf-8")
+    return exif
 
 
 def strip_binary_from_workflow(value):
@@ -137,7 +185,6 @@ class SaveCompressedWeppy:
                     prompt=None, extra_pnginfo=None, enhanced_prompt=None, unique_id=None):
         filename_prefix += self.prefix_append
         full_output_folder, filename, counter, subfolder, filename_prefix = folder_paths.get_save_image_path(filename_prefix, self.output_dir, images[0].shape[1], images[0].shape[0])
-        results = list()
 
         prompt_metadata = None
         if prompt is not None:
@@ -153,38 +200,36 @@ class SaveCompressedWeppy:
                 workflow = apply_text_preview_text(workflow, enhanced_prompt, source_id)
             workflow_metadata = "workflow:" + json.dumps(strip_binary_from_workflow(workflow))
 
-        for (batch_number, image) in enumerate(images):
-            i = 255. * image.cpu().numpy()
-            img = Image.fromarray(np.clip(i, 0, 255).astype(np.uint8))
+        # Build the EXIF block once instead of once per image. None means
+        # piexif is missing and each worker builds Pillow-native EXIF.
+        exif_bytes = _build_exif_bytes(prompt_metadata, workflow_metadata)
 
-            exif_dict = {"0th": {}, "Exif": {}, "GPS": {}, "1st": {}, "thumbnail": None}
-
-            try:
-                import piexif
-                if prompt_metadata is not None:
-                    exif_dict["0th"][piexif.ImageIFD.Make] = prompt_metadata.encode("utf-8")
-                if workflow_metadata is not None:
-                    exif_dict["0th"][piexif.ImageIFD.ImageDescription] = workflow_metadata.encode("utf-8")
-                exif_bytes = piexif.dump(exif_dict)
-            except ImportError:
-                # Fallback to Pillow native EXIF if piexif is not installed
-                exif_bytes = img.getexif()
-                if prompt_metadata is not None:
-                    exif_bytes[0x010f] = prompt_metadata.encode("utf-8")
-                if workflow_metadata is not None:
-                    exif_bytes[0x010e] = workflow_metadata.encode("utf-8")
-
-            file = f"{filename}_{counter:05}.webp"
+        jobs = []
+        for offset, image in enumerate(images):
+            file = f"{filename}_{counter + offset:05}.webp"
             full_path = os.path.join(full_output_folder, file)
-            
-            # Save the WebP image with embedded EXIF metadata
-            img.save(full_path, format="WEBP", exif=exif_bytes, quality=quality, lossless=lossless)
-            
-            results.append({
+            jobs.append((image, full_path, file))
+
+        def encode(job):
+            image, full_path, file = job
+            img = _to_pil_image(image)
+            exif = exif_bytes
+            if exif is None:
+                exif = _fallback_exif(img, prompt_metadata, workflow_metadata)
+            # WebP encoding releases the GIL, so batches encode in parallel.
+            img.save(full_path, format="WEBP", exif=exif, quality=quality,
+                     lossless=lossless, method=WEBP_METHOD)
+            return {
                 "filename": file,
                 "subfolder": subfolder,
-                "type": self.type
-            })
-            counter += 1
+                "type": self.type,
+            }
+
+        workers = min(len(jobs), os.cpu_count() or 1, MAX_ENCODE_WORKERS)
+        if workers <= 1:
+            results = [encode(job) for job in jobs]
+        else:
+            with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
+                results = list(pool.map(encode, jobs))
 
         return { "ui": { "images": results } }

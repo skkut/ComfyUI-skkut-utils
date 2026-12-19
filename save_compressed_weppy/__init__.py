@@ -13,8 +13,15 @@ EXIF size limits).  Two entry points:
 """
 
 from .download_name import build as build_download_name
-from .save_compressed_weppy import SaveCompressedWeppy, strip_binary_from_workflow
+from .save_compressed_weppy import (
+    WEBP_METHOD,
+    SaveCompressedWeppy,
+    _build_exif_bytes,
+    _fallback_exif,
+    strip_binary_from_workflow,
+)
 
+import asyncio
 import io
 import json
 import logging
@@ -66,33 +73,26 @@ async def save_compressed_weppy_endpoint(request):
     prompt = _json_field(post.get("prompt"))
     workflow = _json_field(post.get("workflow"))
 
-    try:
-        img = Image.open(io.BytesIO(image_file.read()))
-        exif_bytes = b""
-
-        exif_dict = {"0th": {}, "Exif": {}, "GPS": {}, "1st": {}, "thumbnail": None}
-        try:
-            import piexif
-            if prompt is not None:
-                exif_dict["0th"][piexif.ImageIFD.Make] = ("prompt:" + json.dumps(strip_binary_from_workflow(prompt))).encode("utf-8")
-            if workflow is not None:
-                exif_dict["0th"][piexif.ImageIFD.ImageDescription] = ("workflow:" + json.dumps(strip_binary_from_workflow(workflow))).encode("utf-8")
-            exif_bytes = piexif.dump(exif_dict)
-        except ImportError:
-            exif_bytes = img.getexif()
-            if prompt is not None:
-                exif_bytes[0x010f] = ("prompt:" + json.dumps(strip_binary_from_workflow(prompt))).encode("utf-8")
-            if workflow is not None:
-                exif_bytes[0x010e] = ("workflow:" + json.dumps(strip_binary_from_workflow(workflow))).encode("utf-8")
-
-        name = build_download_name(prompt)
-
+    def _encode(image_bytes, prompt, workflow):
+        img = Image.open(io.BytesIO(image_bytes))
+        prompt_metadata = None
+        if prompt is not None:
+            prompt_metadata = "prompt:" + json.dumps(strip_binary_from_workflow(prompt))
+        workflow_metadata = None
+        if workflow is not None:
+            workflow_metadata = "workflow:" + json.dumps(strip_binary_from_workflow(workflow))
+        exif_bytes = _build_exif_bytes(prompt_metadata, workflow_metadata)
+        if exif_bytes is None:
+            exif_bytes = _fallback_exif(img, prompt_metadata, workflow_metadata)
         buf = io.BytesIO()
-        img.save(buf, format="WEBP", exif=exif_bytes, quality=80, lossless=False)
-        buf.seek(0)
+        img.save(buf, format="WEBP", exif=exif_bytes, quality=80, lossless=False,
+                 method=WEBP_METHOD)
+        return buf.getvalue(), build_download_name(prompt)
 
+    try:
+        body, name = await asyncio.to_thread(_encode, image_file.read(), prompt, workflow)
         return web.Response(
-            body=buf.getvalue(),
+            body=body,
             content_type="image/webp",
             headers={"Content-Disposition": f'attachment; filename="{name}"'}
         )
