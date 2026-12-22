@@ -3,10 +3,12 @@ Save Compressed Weppy — feature subpackage of ComfyUI-skkut-utils.
 
 Saves images as compressed WebP files (`.webp`) while maintaining the
 prompt / workflow metadata (stripped of large base64 blobs to stay within
-EXIF size limits).  Two entry points:
+EXIF size limits).  Entry points:
 
-  * The "Save Compressed Weppy" custom node (category: image) — saves every
-    generated image to the ComfyUI output directory during execution.
+  * The "Save Compressed Weppy" custom node — saves every generated image
+    to the ComfyUI output directory during execution.  A second node,
+    "Save Compressed Weppy V2", keeps the original interface intact while
+    adding filename templates.
   * A POST endpoint `/save_compressed_weppy` — used by the right-click
     context menu entry (web/save_compressed_weppy.js) to re-encode any
     displayed image and trigger a browser download.
@@ -16,6 +18,7 @@ from .download_name import build as build_download_name
 from .save_compressed_weppy import (
     WEBP_METHOD,
     SaveCompressedWeppy,
+    SaveCompressedWeppyV2,
     _build_exif_bytes,
     _fallback_exif,
     strip_binary_from_workflow,
@@ -42,11 +45,13 @@ def _json_field(value):
         return None
 
 NODE_CLASS_MAPPINGS = {
-    "SaveCompressedWeppy": SaveCompressedWeppy
+    "SaveCompressedWeppy": SaveCompressedWeppy,
+    "SaveCompressedWeppyV2": SaveCompressedWeppyV2,
 }
 
 NODE_DISPLAY_NAME_MAPPINGS = {
-    "SaveCompressedWeppy": "Save Compressed Weppy"
+    "SaveCompressedWeppy": "Save Compressed Weppy (DEPRECATED)",
+    "SaveCompressedWeppyV2": "Save Compressed Weppy V2",
 }
 
 __all__ = ["NODE_CLASS_MAPPINGS", "NODE_DISPLAY_NAME_MAPPINGS"]

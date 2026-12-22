@@ -24,8 +24,8 @@ import re
 
 DEFAULT_PREFIX = "ComfyUI_Weppy"
 
-# Same alphabet as SaveCompressedWeppy.prefix_append (sic — the pack has always
-# skipped "w"), kept identical so both save paths name files the same way.
+# Same alphabet as SaveCompressedWeppy's %r template token (sic — the pack has
+# always skipped "w"), kept identical so both save paths name files the same way.
 _ALPHABET = "abcdefghijklmnopqrstupvxyz"
 _SUFFIX_LEN = 5
 
@@ -260,3 +260,11 @@ def _resolve_prefix(prompt):
             if slug:
                 return slug
     return None
+
+
+def resolve_style(prompt=None):
+    """Safe style name resolved from the prompt, or None (never raises)."""
+    try:
+        return _resolve_prefix(prompt)
+    except Exception:
+        return None

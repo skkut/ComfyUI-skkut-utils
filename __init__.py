@@ -12,8 +12,9 @@ Features
   toggles and the Style Selector's section order (implemented in the web/
   feature extensions).
 - save_compressed_weppy — saves images as compressed WebP with embedded
-  prompt/workflow metadata: a custom node plus a right-click
-  "Save Compressed Weppy" context-menu entry.
+  prompt/workflow metadata: the original "Save Compressed Weppy" node, a
+  "Save Compressed Weppy V2" node adding filename templates, plus a
+  right-click "Save Compressed Weppy" context-menu entry.
 - resolution_calculator — "Skutils Resolution Calculator" node: aspect-ratio
   preset (20 options) + megapixel dropdown (10 prominent presets, 0.5–20.0
   MP, or any positive value via the dropdown's "Custom…" entry) → width/height.
