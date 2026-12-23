@@ -10,6 +10,7 @@ What's inside:
 - **Timer while generating** — [Detailed Job Status](docs/detailed-jobstatus.md) adds a floating, draggable timer that shows how long a job has been running or ran (not queued), with final status colours.
 - **One settings section for everything** — [Settings](docs/settings.md) puts the switches for the automatic utilities in a dedicated **skkut-utils** section of ComfyUI's Settings dialog, instead of burying them in General. Currently: Auto Dark Mode and the Job Status timer.
 - **Compressed WebP with metadata** — [Save Compressed Weppy](docs/save-compressed-weppy.md) exports compressed WebP with the prompt and workflow embedded, so dragging the image back into ComfyUI recovers the workflow that made it.
+- **Load images from anywhere** — [Skutils Load Image](docs/skutils-load-image.md) loads an image from an absolute local path, a UNC network path, or an http(s) URL, returning `IMAGE`, `MASK` and the source filename as `STRING`.
 - **High Resolution Aspect ration selector** — [Skutils Resolution Calculator](docs/resolution-calculator.md) turns an aspect-ratio preset and a megapixel target into exact width/height values for an Empty Latent Image, with 20 presets spanning the SD1.5, SDXL, SD3/Flux and video-model ladders and a megapixel dropdown that also accepts any typed value.
 - **Resizing optional images** — [Skutils Scale Image to Total Pixels](docs/scale-to-total-pixels.md) is the built-in *Scale Image to Total Pixels* node with an **optional** image input, so an image slot you may leave empty no longer blocks the whole workflow from queueing.
 - **Text Preview that is saved in the workflow** — [Skutils Text Preview](docs/text-preview.md) shows any text output right on the node *and* stores it as part of the saved JSON workflow, so opening the workflow again in ComfyUI (or drag & drop the respective image) brings the text back — no re-run, no external file. The built-in text preview does not save this info.
@@ -58,6 +59,7 @@ No build step. Everything except the Weppy node is zero-config and activates on 
 | 🖼 **Save Compressed Weppy** | Saves images as compressed WebP with embedded prompt/workflow metadata; the optional `enhanced_prompt` input stores the matching prompt per image in batch runs. **Save Compressed Weppy V2** adds the same node plus a `filename_template` input for token-based filenames (`%d`, `%t`, `%n`, `%m`, `%seed`, `%style`, `%prompt`, …). The original **Save Compressed Weppy** node is deprecated | Add the **Save Compressed Weppy V2** node (recommended; the original is kept as **Save Compressed Weppy (DEPRECATED)**), or right-click any image → "Save Compressed Weppy" |
 | 📐 **Skutils Resolution Calculator** | Width/height from 20 aspect-ratio presets + a short megapixel dropdown (10 prominent presets from 0.5–20.0 MP, or any value via **Custom…**) — like the built-in Resolution Selector, with more options | Add the **Skutils Resolution Calculator** node and feed `width`/`height` into an Empty Latent Image |
 | 🔍 **Skutils Scale Image to Total Pixels** | The built-in *Scale Image to Total Pixels* node with an **optional** image input — leave it unconnected and the node outputs nothing instead of failing prompt validation | Add the **Skutils Scale Image to Total Pixels** node wherever you resize a reference image that may not always be supplied |
+| 🖼 **Skutils Load Image** | Loads an image from an absolute local path, a Windows UNC network path, or an http(s) URL; outputs `IMAGE`, `MASK` and the source **Filename** as `STRING`. Local paths are extension-checked and size-capped; URLs are http(s)-only with public-host validation by default | Add the **Skutils Load Image** node, enter a path/URL in `source`, run |
 | 📝 **Skutils Text Preview** | Shows text in the node and stores it in the saved workflow JSON — reloading the workflow brings the displayed text back (no re-run). Its `text` input is optional; a run with no text clears the preview | Add the **Skutils Text Preview** node, connect a `STRING` into its `text` port (or leave it unconnected), run once, then save the workflow |
 | 🎭 **Skutils Style Selector** | 2000+ bundled styles in a searchable visual picker; multi-select, combine or batch-per-style, positive + negative output, custom styles | Add the **Skutils Style Selector** node, click **Choose styles…**, select styles, then connect its `positive`/`negative` outputs to your text encoder |
 
@@ -88,6 +90,14 @@ No build step. Everything except the Weppy node is zero-config and activates on 
 3. **Right-click any image preview** → **"Save Compressed Weppy"** (right next to the native "Save Image" entry) — re-encodes that image and triggers a download. In ComfyUI Desktop this opens the native save dialog. The download is named after the graph when a supported node supplies one (the OreX style selector's selected style → `collage_kzqrv.webp`, the Clio Style Library's style → `Cover_Art_kzqrv.webp`, the Skutils Style Selector's selection → `Anime_Style_kzqrv.webp`), and `ComfyUI_Weppy_<random>` otherwise.
 
 Saved files keep their metadata: drag a `.webp` back into ComfyUI to recover the workflow that generated it.
+
+---
+
+### 🖼 Skutils Load Image
+
+**Description.** Loads an image from anywhere the ComfyUI process can reach: an absolute local path (`C:\Users\me\Pictures\photo.png`), a UNC network path (`\\server\share\photo.png`), or an http(s) URL. Outputs `image` (`IMAGE`), `mask` (`MASK`, `1 − alpha` when alpha is present, otherwise a zero mask like core Load Image) and `filename` (`STRING`, the source basename).
+
+**How to use.** Add **Skutils Load Image** (Nodes → Extensions → skkut-utils), enter the path or URL in `source`, and run. Supported formats: PNG, JPEG, WebP, BMP, GIF, TIFF, ICO. Local paths must be absolute (no `..` segments); URL fetches are http/https only, block private/loopback/link-local hosts by default, and are size- and time-capped. For a LAN or localhost URL, enable the optional `allow_private_hosts` input. See [docs/skutils-load-image.md](docs/skutils-load-image.md) for details and security notes.
 
 ---
 
@@ -134,6 +144,7 @@ detailed_jobstatus/            # Util: Detailed Job Status (web-only)
 save_compressed_weppy/         # Util: Save Compressed Weppy (node + route)
 resolution_calculator/         # Util: Skutils Resolution Calculator (node)
 scale_to_total_pixels/         # Util: Skutils Scale Image to Total Pixels (node)
+skutils_load_image/            # Util: Skutils Load Image (node)
 text_preview/                  # Util: Skutils Text Preview (node + frontend)
 skutils_style_selector/        # Util: Skutils Style Selector (node + library + routes)
 web/                           # Frontend extensions, one file per util
@@ -149,6 +160,7 @@ Each utility is documented in detail in [docs/](docs/):
 - [docs/save-compressed-weppy.md](docs/save-compressed-weppy.md) — node inputs, context-menu flow, EXIF metadata strategy
 - [docs/resolution-calculator.md](docs/resolution-calculator.md) — preset table, megapixel dropdown, calculation math
 - [docs/scale-to-total-pixels.md](docs/scale-to-total-pixels.md) — the problem statement, why the built-in node's required input blocks optional slots, and how the `None` passthrough behaves
+- [docs/skutils-load-image.md](docs/skutils-load-image.md) — local/UNC/URL loading, validation and security policy, outputs and troubleshooting
 - [docs/text-preview.md](docs/text-preview.md) — how the displayed text is stored in the workflow JSON, what is/isn't saved
 - [docs/skutils-style-selector.md](docs/skutils-style-selector.md) — picker usage, composition and batch rules, custom-style schema/storage, bundled-library sources and credits
 

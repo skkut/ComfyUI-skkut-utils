@@ -21,6 +21,9 @@ Features
 - scale_to_total_pixels — "Skutils Scale Image to Total Pixels" node: the
   core resize node with an optional image input, so it can guard an image
   slot that may be left empty.
+- skutils_load_image — "Skutils Load Image" node: loads an image from an
+  absolute local path, a UNC network path, or an http(s) URL, returning
+  IMAGE, MASK and the source filename.
 - text_preview — "Skutils Text Preview" node: converts any connected
   value to text, shows it in the node and stores it in the saved
   workflow JSON (unlike the built-in display-only text-preview nodes).
@@ -43,6 +46,7 @@ from . import detailed_jobstatus  # noqa: F401  (web-only feature)
 from . import save_compressed_weppy  # noqa: F401  (registers node + /save_compressed_weppy route)
 from . import resolution_calculator  # noqa: F401  (registers node mapping)
 from . import scale_to_total_pixels  # noqa: F401  (registers node mapping)
+from . import skutils_load_image  # noqa: F401  (registers node mapping)
 from . import text_preview  # noqa: F401  (registers node mapping; frontend half in web/text_preview.js)
 from . import skutils_style_selector  # noqa: F401  (registers node + /skutils_style_selector/* routes)
 
@@ -58,6 +62,10 @@ from .scale_to_total_pixels import (
     NODE_CLASS_MAPPINGS as _SCALE_TO_TOTAL_PIXELS_CLASS_MAPPINGS,
     NODE_DISPLAY_NAME_MAPPINGS as _SCALE_TO_TOTAL_PIXELS_DISPLAY_MAPPINGS,
 )
+from .skutils_load_image import (
+    NODE_CLASS_MAPPINGS as _SKUTILS_LOAD_IMAGE_CLASS_MAPPINGS,
+    NODE_DISPLAY_NAME_MAPPINGS as _SKUTILS_LOAD_IMAGE_DISPLAY_MAPPINGS,
+)
 from .text_preview import (
     NODE_CLASS_MAPPINGS as _TEXT_PREVIEW_CLASS_MAPPINGS,
     NODE_DISPLAY_NAME_MAPPINGS as _TEXT_PREVIEW_DISPLAY_MAPPINGS,
@@ -71,6 +79,7 @@ NODE_CLASS_MAPPINGS = {
     **_SAVE_COMPRESSED_WEPPY_CLASS_MAPPINGS,
     **_RESOLUTION_CALCULATOR_CLASS_MAPPINGS,
     **_SCALE_TO_TOTAL_PIXELS_CLASS_MAPPINGS,
+    **_SKUTILS_LOAD_IMAGE_CLASS_MAPPINGS,
     **_TEXT_PREVIEW_CLASS_MAPPINGS,
     **_STYLE_SELECTOR_CLASS_MAPPINGS,
 }
@@ -78,6 +87,7 @@ NODE_DISPLAY_NAME_MAPPINGS = {
     **_SAVE_COMPRESSED_WEPPY_DISPLAY_MAPPINGS,
     **_RESOLUTION_CALCULATOR_DISPLAY_MAPPINGS,
     **_SCALE_TO_TOTAL_PIXELS_DISPLAY_MAPPINGS,
+    **_SKUTILS_LOAD_IMAGE_DISPLAY_MAPPINGS,
     **_TEXT_PREVIEW_DISPLAY_MAPPINGS,
     **_STYLE_SELECTOR_DISPLAY_MAPPINGS,
 }
