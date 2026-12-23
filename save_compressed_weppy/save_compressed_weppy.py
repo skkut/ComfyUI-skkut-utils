@@ -14,6 +14,12 @@ TEXT_PREVIEW_NODE = "SkutilsTextPreview"
 # takes ~30 s for a single 64 MP image; method 0 encodes the same image in
 # ~2 s with only a few percent larger files.
 WEBP_METHOD = 0
+# Fast methods can overflow the VP8 512 KB first-partition limit on very
+# large frames (Pillow raises ValueError "encoding error 6", seen at ~140 MP
+# and up). Higher efforts pack modes more compactly, so a failed encode is
+# retried with these before giving up.
+WEBP_FALLBACK_METHODS = (2, 4)
+_PARTITION0_OVERFLOW = "encoding error 6"
 MAX_ENCODE_WORKERS = 8
 
 DEFAULT_FILENAME_PREFIX = "ComfyUI_Weppy"
@@ -296,6 +302,50 @@ def _to_pil_image(image):
     return Image.fromarray(out)
 
 
+def _discard_failed_target(target, is_path):
+    """Remove a partial/empty output left behind by a failed encode."""
+    if is_path:
+        try:
+            os.remove(target)
+        except OSError:
+            pass
+        return
+    try:
+        target.seek(0)
+        target.truncate(0)
+    except (AttributeError, OSError, ValueError):
+        pass
+
+
+def save_webp(img, target, *, exif, quality, lossless):
+    """Encode ``img`` to WebP at ``target`` (a path or binary file object).
+
+    Tries the fast :data:`WEBP_METHOD` first. If libwebp reports a VP8
+    first-partition overflow ("encoding error 6"), which can happen on very
+    large images at low-effort methods, retries with each entry of
+    :data:`WEBP_FALLBACK_METHODS`. Other errors propagate immediately.
+    """
+    is_path = isinstance(target, (str, bytes, os.PathLike))
+    methods = (WEBP_METHOD,) + tuple(
+        method for method in WEBP_FALLBACK_METHODS if method != WEBP_METHOD
+    )
+    for index, method in enumerate(methods):
+        try:
+            img.save(
+                target,
+                format="WEBP",
+                exif=exif,
+                quality=quality,
+                lossless=lossless,
+                method=method,
+            )
+            return
+        except ValueError as exc:
+            _discard_failed_target(target, is_path)
+            if _PARTITION0_OVERFLOW not in str(exc) or index == len(methods) - 1:
+                raise
+
+
 def _build_exif_bytes(prompt_metadata, workflow_metadata):
     """Build EXIF bytes once with piexif, or return None if unavailable."""
     try:
@@ -482,8 +532,8 @@ class SaveCompressedWeppy:
             if exif is None:
                 exif = _fallback_exif(img, prompt_metadata, workflow_metadata)
             # WebP encoding releases the GIL, so batches encode in parallel.
-            img.save(full_path, format="WEBP", exif=exif, quality=quality,
-                     lossless=lossless, method=WEBP_METHOD)
+            save_webp(img, full_path, exif=exif, quality=quality,
+                      lossless=lossless)
             return {
                 "filename": file,
                 "subfolder": subfolder,
@@ -623,8 +673,8 @@ class SaveCompressedWeppyV2:
             if exif is None:
                 exif = _fallback_exif(img, prompt_metadata, workflow_metadata)
             # WebP encoding releases the GIL, so batches encode in parallel.
-            img.save(full_path, format="WEBP", exif=exif, quality=quality,
-                     lossless=lossless, method=WEBP_METHOD)
+            save_webp(img, full_path, exif=exif, quality=quality,
+                      lossless=lossless)
             return {
                 "filename": file,
                 "subfolder": subfolder,

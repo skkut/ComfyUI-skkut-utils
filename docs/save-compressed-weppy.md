@@ -96,7 +96,8 @@ The template is expanded once per save call, so all images in one batch share th
 
 Saving large images (64 MP, e.g. 6912×9216 upscales) used to take about 30 seconds **per image** — roughly 120 s for a batch of 4. The bottleneck is libwebp's encoder effort, controlled by Pillow's `method` option, whose default is 4 (very slow at this resolution).
 
-- **Fast encoder method.** Both nodes (and the context-menu route) always pass `method=0` to Pillow (overriding Pillow's default of 4), which encodes a 64 MP image in ~2 s instead of ~30 s, producing files ~3% larger at the same `quality` (e.g. 9.98 MB vs 9.66 MB for q80). `lossless=True` is still intrinsically slow (tens of seconds per 64 MP image).
+- **Fast encoder method.** Both nodes (and the context-menu route) start at `method=0` for Pillow (overriding Pillow's default of 4), which encodes a 64 MP image in ~2 s instead of ~30 s, producing files ~3% larger at the same `quality` (e.g. 9.98 MB vs 9.66 MB for q80). `lossless=True` is still intrinsically slow (tens of seconds per 64 MP image).
+- **Retry on huge frames.** libwebp's fast methods can overflow VP8's 512 KB first-partition limit on very large images, which Pillow reports as `ValueError: encoding error 6` (real content starts failing at `method=0` around 140 MP, e.g. a 48 MP image upscaled 2× to 12032×15872, 191 MP). `save_webp()` catches only that error, removes the empty partial output, and retries with `method=2` (~7 s / 30 MB for that 191 MP image) and then `method=4` (slower, most compact, ~190 s). Normal-sized images never pay this cost.
 - **Parallel batch encoding.** libwebp releases the GIL while encoding, so the nodes encode the images of a batch concurrently in a thread pool (up to 8 workers, limited by CPU count and batch size). A 4×64 MP batch completes in about 3 s on a 16-core machine.
 - **Low-memory conversion.** ComfyUI IMAGE tensors are converted to 8-bit rows in chunks instead of allocating a full-size float32 copy (which would be ~770 MB per 64 MP image), so parallel workers keep memory use bounded.
 - **EXIF built once.** The piexif block is serialized once per `save_images` call and reused across images.
@@ -154,13 +155,19 @@ This only rewrites the UI workflow metadata; the API-format `prompt:` tag is una
   so the metadata stays well under the EXIF size limit and the files stay small.
 - **Writer selection**: if `piexif` is installed it is used (`piexif.dump`); otherwise the code falls back to Pillow's native EXIF writer (`Image.getexif()` + tag `0x010f`/`0x010e`).
 
+## Troubleshooting
+
+- **`ValueError: encoding error 6`** — libwebp's `VP8_ENC_ERROR_PARTITION0_OVERFLOW`: the frame's first partition exceeded VP8's 512 KB limit (very large lossy images, ~140 MP and up, at fast encoder methods). The nodes and the context-menu route retry automatically with a higher encoder effort; a direct Pillow `Image.save(..., format="WEBP")` call needs `method=2` or `method=4`.
+- **`ValueError: encoding error 5: Image size exceeds WebP limit of 16383 pixels`** — WebP cannot store an image wider or taller than 16383 px. Downscale or tile before saving; no encoder setting can bypass this.
+- **`PIL.Image.DecompressionBombError` for `rgthree.compare._temp_kdigf_*.png`** — not raised by this node. ComfyUI's output/asset registration opens the temporary preview PNG with Pillow, whose default `Image.MAX_IMAGE_PIXELS` (89,478,485 px) raises above 2× that (~178.96 MP) at open time; a 2× upscale of a 48 MP image is 190.97 MP. ComfyUI logs it as a warning and a failed output registration, but it does not prevent this node from saving the image (with the retry above). To silence it, keep preview nodes at ≤ 178.96 MP or raise Pillow's `Image.MAX_IMAGE_PIXELS` in the ComfyUI process.
+
 ## Installation
 
 The feature ships as part of the unified `ComfyUI-skkut-utils` repo — see the [root README](../README.md). `piexif` is optional; install it for the primary EXIF path (`pip install piexif` — it is listed in `requirements.txt`). Restart ComfyUI after installing.
 
 ## Files
 
-- `save_compressed_weppy/save_compressed_weppy.py` — `SaveCompressedWeppy` (original node) and `SaveCompressedWeppyV2` (filename templates), shared encoder/EXIF helpers, filename-template helpers (`expand_filename_template()`, `extract_model_name()`, `extract_seed()`, `resolve_style_name()`, `resolve_prompt_text()`), `strip_binary_from_workflow()` and `apply_text_preview_text()` (the per-image preview-prompt substitution).
+- `save_compressed_weppy/save_compressed_weppy.py` — `SaveCompressedWeppy` (original node) and `SaveCompressedWeppyV2` (filename templates), shared encoder helpers (`save_webp()` with the method-0 → 2 → 4 retry, `_to_pil_image()`) and EXIF helpers, filename-template helpers (`expand_filename_template()`, `extract_model_name()`, `extract_seed()`, `resolve_style_name()`, `resolve_prompt_text()`), `strip_binary_from_workflow()` and `apply_text_preview_text()` (the per-image preview-prompt substitution).
 - `save_compressed_weppy/download_name.py` — download filename policy: `NAME_PROVIDERS`, the OreX and Clio style readers, the style-catalog lookups, `safe_slug()` and `resolve_style()` (shared with `%style` in V2).
 - `save_compressed_weppy/__init__.py` — registers both node mappings (`SaveCompressedWeppy`, `SaveCompressedWeppyV2`) and the `/save_compressed_weppy` route.
 - `web/save_compressed_weppy.js` — context-menu extension (extension name `SaveCompressedWeppy.ContextMenu`).

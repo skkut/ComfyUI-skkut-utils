@@ -16,11 +16,11 @@ EXIF size limits).  Entry points:
 
 from .download_name import build as build_download_name
 from .save_compressed_weppy import (
-    WEBP_METHOD,
     SaveCompressedWeppy,
     SaveCompressedWeppyV2,
     _build_exif_bytes,
     _fallback_exif,
+    save_webp,
     strip_binary_from_workflow,
 )
 
@@ -90,8 +90,7 @@ async def save_compressed_weppy_endpoint(request):
         if exif_bytes is None:
             exif_bytes = _fallback_exif(img, prompt_metadata, workflow_metadata)
         buf = io.BytesIO()
-        img.save(buf, format="WEBP", exif=exif_bytes, quality=80, lossless=False,
-                 method=WEBP_METHOD)
+        save_webp(img, buf, exif=exif_bytes, quality=80, lossless=False)
         return buf.getvalue(), build_download_name(prompt)
 
     try:
