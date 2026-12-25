@@ -1,7 +1,7 @@
 [project]
 name = "skkut-utils"
 description = "A collection of small utilities for ComfyUI: Auto Dark Mode, Detailed Job Status timer, Skutils Save as Webp (formerly Save Compressed Weppy V2; WebP with embedded prompt/workflow metadata and filename templates; original Save Compressed Weppy node deprecated), Skutils Resolution Calculator, Skutils Scale Image (the built-in Scale Image to Total Pixels resize node with an optional image input), Skutils Text Preview (text persisted in the saved workflow JSON), and Skutils Style Selector (a bundled 2,033-style visual picker with positive/negative prompt output, combine/batch modes, and custom styles)."
-version = "0.10.1"
+version = "0.11.0"
 license = { file = "LICENSE" }
 dependencies = ["piexif"]
 
