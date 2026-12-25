@@ -2,8 +2,9 @@
 Skutils Load Image — feature subpackage of ComfyUI-skkut-utils.
 
 The "Skutils Load Image" node loads an image picked with the frontend
-"Choose image…" button and returns IMAGE, MASK and the source filename
-(without extension) as STRING. The frontend half (web/skutils_load_image.js)
+"Choose image…" button and returns IMAGE, MASK, the source filename (without
+extension) as STRING, and the image width/height (after EXIF orientation)
+as INTs. The frontend half (web/skutils_load_image.js)
 previews a picked local file immediately (before running) and uploads its
 bytes through ComfyUI's existing /upload/image route with ``type=temp``;
 ``source`` is read-only and shows the picked file's name, which the backend

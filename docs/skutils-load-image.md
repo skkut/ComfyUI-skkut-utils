@@ -1,6 +1,6 @@
 # Skutils Load Image
 
-Loads an image picked with the **Choose image…** button and outputs it as a ComfyUI `IMAGE` together with a `MASK` and the source **Filename** (without extension) as a `STRING`.
+Loads an image picked with the **Choose image…** button and outputs it as a ComfyUI `IMAGE` together with a `MASK`, the source **Filename** (without extension) as a `STRING`, and the image `width`/`height` as `INT`s.
 
 Picked files are uploaded to ComfyUI's **temp** folder (`temp/skutils_load_image/`), which ComfyUI clears on exit and on the next start — nothing is copied into the persistent `input` folder. The `source` field is read-only: it displays the picked file's name and cannot be typed into. URL loading and typed local paths are not supported.
 
@@ -25,6 +25,8 @@ Node name: **Skutils Load Image** · Category: `skkut-utils` (Nodes → Extensio
 | `image` | `IMAGE` | `[1, H, W, 3]` float32 tensor, RGB, values 0–1. EXIF orientation is applied |
 | `mask` | `MASK` | `[1, H, W]` float32: `1 − alpha` when the image has an alpha channel, otherwise a `1×64×64` zero mask (the same convention as ComfyUI's core **Load Image**) |
 | `filename` | `STRING` | Basename of the loaded source **without its extension** (e.g. `photo` for `photo.png`; `archive.tar` for `archive.tar.gz`), falling back to `image` when there is no usable name |
+| `width` | `INT` | Image width in pixels after EXIF orientation is applied (matches the `image` tensor width) |
+| `height` | `INT` | Image height in pixels after EXIF orientation is applied (matches the `image` tensor height) |
 
 Supported image formats: PNG, JPEG (incl. MPO), WebP, BMP, GIF, TIFF, ICO. The first frame is loaded for animated files.
 

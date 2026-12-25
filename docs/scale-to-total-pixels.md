@@ -1,13 +1,13 @@
 # Skutils Scale Image
 
-ComfyUI's built-in **Scale Image to Total Pixels** node with an **optional** `image` input — same widgets, same ranges, same resize math, but with nothing plugged in it outputs nothing instead of failing prompt validation.
+ComfyUI's built-in **Scale Image to Total Pixels** node with an **optional** `image` input, its free-form `resolution_steps` rounding replaced by a `multiple` dropdown (8/16/32/64/128) that snaps the output dimensions to model-friendly multiples, and `width`/`height` INT outputs — same core resize math, but with nothing plugged in it outputs nothing instead of failing prompt validation.
 
 ## Overview
 
 | | |
 |---|---|
 | **Python backend** | `scale_to_total_pixels/__init__.py` (node mapping) + `scale_to_total_pixels/scale_to_total_pixels.py` (node) |
-| **Frontend extension** | none (plain custom node) |
+| **Frontend extension** | `web/scale_to_total_pixels.js` — migrates the removed `resolution_steps` widget value from older workflows |
 | **Dependency** | none beyond ComfyUI itself |
 
 Node name: **Skutils Scale Image** · Category: `skkut-utils` (Nodes → Extensions → skkut-utils)
@@ -46,7 +46,7 @@ The moment an `ImageScaleToTotalPixels` node is wired to `image_2`, **the workfl
 
 ### The fix: remove the constraint instead of working around it
 
-This node keeps the built-in node's inputs, ranges, defaults, output and arithmetic exactly as they are, and makes `image` optional. Nothing connected in, `None` out. A resize nobody asked for then costs nothing and blocks nothing — and the numbers, when it *is* asked for, are the built-in node's numbers.
+This node keeps the built-in node's core widgets, ranges and arithmetic, makes `image` optional, adds a `multiple` dropdown that snaps the output dimensions to multiples of 8/16/32/64/128, and exposes the final `width`/`height` as INT outputs. Nothing connected in, `None` out. A resize nobody asked for then costs nothing and blocks nothing — and the numbers, when it *is* asked for, follow the built-in node's arithmetic before the multiple snap.
 
 ## Node configuration
 
@@ -54,29 +54,35 @@ This node keeps the built-in node's inputs, ranges, defaults, output and arithme
 |---|---|---|---|---|
 | `upscale_method` | COMBO | `nearest-exact` | required | Resampling filter: `nearest-exact` / `bilinear` / `area` / `bicubic` / `lanczos` — the built-in node's list, in its order |
 | `megapixels` | FLOAT | `1.0` | required | Target total pixel count, `0.01`–`16.0` in `0.01` steps |
-| `resolution_steps` | INT *(advanced)* | `1` | required | Round width and height to a multiple of this, `1`–`256` |
+| `multiple` | COMBO | `8` | optional | Snap the final width and height to a multiple of `8` / `16` / `32` / `64` / `128` — the same choices and default as [Skutils Resolution Calculator](resolution-calculator.md), replacing the core node's `resolution_steps` widget. 8 divides 16/32/64; use 16/32/64/128 for Flux and video models |
 | `image` | IMAGE | *(unconnected)* | **optional** | The image to scale. Leave it unconnected to skip the resize and output nothing |
 
-Output: **`image`** (`IMAGE`) — or `None` when the input was not connected.
+Outputs: **`image`** (`IMAGE`), **`width`** (`INT`), **`height`** (`INT`) — the final output dimensions after the `multiple` snap. When the input was not connected, all three are `None`.
 
-Every value defaults to the built-in node's, so the node can be dropped in as a direct replacement without re-tuning anything.
+The `upscale_method` and `megapixels` widgets keep the built-in node's defaults and ranges. Old workflows that saved the removed `resolution_steps` widget are migrated by `web/scale_to_total_pixels.js`: an old step value of `8/16/32/64/128` is kept as `multiple`; any other value falls back to the default `8`. New workflows lacking `multiple` also default to `8`.
 
 ## How it works
 
-With an image connected, the arithmetic is copied verbatim from `comfy_extras/nodes_post_processing.py`:
+With an image connected, the resize arithmetic is the core node's (`comfy_extras/nodes_post_processing.py`), followed by the `multiple` snap:
 
 ```
 samples   = image.movedim(-1, 1)
 total     = megapixels × 1024 × 1024
 scale_by  = sqrt(total / (width × height))
-new_width = round(width  × scale_by / resolution_steps) × resolution_steps
-new_height= round(height × scale_by / resolution_steps) × resolution_steps
+new_width = round(width  × scale_by)          # core math with resolution_steps = 1
+new_height= round(height × scale_by)
+step      = multiple  # 8, 16, 32, 64 or 128 (default 8)
+new_width = max(step, round(new_width  / step) * step)
+new_height= max(step, round(new_height / step) * step)
 out       = common_upscale(samples, new_width, new_height, upscale_method, "disabled")
+width_out = out width;  height_out = out height   # returned as INT outputs
 ```
 
-Note this is a **1024-based** megapixel (1 MP = 1,048,576 px), unlike the decimal megapixel used by [Skutils Resolution Calculator](resolution-calculator.md). The two are deliberately different: this node matches the built-in resize node pixel for pixel, and changing it would break drop-in substitution.
+The `multiple` snap rounds each dimension to the nearest multiple of the selected step (with a floor of `step`, so a dimension never collapses to 0). The output `width`/`height` are read from the actual result tensor.
 
-With **no image connected**, the node returns `None` and stops there — no resize is attempted and no error is raised.
+Note this is a **1024-based** megapixel (1 MP = 1,048,576 px), unlike the decimal megapixel used by [Skutils Resolution Calculator](resolution-calculator.md). The two are deliberately different: the scale math matches the built-in resize node's arithmetic.
+
+With **no image connected**, the node returns `None` for image, width and height and stops there — no resize is attempted and no error is raised.
 
 ### What happens to the `None`
 
@@ -94,7 +100,7 @@ So place this node at the **end** of an optional branch, not in the middle of on
 ```
                        ┌─────────────────────────────────┐
  image_2 ──────────────┤ Skutils Scale Image             ├──────► on_true
-   │                   │ (megapixels 3, steps 32)        │
+   │                   │ (megapixels 3, multiple 8)      │
    │                   └─────────────────────────────────┘        ┌──────────────┐
    │                                                              │ ComfySwitch  │
    └──────────────────────────────────────────────────────────────► on_false     │
@@ -117,19 +123,26 @@ That is the optional path working as designed — either `image` is unconnected,
 **A downstream node now fails validation where it used to pass.**
 The `None` reached a required `IMAGE` input. Only some node types tolerate `None` (see *What happens to the `None`* above); move this node to the end of the optional branch, or interpose a switch that selects a real image on the other side.
 
-**`resolution_steps` produces surprising dimensions.**
-The built-in node rounds to the **nearest** multiple, while `LayerUtility: ImageScaleByAspectRatio V2` rounds **up**. If you are replacing one with the other, expect results up to one step apart — that is the difference this node was built to avoid, not a bug.
+**`multiple` produces surprising dimensions.**
+`multiple` snaps each dimension to the nearest multiple of 8/16/32/64/128, which can move dimensions by up to half the chosen multiple (for example, a 1000×1500 image at 1 MP with `multiple=128` lands on 896×1280). The built-in node rounds to the **nearest** multiple of `resolution_steps`, while `LayerUtility: ImageScaleByAspectRatio V2` rounds **up**; expect differences up to one step.
 
 **The `image` port sits below the widgets, unlike the built-in node.**
-Expected. ComfyUI renders every `optional` input after the `required` ones, and making `image` optional is the entire point of this node. It is a rendering rule, not a behavioural difference; the input names, types and settings are otherwise the built-in node's.
+Expected. ComfyUI renders every `optional` input after the `required` ones, and making `image` optional is the entire point of this node. It is a rendering rule, not a behavioural difference; the `upscale_method` / `megapixels` names, types and settings are the built-in node's.
 
-**Very large images with a tiny `megapixels` and a large `resolution_steps` can round a dimension to 0.**
-Inherited from the built-in node, which computes the same value and then fails inside `common_upscale`; the arithmetic here is kept identical on purpose. Raise `megapixels` or lower `resolution_steps`.
+**Very large images with a tiny `megapixels` can round a dimension to 0 in the core formula.**
+The `multiple` snap floors each dimension at the selected multiple (at least 8), so the output remains valid even when the core formula would round to 0. Raise `megapixels` if the result is too small.
+
+**An old workflow's `resolution_steps` is gone / its dimensions changed.**
+`resolution_steps` was removed in favour of `multiple`. On load, an old step value of 8/16/32/64/128 is kept as `multiple`; any other value falls back to 8.
+
+**`width`/`height` outputs are `None`.**
+The `image` input was not connected, so the node returns `None` for all outputs (same optional path as `image`).
 
 ## Files
 
-- `scale_to_total_pixels/scale_to_total_pixels.py` — node implementation: `UPSCALE_METHODS`, `SkutilsScaleImageToTotalPixels` (the module docstring carries the full problem statement).
+- `scale_to_total_pixels/scale_to_total_pixels.py` — node implementation: `UPSCALE_METHODS`, `MULTIPLE_OPTIONS`, `SkutilsScaleImageToTotalPixels` (the module docstring carries the full problem statement).
 - `scale_to_total_pixels/__init__.py` — registers the node mapping.
+- `web/scale_to_total_pixels.js` — frontend migration that normalises `multiple` when loading workflows saved with the removed `resolution_steps` widget.
 
 ## Installation
 

@@ -1,11 +1,13 @@
 """
 Skutils Scale Image — node implementation.
 
-A drop-in replacement for ComfyUI's core "Scale Image to Total Pixels"
-(``comfy_extras/nodes_post_processing.py``) with exactly one behavioural
-difference: the ``image`` input is **optional**.  The widgets, their order,
-their ranges and the resize math are copied verbatim, so this node can take
-the core node's place in a graph without touching anything else in it.
+A replacement for ComfyUI's core "Scale Image to Total Pixels"
+(``comfy_extras/nodes_post_processing.py``) with three differences: the
+``image`` input is **optional**, the core's free-form ``resolution_steps``
+rounding widget is replaced by a fixed ``multiple`` dropdown (8, 16, 32, 64
+or 128), and the node outputs the final ``width`` and ``height`` as INTs.
+The core resize arithmetic and the ``upscale_method`` / ``megapixels``
+widgets and ranges are kept.
 
 Problem statement
 -----------------
@@ -47,35 +49,45 @@ optional slot is precisely what makes that slot impossible to leave empty.
   replacement.
 
 **So this node removes the constraint instead of working around it.**  It
-keeps the core node's inputs, ranges, defaults, output and arithmetic
-exactly as they are, and makes ``image`` optional: nothing connected in,
-``None`` out.  A resize nobody asked for then costs nothing and blocks
-nothing.
+keeps the core node's resize arithmetic and its ``upscale_method`` /
+``megapixels`` widgets and ranges, replaces the core's free-form
+``resolution_steps`` rounding with a model-friendly ``multiple`` dropdown
+(8/16/32/64/128), adds ``width``/``height`` outputs, and makes ``image``
+optional: nothing connected in, ``None`` out.  A resize nobody asked for
+then costs nothing and blocks nothing.
 
 Behaviour
 ---------
 ``image`` connected
-    Identical numbers to the core node — same ``common_upscale`` call, same
-    rounding, same filter list.
+    Uses the core node's arithmetic (with integer rounding), snaps the
+    resulting width and height to the selected ``multiple`` (8, 16, 32, 64
+    or 128; default 8) and returns the final dimensions as ``width``/
+    ``height`` INTs.
 ``image`` absent
-    Returns ``None`` and queues cleanly.  The ``None`` then propagates like
-    any other value, so whatever consumes the output must tolerate it.  An
-    autogrow image container such as ``TextEncodeQwenImage21``'s ``images``
-    does; a plain required ``IMAGE`` input does not, and will fail
-    validation in its turn — put this node at the *end* of an optional
-    branch, not in the middle of one that must always produce an image.
+    Returns ``None`` for image, width and height and queues cleanly.  The
+    ``None`` then propagates like any other value, so whatever consumes the
+    output must tolerate it.  An autogrow image container such as
+    ``TextEncodeQwenImage21``'s ``images`` does; a plain required ``IMAGE``
+    input does not, and will fail validation in its turn — put this node at
+    the *end* of an optional branch, not in the middle of one that must
+    always produce an image.
 
 Compatibility notes
 -------------------
-- Because ``image`` is optional, ComfyUI renders its port *below* the three
+- Because ``image`` is optional, ComfyUI renders its port *below* the
   widgets rather than above them.  That is the frontend's rendering rule
-  for the optional section, not a behavioural difference; the input names,
-  types and widget settings are otherwise the core node's.
+  for the optional section.
 - ``upscale_method`` is declared with an explicit default of
   ``nearest-exact``, which is the first entry of the core node's option
   list and therefore the value its UI starts on.
-- ``resolution_steps`` keeps the core node's ``advanced`` flag, so the
-  node body looks the same as the core one out of the box.
+- The core's ``resolution_steps`` widget was removed (replaced by
+  ``multiple``).  Workflows saved with the old widget migrate in
+  ``web/scale_to_total_pixels.js``: the old step value is kept as
+  ``multiple`` when it is one of 8/16/32/64/128, otherwise it falls back to
+  the default 8.  API prompts carrying an extra ``resolution_steps`` input
+  are ignored by ComfyUI's input validation.
+- ``multiple`` is optional in ``INPUT_TYPES`` so prompts/workflows that omit
+  it default to 8.
 """
 
 import math
@@ -84,20 +96,27 @@ import math
 # identical order.
 UPSCALE_METHODS = ["nearest-exact", "bilinear", "area", "bicubic", "lanczos"]
 
+# Model-friendly output-multiple dropdown (same choices and default as
+# Skutils Resolution Calculator).
+MULTIPLE_OPTIONS = [8, 16, 32, 64, 128]
+
 
 class SkutilsScaleImageToTotalPixels:
     """Scale an image so its total pixel count reaches ``megapixels``.
 
-    Same inputs and same arithmetic as the core "Scale Image to Total
-    Pixels" node, except that ``image`` is optional: with nothing connected
-    the node returns ``None`` and the workflow still queues.
+    Uses the core "Scale Image to Total Pixels" resize math, replacing its
+    ``resolution_steps`` rounding with a fixed ``multiple`` dropdown
+    (8/16/32/64/128, default 8).  ``image`` is optional (nothing connected
+    -> all outputs are ``None`` and the workflow still queues), and the
+    final ``width``/``height`` are returned as INT outputs.
     """
 
     DESCRIPTION = (
-        "Same inputs and math as the core 'Scale Image to Total Pixels' node, "
-        "but the image input is optional: leave it unconnected and the node "
-        "outputs nothing instead of failing prompt validation. Use it to "
-        "resize an image slot that may be left empty."
+        "Core 'Scale Image to Total Pixels' resize math with the image input "
+        "optional: leave it unconnected and the node outputs nothing instead "
+        "of failing prompt validation. Output width/height are snapped to "
+        "multiples of 8/16/32/64/128 and returned as INT outputs alongside "
+        "the image."
     )
 
     @classmethod
@@ -114,13 +133,13 @@ class SkutilsScaleImageToTotalPixels:
                     {"default": 1.0, "min": 0.01, "max": 16.0, "step": 0.01,
                      "tooltip": "Target total pixel count in megapixels (1 MP = 1024×1024 px). The image is scaled by sqrt(target / actual), exactly as the core node does."},
                 ),
-                "resolution_steps": (
-                    "INT",
-                    {"default": 1, "min": 1, "max": 256, "advanced": True,
-                     "tooltip": "Round width and height to a multiple of this. The core node's default is 1 — no rounding."},
-                ),
             },
             "optional": {
+                "multiple": (
+                    MULTIPLE_OPTIONS,
+                    {"default": 8,
+                     "tooltip": "Snap the output width and height to a multiple of this. 8 divides 16/32/64, so it works for every model family; use 16/32/64/128 for Flux and video models."},
+                ),
                 "image": (
                     "IMAGE",
                     {"tooltip": "Optional. Leave unconnected to skip the resize and output nothing."},
@@ -128,11 +147,12 @@ class SkutilsScaleImageToTotalPixels:
             },
         }
 
-    RETURN_TYPES = ("IMAGE",)
+    RETURN_TYPES = ("IMAGE", "INT", "INT")
+    RETURN_NAMES = ("image", "width", "height")
     FUNCTION = "scale"
     CATEGORY = "skkut-utils"
 
-    def scale(self, upscale_method, megapixels, resolution_steps, image=None):
+    def scale(self, upscale_method, megapixels, image=None, multiple=8):
         # Imported here rather than at module scope: comfy.utils only
         # resolves inside ComfyUI's process, and the repo keeps every module
         # importable outside it.
@@ -141,16 +161,22 @@ class SkutilsScaleImageToTotalPixels:
         if image is None:
             # Nothing to resize.  Returning None is what keeps the
             # surrounding workflow queueable — see the module docstring.
-            return (None,)
+            return (None, None, None)
 
-        # Verbatim from comfy_extras/nodes_post_processing.py.  The entire
-        # point of this node is that the numbers do not change, so do not
-        # "improve" the arithmetic here.
+        # Core arithmetic from comfy_extras/nodes_post_processing.py, with
+        # integer rounding (the source node's resolution_steps = 1 case).
         samples = image.movedim(-1, 1)
         total = megapixels * 1024 * 1024
         scale_by = math.sqrt(total / (samples.shape[3] * samples.shape[2]))
-        width = round(samples.shape[3] * scale_by / resolution_steps) * resolution_steps
-        height = round(samples.shape[2] * scale_by / resolution_steps) * resolution_steps
+        width = round(samples.shape[3] * scale_by)
+        height = round(samples.shape[2] * scale_by)
+        # Snap the core dimensions to the selected model-friendly multiple.
+        step = int(multiple)
+        if step > 1:
+            width = max(step, round(width / step) * step)
+            height = max(step, round(height / step) * step)
         s = comfy.utils.common_upscale(samples, int(width), int(height), upscale_method, "disabled")
         s = s.movedim(1, -1)
-        return (s,)
+        out_height = int(s.shape[1])
+        out_width = int(s.shape[2])
+        return (s, out_width, out_height)

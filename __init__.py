@@ -21,12 +21,15 @@ Features
   MP, or any positive value via the dropdown's "Custom…" entry) → width/height.
 - scale_to_total_pixels — "Skutils Scale Image" node: the core
   "Scale Image to Total Pixels" resize node with an optional image input,
-  so it can guard an image slot that may be left empty.
+  a multiple dropdown (8/16/32/64/128) snapping output dimensions, and
+  width/height INT outputs, so it can guard an image slot that may be left
+  empty.
 - skutils_load_image — "Skutils Load Image" node: loads an image picked with
   its Choose image… button (instant preview + resolution/MP; uploaded to
   ComfyUI's temp folder, cleared on exit). The source field is read-only;
-  returns IMAGE, MASK and the source filename without extension. No HTTP
-  routes, typed paths, URL loading or network requests.
+  returns IMAGE, MASK, the source filename without extension, and
+  width/height as INT. No HTTP routes, typed paths, URL loading or network
+  requests.
 - text_preview — "Skutils Text Preview" node: converts any connected
   value to text, shows it in the node and stores it in the saved
   workflow JSON (unlike the built-in display-only text-preview nodes).

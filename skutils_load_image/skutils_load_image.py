@@ -2,8 +2,9 @@
 
 Outputs the image as a ComfyUI IMAGE tensor (RGB, float32 0..1), a MASK
 (1 - alpha for images with an alpha channel, otherwise a 64x64 zero mask,
-matching ComfyUI's core LoadImage convention), and the source filename
-(without extension) as a STRING.
+matching ComfyUI's core LoadImage convention), the source filename (without
+extension) as a STRING, and the image width/height (after EXIF orientation)
+as INTs.
 
 The frontend (web/skutils_load_image.js) adds a "Choose image…" button and a
 read-only ``source`` field. Picking a local file shows its preview and
@@ -283,14 +284,15 @@ class SkutilsLoadImage:
             },
         }
 
-    RETURN_TYPES = ("IMAGE", "MASK", "STRING")
-    RETURN_NAMES = ("image", "mask", "filename")
+    RETURN_TYPES = ("IMAGE", "MASK", "STRING", "INT", "INT")
+    RETURN_NAMES = ("image", "mask", "filename", "width", "height")
     FUNCTION = "load_image"
     CATEGORY = "skkut-utils"
     DESCRIPTION = (
         "Load an image picked with the Choose image… button (uploaded to "
-        "ComfyUI's temp folder and cleared on exit). Returns IMAGE, MASK and "
-        "the source filename (without extension) as STRING."
+        "ComfyUI's temp folder and cleared on exit). Returns IMAGE, MASK, "
+        "the source filename (without extension) as STRING, and width/height "
+        "as INT."
     )
 
     def load_image(self, source):
@@ -314,7 +316,10 @@ class SkutilsLoadImage:
         preview = _save_preview(preview_image, data)
         if preview is not None:
             ui["images"] = [preview]
-        return {"ui": ui, "result": (image, mask, filename)}
+        return {
+            "ui": ui,
+            "result": (image, mask, filename, int(width), int(height)),
+        }
 
     @classmethod
     def IS_CHANGED(cls, source):
