@@ -1,5 +1,5 @@
 """
-Skutils Scale Image to Total Pixels — node implementation.
+Skutils Scale Image — node implementation.
 
 A drop-in replacement for ComfyUI's core "Scale Image to Total Pixels"
 (``comfy_extras/nodes_post_processing.py``) with exactly one behavioural

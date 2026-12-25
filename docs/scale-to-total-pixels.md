@@ -1,4 +1,4 @@
-# Skutils Scale Image to Total Pixels
+# Skutils Scale Image
 
 ComfyUI's built-in **Scale Image to Total Pixels** node with an **optional** `image` input — same widgets, same ranges, same resize math, but with nothing plugged in it outputs nothing instead of failing prompt validation.
 
@@ -10,7 +10,7 @@ ComfyUI's built-in **Scale Image to Total Pixels** node with an **optional** `im
 | **Frontend extension** | none (plain custom node) |
 | **Dependency** | none beyond ComfyUI itself |
 
-Node name: **Skutils Scale Image to Total Pixels** · Category: `skkut-utils` (Nodes → Extensions → skkut-utils)
+Node name: **Skutils Scale Image** · Category: `skkut-utils` (Nodes → Extensions → skkut-utils)
 
 ## The problem this node solves
 
@@ -93,8 +93,8 @@ So place this node at the **end** of an optional branch, not in the middle of on
 
 ```
                        ┌─────────────────────────────────┐
- image_2 ──────────────┤ Skutils Scale Image to Total    ├──────► on_true
-   │                   │ Pixels  (megapixels 3, steps 32)│
+ image_2 ──────────────┤ Skutils Scale Image             ├──────► on_true
+   │                   │ (megapixels 3, steps 32)        │
    │                   └─────────────────────────────────┘        ┌──────────────┐
    │                                                              │ ComfySwitch  │
    └──────────────────────────────────────────────────────────────► on_false     │

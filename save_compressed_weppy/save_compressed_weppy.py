@@ -551,7 +551,7 @@ class SaveCompressedWeppy:
 
 
 class SaveCompressedWeppyV2:
-    """Save Compressed Weppy V2 — same as the original node plus filename templates.
+    """Skutils Save as Webp — same as the original node plus filename templates.
 
     The original :class:`SaveCompressedWeppy` node keeps its exact interface,
     naming and behaviour; template-based naming lives here instead so existing

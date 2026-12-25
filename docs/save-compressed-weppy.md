@@ -6,23 +6,23 @@ Saves images as compressed WebP files (`.webp`) while embedding the ComfyUI prom
 
 | | |
 |---|---|
-| **Python backend** | `save_compressed_weppy/__init__.py` (node mappings + HTTP route) + `save_compressed_weppy/save_compressed_weppy.py` (Weppy and Weppy V2 nodes) + `save_compressed_weppy/download_name.py` (download naming) |
+| **Python backend** | `save_compressed_weppy/__init__.py` (node mappings + HTTP route) + `save_compressed_weppy/save_compressed_weppy.py` (Save Compressed Weppy and Skutils Save as Webp nodes) + `save_compressed_weppy/download_name.py` (download naming) |
 | **Frontend extension** | `web/save_compressed_weppy.js` |
 | **Dependency** | `piexif` (optional — graceful fallback to Pillow's native EXIF writer) |
 
 Ways to save:
 
-1. **Save Compressed Weppy node (deprecated)** — the original node, unchanged: add it to a workflow and every image is saved to the ComfyUI `output` directory as `.webp` during execution. Its interface and naming are kept compatible with earlier releases. It is flagged as deprecated (`DEPRECATED = True`, shown as **Save Compressed Weppy (DEPRECATED)** in the node menu); new workflows should use **Save Compressed Weppy V2**.
-2. **Save Compressed Weppy V2 node** — the recommended node: same inputs, output and performance as the original, plus an optional `filename_template` input that composes the filename from tokens (`%p`, `%r`, `%d`, `%t`, `%n`, `%m`, `%seed`, `%style`, `%prompt`, literal text).
+1. **Save Compressed Weppy node (deprecated)** — the original node, unchanged: add it to a workflow and every image is saved to the ComfyUI `output` directory as `.webp` during execution. Its interface and naming are kept compatible with earlier releases. It is flagged as deprecated (`DEPRECATED = True`, shown as **Save Compressed Weppy (DEPRECATED)** in the node menu); new workflows should use **Skutils Save as Webp**.
+2. **Skutils Save as Webp node** (formerly **Save Compressed Weppy V2**) — the recommended node: same inputs, output and performance as the original, plus an optional `filename_template` input that composes the filename from tokens (`%p`, `%r`, `%d`, `%t`, `%n`, `%m`, `%seed`, `%style`, `%prompt`, literal text).
 3. **Right-click context menu** — right-click any image preview (e.g. from a preview or output node) and choose **"Save Compressed Weppy"** (inserted right after the native "Save Image" entry) to re-encode it and trigger a browser/OS download.
 
 ## Node configuration
 
-Both nodes are output nodes (they show images in the UI) and live in category `skkut-utils` (Nodes → Extensions → skkut-utils). They share the same encoder and metadata handling; V2 only changes how the filename is built.
+Both nodes are output nodes (they show images in the UI) and live in category `skkut-utils` (Nodes → Extensions → skkut-utils). They share the same encoder and metadata handling; **Skutils Save as Webp** only changes how the filename is built.
 
 ### Save Compressed Weppy (original, deprecated)
 
-Node name: **Save Compressed Weppy (DEPRECATED)** · deprecated — use **Save Compressed Weppy V2** for new workflows
+Node name: **Save Compressed Weppy (DEPRECATED)** · deprecated — use **Skutils Save as Webp** for new workflows
 
 | Input | Type | Default | Description |
 |---|---|---|---|
@@ -35,9 +35,9 @@ Node name: **Save Compressed Weppy (DEPRECATED)** · deprecated — use **Save C
 
 Each image is saved as `{prefix}_{suffix}_{counter:05}.webp` in the output directory (e.g. `ComfyUI_Weppy_kzqrv_00001.webp`). This node keeps the original interface and behaviour for workflows that already use it.
 
-### Save Compressed Weppy V2
+### Skutils Save as Webp
 
-Node name: **Save Compressed Weppy V2**
+Node name: **Skutils Save as Webp** (node class ID `SaveCompressedWeppyV2`, kept so existing workflows continue to load)
 
 Same inputs as the original node, plus `filename_template`:
 
@@ -48,12 +48,12 @@ Same inputs as the original node, plus `filename_template`:
 | `quality` | `INT` | `80` | WebP quality, 1–100. Higher = better quality, larger file |
 | `lossless` | `BOOLEAN` | `False` | Use lossless WebP encoding (quality then controls compression level) |
 | `enhanced_prompt` | `STRING` (optional input) | — | Same per-image preview-prompt metadata behaviour as the original node (see [per-image preview text](#per-image-preview-text)) |
-| `filename_template` | `STRING` (optional) | `%p_%r` | Template for the saved filename (see [Filename templates](#filename-templates-v2)) |
+| `filename_template` | `STRING` (optional) | `%p_%r` | Template for the saved filename (see [Filename templates](#filename-templates-skutils-save-as-webp)) |
 | `prompt` / `extra_pnginfo` | hidden | — | Auto-captured execution prompt and workflow layout |
 
 Each image is saved as `{expanded_template}_{counter:05}.webp` in the output directory (or `{expanded_template}.webp` when the template uses `%n`). With the default template `%p_%r` the name is `ComfyUI_Weppy_<5 random letters>_00001.webp`, matching the original node's naming.
 
-### Filename templates (V2)
+### Filename templates (Skutils Save as Webp)
 
 `filename_template` composes the filename from tokens and literal text:
 
@@ -74,7 +74,7 @@ Each image is saved as `{expanded_template}_{counter:05}.webp` in the output dir
 Notes on the prompt-derived tokens:
 
 - `%m`, `%seed`, `%style` and `%prompt` are resolved from the hidden API prompt of the run, so they need no extra wiring. `%style` reuses the same style-node readers as the [download filename logic](#download-filename); in batch mode the prompt carries the whole selection, so link the style selector's `file_name` output to `filename_prefix` and use `%p` when each image needs its own style name.
-- `%prompt` prefers `enhanced_prompt` because that value is per-image in batch runs (index-aligned with the style via list fan-out). Without it, V2 traces the sampler's `positive` conditioning back to a literal text widget; computed prompts (e.g. from the style selector's string output) cannot be recovered from the graph.
+- `%prompt` prefers `enhanced_prompt` because that value is per-image in batch runs (index-aligned with the style via list fan-out). Without it, **Skutils Save as Webp** traces the sampler's `positive` conditioning back to a literal text widget; computed prompts (e.g. from the style selector's string output) cannot be recovered from the graph.
 - `%m`, `%style` and `%prompt` are flattened to `[A-Za-z0-9_]` with runs replaced by `_` and capped at 80 characters. A token that cannot be resolved expands to an empty string. If the whole expanded prefix is empty, it falls back to `ComfyUI_Weppy`.
 
 ComfyUI's built-in tokens (`%width%`, `%height%`, `%year%`, `%month%`, `%day%`, `%hour%`, `%minute%`, `%second%`) are also expanded by `folder_paths.get_save_image_path` after the custom tokens. An empty template falls back to the default `%p_%r`.
@@ -90,7 +90,7 @@ Examples:
 - Template `art/%p_%d` → saves into `output/art/` as `Fine_Art_Masterpiece_20261219_00001.webp`
 - Template `100%%_%p` → `100%_Fine_Art_Masterpiece_00001.webp`
 
-The template is expanded once per save call, so all images in one batch share the same date/time/random/model/seed/style/prompt base and are distinguished by the counter. Without `%n` V2 appends the automatic `_00001`, `_00002`, … counter; with `%n` the counter is inserted where the token appears and the automatic suffix is not added.
+The template is expanded once per save call, so all images in one batch share the same date/time/random/model/seed/style/prompt base and are distinguished by the counter. Without `%n` **Skutils Save as Webp** appends the automatic `_00001`, `_00002`, … counter; with `%n` the counter is inserted where the token appears and the automatic suffix is not added.
 
 ## Performance
 
@@ -144,7 +144,7 @@ A batch run (e.g. **Skutils Style Selector** in *Batch: one run per style* mode)
 
 Connecting the preview node's `text` output to the save node's `enhanced_prompt` input fixes that. List fan-out keeps the two lists index-aligned: the save node receives the one prompt that produced the images in each invocation and writes it over the connected `SkutilsTextPreview` node's stored text in the embedded workflow (`widgets_values` becomes that single prompt). Each image's EXIF workflow then carries the prompt corresponding to *that* image, not the whole batch. If the prompt travelled through a passthrough or a subgraph so the source node cannot be identified, every preview node in the workflow is updated instead. Without the connection the metadata is embedded unchanged.
 
-This only rewrites the UI workflow metadata; the API-format `prompt:` tag is unaffected. It applies to both the **Save Compressed Weppy** and **Save Compressed Weppy V2** nodes — the right-click context menu has no executed prompt to substitute. In V2, `enhanced_prompt` is also the preferred source for the `%prompt` filename token.
+This only rewrites the UI workflow metadata; the API-format `prompt:` tag is unaffected. It applies to both the **Save Compressed Weppy** and **Skutils Save as Webp** nodes — the right-click context menu has no executed prompt to substitute. In **Skutils Save as Webp**, `enhanced_prompt` is also the preferred source for the `%prompt` filename token.
 
 ## Metadata handling
 
@@ -167,7 +167,7 @@ The feature ships as part of the unified `ComfyUI-skkut-utils` repo — see the 
 
 ## Files
 
-- `save_compressed_weppy/save_compressed_weppy.py` — `SaveCompressedWeppy` (original node) and `SaveCompressedWeppyV2` (filename templates), shared encoder helpers (`save_webp()` with the method-0 → 2 → 4 retry, `_to_pil_image()`) and EXIF helpers, filename-template helpers (`expand_filename_template()`, `extract_model_name()`, `extract_seed()`, `resolve_style_name()`, `resolve_prompt_text()`), `strip_binary_from_workflow()` and `apply_text_preview_text()` (the per-image preview-prompt substitution).
-- `save_compressed_weppy/download_name.py` — download filename policy: `NAME_PROVIDERS`, the OreX and Clio style readers, the style-catalog lookups, `safe_slug()` and `resolve_style()` (shared with `%style` in V2).
+- `save_compressed_weppy/save_compressed_weppy.py` — `SaveCompressedWeppy` (original node) and `SaveCompressedWeppyV2` (displayed as **Skutils Save as Webp**; filename templates), shared encoder helpers (`save_webp()` with the method-0 → 2 → 4 retry, `_to_pil_image()`) and EXIF helpers, filename-template helpers (`expand_filename_template()`, `extract_model_name()`, `extract_seed()`, `resolve_style_name()`, `resolve_prompt_text()`), `strip_binary_from_workflow()` and `apply_text_preview_text()` (the per-image preview-prompt substitution).
+- `save_compressed_weppy/download_name.py` — download filename policy: `NAME_PROVIDERS`, the OreX and Clio style readers, the style-catalog lookups, `safe_slug()` and `resolve_style()` (shared with `%style` in **Skutils Save as Webp**).
 - `save_compressed_weppy/__init__.py` — registers both node mappings (`SaveCompressedWeppy`, `SaveCompressedWeppyV2`) and the `/save_compressed_weppy` route.
 - `web/save_compressed_weppy.js` — context-menu extension (extension name `SaveCompressedWeppy.ContextMenu`).

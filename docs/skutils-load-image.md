@@ -71,7 +71,7 @@ When the node executes (for bare picked names, `temp:…` and legacy `input:…`
 - **Use the Choose image… button** to load an image; the `source` field is read-only and only shows what the button (or a saved workflow) set.
 - **Nothing persists in `input`:** picked files live in ComfyUI's temp folder and are cleared when ComfyUI exits (and on the next start). Re-pick the image after a restart if a saved workflow relied on it. Re-picking identical content within a session reuses the existing temp file.
 - **Old input-folder copies:** `input:skutils_load_image/...` references from earlier versions still resolve inside ComfyUI's `input` folder. Re-pick the image to switch a node to temp, then you can delete the old files in `input/skutils_load_image/`.
-- **Filename output** is the basename without its extension — convenient for feeding into filename-template tokens in **Save Compressed Weppy V2**.
+- **Filename output** is the basename without its extension — convenient for feeding into filename-template tokens in **Skutils Save as Webp**.
 - **Alpha masks**: a transparent PNG yields a `1 − alpha` mask (transparent = 1.0), like core Load Image. Images without alpha output a zero `64×64` mask.
 
 ## Troubleshooting

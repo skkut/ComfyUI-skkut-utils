@@ -7,7 +7,7 @@ EXIF size limits).  Entry points:
 
   * The "Save Compressed Weppy" custom node — saves every generated image
     to the ComfyUI output directory during execution.  A second node,
-    "Save Compressed Weppy V2", keeps the original interface intact while
+    "Skutils Save as Webp", keeps the original interface intact while
     adding filename templates.
   * A POST endpoint `/save_compressed_weppy` — used by the right-click
     context menu entry (web/save_compressed_weppy.js) to re-encode any
@@ -51,7 +51,7 @@ NODE_CLASS_MAPPINGS = {
 
 NODE_DISPLAY_NAME_MAPPINGS = {
     "SaveCompressedWeppy": "Save Compressed Weppy (DEPRECATED)",
-    "SaveCompressedWeppyV2": "Save Compressed Weppy V2",
+    "SaveCompressedWeppyV2": "Skutils Save as Webp",
 }
 
 __all__ = ["NODE_CLASS_MAPPINGS", "NODE_DISPLAY_NAME_MAPPINGS"]

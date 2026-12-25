@@ -13,14 +13,15 @@ Features
   feature extensions).
 - save_compressed_weppy — saves images as compressed WebP with embedded
   prompt/workflow metadata: the original "Save Compressed Weppy" node, a
-  "Save Compressed Weppy V2" node adding filename templates, plus a
-  right-click "Save Compressed Weppy" context-menu entry.
+  "Skutils Save as Webp" node (formerly "Save Compressed Weppy V2") adding
+  filename templates, plus a right-click "Save Compressed Weppy"
+  context-menu entry.
 - resolution_calculator — "Skutils Resolution Calculator" node: aspect-ratio
   preset (20 options) + megapixel dropdown (10 prominent presets, 0.5–20.0
   MP, or any positive value via the dropdown's "Custom…" entry) → width/height.
-- scale_to_total_pixels — "Skutils Scale Image to Total Pixels" node: the
-  core resize node with an optional image input, so it can guard an image
-  slot that may be left empty.
+- scale_to_total_pixels — "Skutils Scale Image" node: the core
+  "Scale Image to Total Pixels" resize node with an optional image input,
+  so it can guard an image slot that may be left empty.
 - skutils_load_image — "Skutils Load Image" node: loads an image picked with
   its Choose image… button (instant preview + resolution/MP; uploaded to
   ComfyUI's temp folder, cleared on exit). The source field is read-only;

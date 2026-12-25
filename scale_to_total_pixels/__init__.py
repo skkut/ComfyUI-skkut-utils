@@ -1,6 +1,5 @@
 """
-Skutils Scale Image to Total Pixels — feature subpackage of
-ComfyUI-skkut-utils.
+Skutils Scale Image — feature subpackage of ComfyUI-skkut-utils.
 
 A "Scale Image to Total Pixels" custom node whose **image input is
 optional**.  The inputs, widget ranges, rounding and resize math are those
@@ -21,7 +20,7 @@ NODE_CLASS_MAPPINGS = {
 }
 
 NODE_DISPLAY_NAME_MAPPINGS = {
-    "SkutilsScaleImageToTotalPixels": "Skutils Scale Image to Total Pixels",
+    "SkutilsScaleImageToTotalPixels": "Skutils Scale Image",
 }
 
 __all__ = ["NODE_CLASS_MAPPINGS", "NODE_DISPLAY_NAME_MAPPINGS"]
