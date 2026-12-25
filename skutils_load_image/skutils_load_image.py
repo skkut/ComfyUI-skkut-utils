@@ -1,32 +1,50 @@
-"""Skutils Load Image — load an image from a local/network path or http(s) URL.
+"""Skutils Load Image — load an image picked with the Choose image… button.
 
 Outputs the image as a ComfyUI IMAGE tensor (RGB, float32 0..1), a MASK
 (1 - alpha for images with an alpha channel, otherwise a 64x64 zero mask,
-matching ComfyUI's core LoadImage convention), and the source filename as a
-STRING.
+matching ComfyUI's core LoadImage convention), and the source filename
+(without extension) as a STRING.
+
+The frontend (web/skutils_load_image.js) adds a "Choose image…" button and a
+read-only ``source`` field. Picking a local file shows its preview and
+resolution immediately (before running) and uploads the bytes to ComfyUI's
+**temp** directory (``temp/skutils_load_image``) through ComfyUI's existing
+/upload/image route; ``source`` then holds just the picked file's name. That
+name resolves inside the temp upload subfolder, so nothing is copied into
+the persistent ``input`` folder and ComfyUI clears the uploaded copies when
+it exits (and on the next start).
+
+Legacy ``input:<subfolder>/<name>`` and explicit ``temp:<subfolder>/<name>``
+references are also accepted; both are resolved with ``os.path.realpath`` +
+``os.path.commonpath`` containment inside ComfyUI's input / temp directory.
+
+Typed absolute paths and URLs are not supported (the ``source`` field is
+read-only), and the module performs no network requests.
+
+When the node executes it also publishes a UI preview: a JPEG written to
+ComfyUI's temp directory (content-hash filename, served by ComfyUI's own
+/view route — no HTTP route is added here) together with the image
+resolution and megapixel count.
 
 Security notes (intended behaviour, for registry review):
-  * Local paths: absolute paths and UNC network paths (\\\\server\\share\\...)
-    are the feature. Paths are required to be absolute without ".." segments,
-    resolved with ``os.path.realpath``, restricted to image extensions, must
-    be regular files, and are read with a hard byte cap. File errors are
-    logged server-side and surfaced only as generic messages.
-  * URLs: only http:// and https:// are accepted. The host is resolved and
-    rejected when it points at loopback/private/link-local/reserved
-    addresses unless the user explicitly enables ``allow_private_hosts``.
-    Redirects are validated with the same rules, and requests are capped by
-    timeout, redirect count and response size. Only image bytes are decoded;
-    raw response text is never returned.
+  * No HTTP routes are added by this module.
+  * Only files inside ComfyUI's own temp/input directories are read. The
+    bytes arrive through ComfyUI's existing /upload/image route. Reference
+    resolution rejects absolute paths, colons, empty/dot segments and
+    ``..``, then resolves with ``os.path.realpath`` and requires
+    ``os.path.commonpath([root, candidate]) == root`` (root = ComfyUI temp
+    dir for temp refs / bare picked file names, input dir for input refs)
+    before reading. Files must have an allowed image extension and be
+    regular files, with a hard byte cap. File errors are logged server-side
+    and surfaced only as generic messages.
 """
 
+import hashlib
 import io
-import ipaddress
 import logging
 import os
 import re
-import socket
-import urllib.parse
-import urllib.request
+import uuid
 
 import numpy as np
 import torch
@@ -36,11 +54,8 @@ LOGGER = logging.getLogger("skkut-utils.load_image")
 
 MAX_SOURCE_BYTES = 256 * 1024 * 1024
 MAX_IMAGE_PIXELS = 178_000_000
-MAX_URL_LENGTH = 8192
 MAX_LOCAL_PATH_LENGTH = 8192
-URL_TIMEOUT_SECONDS = 30
-MAX_REDIRECTS = 5
-_READ_CHUNK = 1024 * 1024
+PREVIEW_JPEG_QUALITY = 90
 
 _LOCAL_IMAGE_EXTENSIONS = {
     ".png", ".jpg", ".jpeg", ".jpe", ".jfif",
@@ -48,27 +63,96 @@ _LOCAL_IMAGE_EXTENSIONS = {
 }
 _IMAGE_FORMATS = {"PNG", "JPEG", "MPO", "WEBP", "BMP", "GIF", "TIFF", "ICO"}
 _CONTROL_CHARS = re.compile(r"[\x00-\x1f\x7f]")
+_INPUT_REFERENCE_PREFIX = "input:"
+_TEMP_REFERENCE_PREFIX = "temp:"
+_TEMP_UPLOAD_SUBFOLDER = "skutils_load_image"
+# At least two scheme characters so "C://folder/img.png" stays a Windows path.
+_URL_SCHEME = re.compile(r"^[A-Za-z][A-Za-z0-9+.-]+://")
 
 
-def _prepare_local_path(source):
-    """Validate and normalise a user-supplied local or UNC file path."""
-    if len(source) > MAX_LOCAL_PATH_LENGTH:
-        raise ValueError("Local image path is too long.")
-    if _CONTROL_CHARS.search(source):
-        raise ValueError("Local image path contains invalid characters.")
-    path = os.path.expanduser(source)
-    if ".." in re.split(r"[\\/]+", path):
-        raise ValueError("Local image path must not contain '..' segments.")
-    if path.startswith(("\\\\.\\", "//./")):
-        raise ValueError("Device paths are not supported.")
-    if not os.path.isabs(path):
-        raise ValueError("Local image path must be absolute (or a UNC network path).")
-    path = os.path.realpath(path)
-    if os.path.splitext(path)[1].lower() not in _LOCAL_IMAGE_EXTENSIONS:
+def _upload_reference_kind(text):
+    """Return ``(kind, relative)`` for input:/temp: references, else (None, None)."""
+    if text[:len(_INPUT_REFERENCE_PREFIX)].lower() == _INPUT_REFERENCE_PREFIX:
+        return "input", text[len(_INPUT_REFERENCE_PREFIX):]
+    if text[:len(_TEMP_REFERENCE_PREFIX)].lower() == _TEMP_REFERENCE_PREFIX:
+        return "temp", text[len(_TEMP_REFERENCE_PREFIX):]
+    return None, None
+
+
+def _is_picked_file_name(text):
+    """True for a bare image name (the Choose image… value in ``source``)."""
+    if not text or len(text) > MAX_LOCAL_PATH_LENGTH:
+        return False
+    if any(char in text for char in ("/", "\\", ":")) or _CONTROL_CHARS.search(text):
+        return False
+    if text in (".", ".."):
+        return False
+    return os.path.splitext(text)[1].lower() in _LOCAL_IMAGE_EXTENSIONS
+
+
+def _prepare_upload_reference(relative, kind):
+    """Resolve a temp/input upload reference to a path inside its folder.
+
+    ``kind`` is ``"temp"`` (ComfyUI's temp directory — where the frontend
+    "Choose image…" button uploads the picked file) or ``"input"`` (legacy
+    references from the earlier input-folder uploads). The reference is
+    constrained to that directory.
+    """
+    label = "Temp" if kind == "temp" else "Input"
+    if not relative:
+        raise ValueError(f"{label} image reference is empty.")
+    if len(relative) > MAX_LOCAL_PATH_LENGTH or _CONTROL_CHARS.search(relative):
+        raise ValueError(f"{label} image reference is invalid.")
+    if ":" in relative or relative.startswith(("/", "\\")):
+        raise ValueError(f"{label} image reference is invalid.")
+    segments = re.split(r"[\\/]", relative)
+    if any(segment in ("", ".", "..") for segment in segments):
+        raise ValueError(f"{label} image reference is invalid.")
+    try:
+        import folder_paths
+        if kind == "temp":
+            base_dir = folder_paths.get_temp_directory()
+        else:
+            base_dir = folder_paths.get_input_directory()
+    except Exception:
+        LOGGER.exception("Could not resolve the ComfyUI %s directory", kind)
+        raise ValueError(f"{label} image reference could not be resolved.") from None
+    if not base_dir:
+        raise ValueError(f"{label} image reference could not be resolved.")
+    try:
+        root = os.path.realpath(base_dir)
+        candidate = os.path.realpath(os.path.join(root, *segments))
+        if os.path.commonpath([root, candidate]) != root:
+            raise ValueError(f"{label} image reference is invalid.")
+    except ValueError:
+        raise
+    except Exception:
+        LOGGER.exception("Could not resolve the %s image reference", kind)
+        raise ValueError(f"{label} image reference is invalid.") from None
+    if os.path.splitext(candidate)[1].lower() not in _LOCAL_IMAGE_EXTENSIONS:
         raise ValueError("Unsupported image file extension.")
-    if not os.path.isfile(path):
-        raise ValueError("Local image file was not found.")
-    return path
+    if not os.path.isfile(candidate):
+        if kind == "temp":
+            raise ValueError(
+                "Temp image file was not found. ComfyUI clears its temp folder "
+                "on exit — choose the image again."
+            )
+        raise ValueError("Input image file was not found.")
+    return candidate
+
+
+def _resolve_source(text):
+    """Resolve a picked file name or temp:/input: reference to a local path."""
+    kind, relative = _upload_reference_kind(text)
+    if kind is not None:
+        return _prepare_upload_reference(relative, kind)
+    if _is_picked_file_name(text):
+        return _prepare_upload_reference(
+            f"{_TEMP_UPLOAD_SUBFOLDER}/{text}", "temp"
+        )
+    raise ValueError(
+        "Unsupported image source. Click Choose image… to pick a local image."
+    )
 
 
 def _read_local_bytes(path):
@@ -88,131 +172,12 @@ def _read_local_bytes(path):
     return data
 
 
-def _validate_remote_url(url, allow_private_hosts):
-    """Validate scheme, syntax, DNS resolution and host address policy."""
-    if len(url) > MAX_URL_LENGTH or _CONTROL_CHARS.search(url):
-        raise ValueError("Image URL is invalid.")
-    try:
-        parts = urllib.parse.urlsplit(url)
-        port = parts.port
-    except ValueError:
-        raise ValueError("Image URL is invalid.") from None
-    scheme = parts.scheme.lower()
-    if scheme not in ("http", "https"):
-        raise ValueError("Only http:// and https:// image URLs are supported.")
-    host = parts.hostname
-    if not host:
-        raise ValueError("Image URL must include a host name.")
-
-    target_port = port or (443 if scheme == "https" else 80)
-    try:
-        infos = socket.getaddrinfo(host, target_port, type=socket.SOCK_STREAM)
-    except OSError:
-        LOGGER.info("Could not resolve image URL host")
-        raise ValueError("Could not resolve the image URL host.") from None
-    addresses = []
-    for info in infos or []:
-        if len(info) > 4 and info[4]:
-            addresses.append(str(info[4][0]).split("%", 1)[0])
-    if not addresses:
-        raise ValueError("Could not resolve the image URL host.")
-    if allow_private_hosts:
-        return
-
-    for raw in addresses:
-        try:
-            ip = ipaddress.ip_address(raw)
-        except ValueError:
-            raise ValueError("Could not verify the image URL host.") from None
-        candidates = [ip]
-        if isinstance(ip, ipaddress.IPv6Address) and ip.ipv4_mapped is not None:
-            candidates.append(ip.ipv4_mapped)
-        for candidate in candidates:
-            if (candidate.is_private or candidate.is_loopback
-                    or candidate.is_link_local or candidate.is_multicast
-                    or candidate.is_reserved or candidate.is_unspecified
-                    or not candidate.is_global):
-                raise ValueError(
-                    "Image URL host is a local or private network address. "
-                    "Enable allow_private_hosts to load it."
-                )
-
-
-class _SafeRedirectHandler(urllib.request.HTTPRedirectHandler):
-    """Re-validate every redirect target with the same URL policy."""
-
-    max_redirections = MAX_REDIRECTS
-    max_repeats = 3
-
-    def __init__(self, allow_private_hosts=False):
-        super().__init__()
-        self.allow_private_hosts = allow_private_hosts
-
-    def redirect_request(self, req, fp, code, msg, headers, newurl):
-        _validate_remote_url(newurl, self.allow_private_hosts)
-        return super().redirect_request(req, fp, code, msg, headers, newurl)
-
-
-def _fetch_url_bytes(url, allow_private_hosts):
-    """Download an image URL with scheme/host/redirect/size/timeout limits."""
-    _validate_remote_url(url, allow_private_hosts)
-    opener = urllib.request.build_opener(_SafeRedirectHandler(allow_private_hosts))
-    request = urllib.request.Request(
-        url,
-        headers={
-            "User-Agent": "skkut-utils-load-image/1.0",
-            "Accept": "image/*,*/*;q=0.8",
-        },
-    )
-    response = None
-    try:
-        response = opener.open(request, timeout=URL_TIMEOUT_SECONDS)
-        raw_length = response.headers.get("Content-Length")
-        if raw_length is not None:
-            try:
-                declared = int(raw_length)
-            except (TypeError, ValueError):
-                declared = None
-            if declared is not None and declared > MAX_SOURCE_BYTES:
-                raise ValueError("Image source is too large.")
-        chunks = []
-        total = 0
-        while True:
-            chunk = response.read(_READ_CHUNK)
-            if not chunk:
-                break
-            total += len(chunk)
-            if total > MAX_SOURCE_BYTES:
-                raise ValueError("Image source is too large.")
-            chunks.append(chunk)
-        return b"".join(chunks)
-    except ValueError:
-        raise
-    except Exception:
-        LOGGER.exception("Could not download image URL")
-        raise ValueError("Could not download the image from the URL.") from None
-    finally:
-        if response is not None:
-            try:
-                response.close()
-            except OSError:
-                pass
-
-
-def _url_filename(url):
-    """Best-effort filename (basename) from a URL path."""
-    try:
-        path = urllib.parse.urlsplit(url).path
-    except ValueError:
-        path = ""
-    name = urllib.parse.unquote(path).replace("\\", "/").rstrip("/")
-    name = os.path.basename(name)
-    name = _CONTROL_CHARS.sub("", name).strip()
-    return name[:255] or "image"
-
-
 def _decode_image(data):
-    """Decode image bytes into ComfyUI IMAGE and MASK tensors."""
+    """Decode image bytes into ComfyUI IMAGE and MASK tensors.
+
+    Returns ``(image, mask, rgb)`` where ``rgb`` is the orientation-corrected
+    RGB Pillow image used for the node's UI preview.
+    """
     try:
         with Image.open(io.BytesIO(data)) as img:
             if img.format not in _IMAGE_FORMATS:
@@ -233,7 +198,7 @@ def _decode_image(data):
             image = torch.from_numpy(pixels).unsqueeze(0)
             if mask is None:
                 mask = torch.zeros((1, 64, 64), dtype=torch.float32)
-            return image, mask
+            return image, mask, rgb
     except ValueError:
         raise
     except Image.DecompressionBombError:
@@ -243,8 +208,62 @@ def _decode_image(data):
         raise ValueError("Could not decode the image.") from None
 
 
+def _image_info(width, height):
+    """Resolution details shown in the node below the source widget."""
+    megapixels = (width * height) / 1_000_000
+    return {
+        "width": width,
+        "height": height,
+        "megapixels": round(megapixels, 3),
+        "text": f"{width} × {height} · {megapixels:.2f} MP",
+    }
+
+
+def _save_preview(preview_image, data):
+    """Write a JPEG node preview into ComfyUI's temp directory.
+
+    The file is served to the UI through ComfyUI's existing /view route
+    (``type=temp``), so no HTTP route is registered here. The filename is a
+    content hash of the source bytes, which keeps repeated runs of the same
+    image from writing duplicate previews. Failures are logged and ignored;
+    the node still returns its outputs.
+    """
+    try:
+        import folder_paths
+    except Exception:
+        LOGGER.exception("Could not import folder_paths for image preview")
+        return None
+    try:
+        temp_dir = folder_paths.get_temp_directory()
+    except Exception:
+        LOGGER.exception("Could not resolve the ComfyUI temp directory")
+        return None
+    if not temp_dir:
+        return None
+
+    digest = hashlib.sha256(data).hexdigest()[:24]
+    filename = f"skutils_load_image_preview_{digest}.jpg"
+    target = os.path.join(temp_dir, filename)
+    if os.path.isfile(target):
+        return {"filename": filename, "subfolder": "", "type": "temp"}
+
+    tmp_path = f"{target}.{uuid.uuid4().hex}.tmp"
+    try:
+        os.makedirs(temp_dir, exist_ok=True)
+        preview_image.save(tmp_path, format="JPEG", quality=PREVIEW_JPEG_QUALITY)
+        os.replace(tmp_path, target)
+    except Exception:
+        LOGGER.exception("Could not write the image preview")
+        try:
+            os.remove(tmp_path)
+        except OSError:
+            pass
+        return None
+    return {"filename": filename, "subfolder": "", "type": "temp"}
+
+
 class SkutilsLoadImage:
-    """Load an image from a local path, UNC network path, or http(s) URL."""
+    """Load an image picked with the Choose image… button."""
 
     @classmethod
     def INPUT_TYPES(cls):
@@ -254,20 +273,11 @@ class SkutilsLoadImage:
                     "default": "",
                     "multiline": False,
                     "tooltip": (
-                        "Absolute local image path (e.g. C:\\Users\\me\\Pictures\\photo.png), "
-                        "UNC network path (e.g. \\\\server\\share\\photo.png), or an "
-                        "http(s) URL. Supported formats: png, jpg/jpeg, webp, bmp, gif, "
+                        "Read-only: set by the Choose image… button to the picked "
+                        "file's name (a temporary copy in ComfyUI's temp folder, "
+                        "cleared on exit). Legacy input:/temp: references are also "
+                        "accepted. Supported formats: png, jpg/jpeg, webp, bmp, gif, "
                         "tiff, ico."
-                    ),
-                }),
-            },
-            "optional": {
-                "allow_private_hosts": ("BOOLEAN", {
-                    "default": False,
-                    "tooltip": (
-                        "Allow http(s) URLs whose host resolves to localhost or a "
-                        "private/link-local network address. Off by default to prevent "
-                        "SSRF. Local and UNC paths are unaffected."
                     ),
                 }),
             },
@@ -278,38 +288,41 @@ class SkutilsLoadImage:
     FUNCTION = "load_image"
     CATEGORY = "skkut-utils"
     DESCRIPTION = (
-        "Load an image from an absolute local path, a UNC network path, or an "
-        "http(s) URL. Returns IMAGE, MASK and the source filename as STRING."
+        "Load an image picked with the Choose image… button (uploaded to "
+        "ComfyUI's temp folder and cleared on exit). Returns IMAGE, MASK and "
+        "the source filename (without extension) as STRING."
     )
 
-    def load_image(self, source, allow_private_hosts=False):
+    def load_image(self, source):
         if not isinstance(source, str):
             raise TypeError("Image source must be a string.")
         text = source.strip()
         if not text:
-            raise ValueError("Set a local image path, network path, or http(s) URL.")
+            raise ValueError("Click Choose image… to pick a local image.")
+        if _URL_SCHEME.match(text):
+            raise ValueError(
+                "URLs are not supported. Click Choose image… to pick a local image."
+            )
 
-        if "://" in text:
-            scheme = text.split("://", 1)[0].lower()
-            if scheme not in ("http", "https"):
-                raise ValueError("Only http:// and https:// image URLs are supported.")
-            data = _fetch_url_bytes(text, bool(allow_private_hosts))
-            filename = _url_filename(text)
-        else:
-            path = _prepare_local_path(text)
-            data = _read_local_bytes(path)
-            filename = os.path.basename(path) or "image"
+        path = _resolve_source(text)
+        data = _read_local_bytes(path)
+        filename = os.path.splitext(os.path.basename(path))[0] or "image"
 
-        image, mask = _decode_image(data)
-        return (image, mask, filename)
+        image, mask, preview_image = _decode_image(data)
+        width, height = preview_image.size
+        ui = {"skutils_load_image": [_image_info(width, height)]}
+        preview = _save_preview(preview_image, data)
+        if preview is not None:
+            ui["images"] = [preview]
+        return {"ui": ui, "result": (image, mask, filename)}
 
     @classmethod
-    def IS_CHANGED(cls, source, allow_private_hosts=False):
+    def IS_CHANGED(cls, source):
         try:
             text = str(source or "").strip()
-            if "://" in text:
+            if _URL_SCHEME.match(text):
                 return float("nan")
-            path = _prepare_local_path(text)
+            path = _resolve_source(text)
             stat = os.stat(path)
             return f"{stat.st_mtime_ns}:{stat.st_size}"
         except (TypeError, ValueError, OSError):
